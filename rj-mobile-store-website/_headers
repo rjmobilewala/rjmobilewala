@@ -1,0 +1,29 @@
+/api/*
+  Cache-Control: no-store
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/app/*.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment
+
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/repair/*
+  Cache-Control: no-cache
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/icons/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/logo.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/logo.svg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/owner.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/sw.js
+  Cache-Control: no-cache

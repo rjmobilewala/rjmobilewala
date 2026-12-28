@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fog Vision by RJ — View By RJ | कोहरे में साफ़ कैमरा (Free Fog Camera)</title>
+<meta name="description" content="Fog Vision by RJ (View By RJ): free fog camera — phone ke rear camera se kohra kam karke road, lane aur gaadiyan saaf dekhiye. Browser me chalta hai, video upload nahi hota, app bhi download kijiye.">
+<meta name="google-site-verification" content="d53y6k5m7UVkAKmfhUoCe3UhV8uUWJU4ZGjmckD51ig">
+<meta name="theme-color" content="#071521">
+<link rel="canonical" href="https://fogvisionbyrj.pages.dev/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="View By RJ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fog Vision by RJ — View By RJ | कोहरे में साफ़ कैमरा">
+<meta property="og:description" content="Phone ke camera se kohra kam karke road saaf dekhiye. Free hai, video upload nahi hota. Built by RJ, Darbhanga.">
+<meta property="og:url" content="https://fogvisionbyrj.pages.dev/">
+<meta property="og:image" content="https://fogvisionbyrj.pages.dev/assets/og-share.jpg">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#071521;color:#eef6fb}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,#0b2740,#071521)}
+.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#f5c542,#b8860b);color:#071521;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
+h1{font-size:21px;margin:0;line-height:1.15}
+.sub{font-size:13px;color:#b9d2e2;margin-top:2px}
+.demo{display:inline-block;background:#f5c542;color:#071521;font-weight:800;font-size:11px;padding:3px 9px;border-radius:20px;margin-left:6px;vertical-align:middle}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+.stage{position:relative;border-radius:20px;overflow:hidden;background:#0d2233;aspect-ratio:3/4;max-height:72vh;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+canvas#view{width:100%;height:100%;display:block;object-fit:cover}
+video{display:none}
+.placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px;background:radial-gradient(ellipse at 50% 30%,#33566e,#0d2233 70%)}
+.placeholder .big{font-size:54px}
+.placeholder p{margin:0;color:#cfe3f0;font-size:15px;line-height:1.5}
+.badge{position:absolute;top:12px;left:12px;background:rgba(7,21,33,.75);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;display:none}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 6px}
+.mode{background:#10293e;color:#cfe3f0;border:2px solid transparent;border-radius:14px;padding:11px 4px;font-size:13px;font-weight:700;cursor:pointer;text-align:center}
+.mode small{display:block;font-weight:500;font-size:11px;color:#8fb2c7;margin-top:2px}
+.mode.on{background:#f5c542;color:#071521}
+.mode.on small{color:#5a4300}
+.row{display:flex;gap:10px;margin-top:12px}
+button.act{flex:1;border:0;border-radius:16px;padding:16px 10px;font-size:16px;font-weight:800;cursor:pointer}
+#startBtn{background:#22c55e;color:#04160a}
+#stopBtn{background:#1d3a50;color:#eef6fb;display:none}
+.tool{flex:1;background:#10293e;color:#eef6fb;border:0;border-radius:14px;padding:13px 6px;font-size:14px;font-weight:700;cursor:pointer}
+.sliderBox{background:#10293e;border-radius:16px;padding:14px 16px;margin-top:12px}
+.sliderBox label{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:#f5c542;height:28px}
+.warn{background:#3a2b05;border:1px solid #f5c542;color:#ffe9a8;border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.55;margin-top:16px}
+.card{background:#0d2233;border-radius:16px;padding:16px;margin-top:14px;line-height:1.6;font-size:15px}
+.card h2{font-size:17px;margin:0 0 8px}
+.card p{margin:6px 0;color:#cfe3f0}
+a{color:#f5c542}
+footer{text-align:center;color:#8fb2c7;font-size:13px;padding:22px 16px 34px;line-height:1.7}
+footer b{color:#eef6fb}
+.install{display:none;width:100%;margin-top:12px;background:#f5c542;color:#071521;border:0;border-radius:16px;padding:16px;font-size:16px;font-weight:900;cursor:pointer}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fog Vision by RJ — View By RJ", "alternateName": "View By RJ", "url": "https://fogvisionbyrj.pages.dev/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Android, iOS", "inLanguage": "hi", "description": "Kohre me saaf dekhne wala free camera. Phone ke rear camera se dhundh kam karke road, lane aur gaadiyan zyada saaf dikhai deti hain. Video upload nahi hota.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "RJ", "url": "https://rjmobilestore.pages.dev/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7178860258774221" crossorigin="anonymous"></script>
+</head>
+<body>
+<header>
+  <div class="logo">RJ</div>
+  <div>
+    <h1>View By RJ</h1>
+    <div class="sub">Fog Vision — कोहरे में साफ़ देखने वाला कैमरा · बिल्कुल Free</div>
+  </div>
+</header>
+<main>
+  <div class="stage">
+    <canvas id="view" width="720" height="960"></canvas>
+    <video id="cam" playsinline muted></video>
+    <div class="badge" id="modeBadge">🌫️ हल्का कोहरा</div>
+    <div class="placeholder" id="ph">
+      <div class="big">🌫️📷</div>
+      <p><b>Start Camera</b> dabaiye, phone camera ki permission mangega — <b>Allow</b> dabaiye.</p>
+      <p>Video kahin upload nahi hota, sab kuch aapke phone par hi hota hai.</p>
+    </div>
+  </div>
+
+  <div class="modes" id="modes">
+    <button class="mode on" data-mode="light">🌫️ हल्का<small>Light fog</small></button>
+    <button class="mode" data-mode="dense">☁️ घना<small>Dense fog</small></button>
+    <button class="mode" data-mode="lane">🛣️ Lane<small>Lane assist</small></button>
+    <button class="mode" data-mode="night">🌙 Night<small>Night boost</small></button>
+  </div>
+
+  <div class="row">
+    <button class="act" id="startBtn">📷 Start Camera</button>
+    <button class="act" id="stopBtn">⏹️ Band Kariye</button>
+  </div>
+  <div class="row">
+    <button class="tool" id="flipBtn">🔄 Camera Badliye</button>
+    <button class="tool" id="shotBtn">📸 Photo Lijiye</button>
+    <button class="tool" id="fullBtn">⛶ Full Screen</button>
+  </div>
+  <a class="install" id="appDownloadBtn" href="/app/ViewByRJ.apk" download style="display:block;text-align:center;text-decoration:none;background:#f5c542">📱 Android App Download Kariye (Free)</a>
+  <button class="install" id="installBtn">📲 App Install Kariye (Home Screen par)</button>
+  <button class="install" id="shareBtn" style="display:block;background:#22c55e;color:#04160a">📤 Doston ko Share Kariye</button>
+
+  <div class="sliderBox">
+    <label><span>✨ Safai ki taakat</span><span id="powVal">60%</span></label>
+    <input type="range" id="power" min="0" max="100" value="60">
+  </div>
+
+  <div class="warn">⚠️ <b>Safety:</b> Ye sirf passenger ke liye hai, ya phone dashboard par laga ho tab. Driver gaadi chalate hue phone haath me na pakde, screen na dekhe. Ye camera wahi saaf karta hai jo camera dekh sakta hai — fog light, dheemi speed aur sahi doori ka badal nahi hai.</div>
+
+  <div class="card">
+    <h2>Kaise istemal karein?</h2>
+    <p>1️⃣ <b>Start Camera</b> dabaiye aur <b>Allow</b> kijiye.</p>
+    <p>2️⃣ Upar se mode chunein — halka kohra, ghana kohra, lane assist ya night boost.</p>
+    <p>3️⃣ Neeche wale slider se safai ki taakat kam-zyada kijiye.</p>
+  </div>
+  <div class="card">
+    <h2>Fog Vision camera kya hai?</h2>
+    <p><b>Fog Vision by RJ</b> ek free fog camera hai. Sardiyon me kohre ke kaaran road, lane ki line aur aage wali gaadi dhundhli dikhti hai — ye camera phone ki live tasveer se dhundh kam karke contrast badha deta hai, taaki cheezein zyada saaf nazar aayein.</p>
+    <p>Koi app install karna zaroori nahi, browser me hi chalta hai. Chahein to upar se <b>Android app download</b> karke home screen se ek tap me khol sakte hain. Video kahin upload nahi hoti, sab processing aapke phone par hoti hai.</p>
+  </div>
+  <div class="card">
+    <h2>Sawaal-Jawaab</h2>
+    <p><b>Kya ye ghane kohre ke paar dekh sakta hai?</b><br>Nahi. Jo cheez camera pakad hi nahi paya, wo ye nahi dikha sakta. Ye bas dhundhli cheezon ko zyada saaf karta hai.</p>
+    <p><b>Android aur iPhone dono par chalega?</b><br>Haan, naye Chrome ya Safari me chalega. Koi app install karna zaroori nahi — chahein to upar wale button se home screen par app jaisa laga sakte hain.</p>
+    <p><b>Meri video upload hoti hai?</b><br>Bilkul nahi. Saari processing aapke phone par hoti hai.</p>
+  </div>
+</main>
+<footer>
+  <b>View By RJ</b> — Built by <b>RJ</b><br>
+  <a href="https://rjmobilestore.pages.dev/">RJ Mobile Store</a> · Darbhanga · ⭐ Since 2014<br>
+  Instagram: <a href="https://www.instagram.com/rjmobilerepairing/">@rjmobilerepairing</a>
+</footer>
+<script>
+var video=document.getElementById('cam'),canvas=document.getElementById('view'),ctx=canvas.getContext('2d');
+var ph=document.getElementById('ph'),badge=document.getElementById('modeBadge');
+var startBtn=document.getElementById('startBtn'),stopBtn=document.getElementById('stopBtn');
+var power=document.getElementById('power'),powVal=document.getElementById('powVal');
+var stream=null,facing='environment',mode='light',raf=null;
+var labels={light:'🌫️ हल्का कोहरा',dense:'☁️ घना कोहरा',lane:'🛣️ Lane Assist',night:'🌙 Night Boost'};
+function filterFor(){
+  var p=power.value/100;
+  if(mode==='light') return 'contrast('+(1+0.55*p)+') brightness('+(1-0.04*p)+') saturate('+(1+0.45*p)+')';
+  if(mode==='dense') return 'contrast('+(1+1.05*p)+') brightness('+(1-0.10*p)+') saturate('+(1+0.75*p)+')';
+  if(mode==='lane')  return 'contrast('+(1+1.25*p)+') brightness('+(1+0.02*p)+') saturate('+(1-0.55*p)+')';
+  return 'contrast('+(1+0.45*p)+') brightness('+(1+0.55*p)+') saturate('+(1+0.35*p)+')';
+}
+function draw(){
+  if(!stream) return;
+  if(video.readyState>=2){
+    var vw=video.videoWidth,vh=video.videoHeight;
+    if(vw&&vh){
+      var scale=Math.max(canvas.width/vw,canvas.height/vh);
+      var w=vw*scale,h=vh*scale;
+      ctx.filter=filterFor();
+      ctx.drawImage(video,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+      ctx.filter='none';
+      if(mode==='lane'){
+        ctx.strokeStyle='rgba(245,197,66,0.55)';ctx.lineWidth=5;ctx.setLineDash([26,20]);
+        ctx.beginPath();ctx.moveTo(canvas.width*0.18,canvas.height);ctx.lineTo(canvas.width*0.44,canvas.height*0.42);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(canvas.width*0.82,canvas.height);ctx.lineTo(canvas.width*0.56,canvas.height*0.42);ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+  }
+  raf=requestAnimationFrame(draw);
+}
+function start(){
+  stop(true);
+  navigator.mediaDevices.getUserMedia({video:{facingMode:facing,width:{ideal:1280},height:{ideal:720}},audio:false})
+  .then(function(s){
+    stream=s;video.srcObject=s;return video.play();
+  }).then(function(){
+    ph.style.display='none';badge.style.display='block';badge.textContent=labels[mode];
+    startBtn.style.display='none';stopBtn.style.display='block';draw();
+  }).catch(function(e){
+    ph.style.display='flex';
+    ph.querySelector('p').innerHTML='Camera nahi khula. Browser ki setting me is site ke liye <b>Camera Allow</b> karke phir try kijiye.';
+  });
+}
+function stop(keepUi){
+  if(raf)cancelAnimationFrame(raf);raf=null;
+  if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null;}
+  if(!keepUi){ph.style.display='flex';badge.style.display='none';startBtn.style.display='block';stopBtn.style.display='none';ctx.clearRect(0,0,canvas.width,canvas.height);}
+}
+startBtn.onclick=start;
+stopBtn.onclick=function(){stop(false)};
+document.getElementById('flipBtn').onclick=function(){facing=(facing==='environment')?'user':'environment';if(stream)start();};
+document.getElementById('fullBtn').onclick=function(){
+  var el=document.querySelector('.stage');
+  if(el.requestFullscreen)el.requestFullscreen();
+};
+document.getElementById('shotBtn').onclick=function(){
+  if(!stream){alert('Pehle camera start kijiye.');return;}
+  var a=document.createElement('a');a.download='View-By-RJ.png';a.href=canvas.toDataURL('image/png');a.click();
+};
+power.oninput=function(){powVal.textContent=power.value+'%';};
+document.getElementById('modes').addEventListener('click',function(e){
+  var b=e.target.closest('.mode');if(!b)return;
+  document.querySelectorAll('.mode').forEach(function(m){m.classList.remove('on')});
+  b.classList.add('on');mode=b.dataset.mode;badge.textContent=labels[mode];
+});
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();deferredPrompt=e;
+  document.getElementById('installBtn').style.display='block';
+});
+document.getElementById('installBtn').onclick=function(){
+  if(deferredPrompt){deferredPrompt.prompt();}
+};
+
+document.getElementById('shareBtn').onclick=function(){
+  var data={title:'View By RJ — कोहरे में साफ़ कैमरा',text:'🌫️ View By RJ: phone camera se kohra kam karke road saaf dekhiye, bilkul free!',url:'https://fogvisionbyrj.pages.dev/'};
+  if(navigator.share){navigator.share(data).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(data.text+' '+data.url);alert('Link copy ho gaya, kahin bhi paste karke bhej dijiye.');}
+};
+if(/iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone){
+  var ib=document.getElementById('installBtn');ib.style.display='block';
+  ib.onclick=function(){alert('iPhone par app lagane ke liye: neeche Share button dabaiye, phir "Add to Home Screen" chunein.');};
+}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}
+</script>
+</body>
+</html>

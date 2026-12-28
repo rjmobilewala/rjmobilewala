@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RJ Mobile Repairing, Darbhanga — Mobile Repair aur Repair Status Tracking</title>
+<meta name="description" content="RJ Mobile Repairing, Darbhanga — screen, battery, charging, software, water damage aur motherboard/IC level mobile repair. Apne repair ka status Job ID aur mobile number se online dekhiye. Customer Support — WhatsApp पर chat कीजिए">
+<meta property="og:title" content="RJ Mobile Repairing, Darbhanga">
+<meta property="og:description" content="Mobile repair ki jaankari aur apne repair ka live status — Job ID aur mobile number se dekhiye.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rjmobilestore.pages.dev/repair/">
+<link rel="canonical" href="https://rjmobilestore.pages.dev/repair/">
+<meta name="theme-color" content="#07182e">
+<link rel="icon" href="/icons/icon-192.png">
+<style>
+:root{
+--bg:#07182e;--surface:#0a2242;--card:#10294d;--card2:#132c4d;
+--accent:#f5a623;--accent2:#22c55e;--text:#ffffff;--muted:#b9c7da;
+--muted2:#93a7bf;--border:rgba(255,255,255,.13);--danger:#fca5a5;
+--radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+background:linear-gradient(180deg,var(--bg),var(--surface) 45%,var(--bg));color:var(--text);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:50;background:rgba(7,24,46,.96);border-bottom:1px solid rgba(255,255,255,.08)}
+.hbar{display:flex;align-items:center;gap:12px;padding:12px 0}
+.logo{background:var(--accent);color:#111;font-weight:800;border-radius:14px;width:52px;height:52px;
+display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.hname{font-weight:800;font-size:19px;line-height:1.15}
+.hsub{color:var(--muted);font-size:13px}
+.hicons{margin-left:auto;display:flex;gap:10px;align-items:center}
+.hbtn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;
+padding:11px 16px;font-weight:800;font-size:15px}
+.hbtn.wa{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.hero{position:relative;padding:44px 0 30px;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+background:radial-gradient(ellipse at 50% 0%,rgba(245,166,35,.22),transparent 60%),
+radial-gradient(ellipse at 85% 90%,rgba(34,197,94,.14),transparent 55%)}
+.hero>*{position:relative}
+.pill{display:inline-block;background:rgba(245,166,35,.16);border:1px solid rgba(245,166,35,.55);
+color:#fde68a;border-radius:999px;padding:7px 16px;font-weight:800;font-size:14px}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.12;margin:16px 0 10px}
+.y{color:var(--accent)}
+.tagline{font-size:clamp(18px,3.4vw,24px);font-weight:800;line-height:1.4}
+.sub{color:var(--muted);line-height:1.75;max-width:720px;margin:12px auto 0;font-size:16px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.btn{display:inline-block;border:0;border-radius:14px;padding:14px 20px;font-size:16px;font-weight:800;
+cursor:pointer;text-align:center;font-family:inherit}
+.btn-y{background:var(--accent);color:#231600}
+.btn-g{background:var(--accent2);color:#fff}
+.btn-dark{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.trust{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.trust span{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:999px;
+padding:8px 14px;font-size:14px;font-weight:700;color:var(--muted)}
+section{padding:22px 0 34px}
+h2{font-size:clamp(25px,4.5vw,34px);line-height:1.25}
+.secsub{color:var(--muted);line-height:1.7;margin-top:8px;max-width:760px}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.scard{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--border);
+border-radius:var(--radius);padding:20px}
+.scard .ic{font-size:34px;line-height:1}
+.scard h3{font-size:19px;margin:12px 0 7px}
+.scard p{color:var(--muted);line-height:1.7;font-size:15px}
+.steps{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.step .num{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;
+background:var(--accent);color:#231600;font-weight:900;font-size:19px}
+.step h3{margin:13px 0 7px;font-size:17px}
+.step p{color:var(--muted);line-height:1.7;font-size:15px}
+.track{background:linear-gradient(160deg,#14315c,#0d2447);border:1px solid rgba(245,166,35,.45);
+border-radius:26px;padding:24px;box-shadow:0 22px 50px rgba(0,0,0,.35)}
+.trackform{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+@media(min-width:700px){.trackform{grid-template-columns:1fr 1fr auto;align-items:end}}
+label{display:block;font-weight:800;color:var(--muted);font-size:14px;margin-bottom:7px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #2b4d78;background:#07182e;
+color:#fff;font-size:16px;font-family:inherit}
+.help{color:var(--muted2);font-size:14px;line-height:1.7;margin-top:12px}
+.err{color:var(--danger);font-weight:700;line-height:1.6;margin-top:14px}
+.result{margin-top:20px;background:rgba(7,24,46,.65);border:1px solid var(--border);
+border-radius:18px;padding:20px}
+.statusbadge{display:inline-block;border-radius:999px;padding:8px 16px;font-weight:900;font-size:16px;
+background:rgba(245,166,35,.18);border:1px solid rgba(245,166,35,.6);color:#fde68a}
+.statusbadge.ready,.statusbadge.delivered{background:rgba(34,197,94,.18);
+border-color:rgba(34,197,94,.65);color:#bbf7d0}
+.statusbadge.cancelled{background:rgba(248,113,113,.15);border-color:rgba(248,113,113,.6);color:#fecaca}
+.timeline{display:flex;gap:0;margin:22px 0 6px}
+.tstep{flex:1;text-align:center;position:relative;padding-top:24px;color:var(--muted2);
+font-size:12px;font-weight:700;line-height:1.35}
+.tstep::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);
+width:15px;height:15px;border-radius:50%;background:#2b4d78;border:2px solid #07182e;z-index:1}
+.tstep::after{content:"";position:absolute;top:13px;left:-50%;width:100%;height:3px;background:#2b4d78}
+.tstep:first-child::after{display:none}
+.tstep.done{color:#fde68a}
+.tstep.done::before{background:var(--accent)}
+.tstep.done::after{background:var(--accent)}
+.kv{display:grid;grid-template-columns:1fr;gap:10px;margin-top:18px}
+@media(min-width:640px){.kv{grid-template-columns:1fr 1fr}}
+.kv div{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:14px;padding:13px 15px}
+.kv small{display:block;color:var(--muted2);font-weight:800;font-size:13px;margin-bottom:4px}
+.kv b{font-size:17px;line-height:1.45}
+.storeband{background:linear-gradient(120deg,rgba(245,166,35,.20),rgba(34,197,94,.14));
+border:1px solid rgba(245,166,35,.45);border-radius:26px;padding:26px;text-align:center}
+.storeband p{color:var(--muted);line-height:1.75;margin:10px auto 0;max-width:680px}
+details{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:16px;
+padding:16px 18px;margin-top:12px}
+summary{font-weight:800;font-size:16px;cursor:pointer;line-height:1.5}
+details p{color:var(--muted);line-height:1.75;margin-top:10px}
+footer{border-top:1px solid var(--border);padding:28px 0 96px;text-align:center;color:var(--muted)}
+footer .fname{font-weight:900;font-size:19px;color:var(--text)}
+footer p{line-height:1.75;margin-top:8px}
+footer a{color:#4ade80;font-weight:700}
+.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:10px;
+padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(7,24,46,.97);
+border-top:1px solid var(--border)}
+.stickybar a{flex:1}
+@media(min-width:760px){.stickybar{display:none}footer{padding-bottom:34px}}
+@media(max-width:560px){.hbtn.store{display:none}.hname{font-size:17px}}
+/* Repair Request form + auto estimate */
+#request{scroll-margin-top:86px}
+.requestcard{background:linear-gradient(160deg,#17365f,#0d2447);border:1px solid rgba(245,166,35,.55);
+border-radius:26px;padding:24px;box-shadow:0 22px 50px rgba(0,0,0,.35)}
+.reqgrid{display:grid;grid-template-columns:1fr;gap:0 14px;margin-top:8px}
+@media(min-width:700px){.reqgrid{grid-template-columns:1fr 1fr}}
+.requestcard label{margin-top:14px}
+.requestcard select,.requestcard textarea{width:100%;padding:14px;border-radius:12px;
+border:1px solid #2b4d78;background:#07182e;color:#fff;font-size:16px;font-family:inherit}
+.requestcard textarea{min-height:96px;resize:vertical;line-height:1.6}
+.requestcard input[type=file]{padding:11px}
+.estimatebox{margin-top:18px;background:linear-gradient(120deg,rgba(245,166,35,.20),rgba(34,197,94,.14));
+border:1px solid rgba(245,166,35,.6);border-radius:18px;padding:18px;text-align:center}
+.estimatebox .elabel{color:#fde68a;font-weight:900;font-size:15px}
+.estimatebox .evalue{font-size:clamp(25px,6vw,36px);font-weight:900;line-height:1.25;margin:6px 0;color:#fff}
+.estimatebox p{color:var(--muted);line-height:1.7;font-size:14.5px}
+.photopreviews{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.photopreviews figure{margin:0;width:132px}
+.photopreviews img{width:132px;height:132px;object-fit:cover;border-radius:14px;border:1px solid var(--border);display:block}
+.photopreviews button{margin-top:7px;width:100%;border:1px solid var(--border);background:var(--card);
+color:#fff;border-radius:10px;padding:9px;font-weight:800;font-family:inherit;cursor:pointer}
+.reqsuccess{margin-top:18px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.65);
+border-radius:18px;padding:20px;line-height:1.75}
+.reqsuccess h3{font-size:22px;margin-bottom:6px}
+.reqsuccess .rid{display:inline-block;background:rgba(245,166,35,.18);border:1px solid rgba(245,166,35,.6);
+color:#fde68a;border-radius:999px;padding:6px 14px;font-weight:900;margin:8px 0}
+.honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:560px){.requestcard{padding:19px}.stickybar .btn{padding:13px 8px;font-size:14.5px}}
+
+
+/* Dropdown option rang fix: safed background par safed text na dikhe */
+select{color-scheme:dark}
+select option{background-color:#0a1f3a;color:#ffffff}
+select option:checked{background-color:#12325e;color:#ffd97a}
+
+/* Header logo/naam click = page refresh */
+.brandbtn{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s,transform .15s}
+.brandbtn:hover{opacity:.88}
+.brandbtn:active{opacity:.65;transform:scale(.97)}
+.brandbtn:focus-visible{outline:2px solid rgba(245,166,35,.9);outline-offset:3px;border-radius:14px}
+.brandbtn>span>span{display:block}
+@media(max-width:520px){.brandbtn{gap:9px}.brandbtn .hsub{display:none}}
+
+/* Original social brand logos (inline SVG sprite) */
+.blogo{flex:none;width:30px;height:30px;border-radius:8px;display:block;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.smic .blogo{margin:0 auto}
+.smic.owneric{position:relative}
+.smic.owneric .crownbadge{position:absolute;top:-9px;right:-2px;font-size:14px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.scard .sic.blogotile{background:none!important;border:0;width:46px;height:46px}
+.scard .sic.blogotile .blogo{width:46px;height:46px;border-radius:13px}
+.etag{display:flex;align-items:center;gap:7px}
+.etag .blogo{width:19px;height:19px;border-radius:5px}
+h2 .blogo{display:inline-block;vertical-align:-4px;width:30px;height:30px;margin-right:2px}
+.btn .blogo{width:24px;height:24px;border-radius:6px}
+footer .blogo{display:inline-block;vertical-align:-5px;width:21px;height:21px;border-radius:5px;margin-right:3px}
+.rja-act{display:inline-flex!important;align-items:center;gap:7px}
+.rja-act .blogo{width:20px;height:20px;border-radius:5px}
+.floatwa{display:inline-flex;align-items:center;gap:8px}
+.floatwa .blogo{width:24px;height:24px;border-radius:6px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient>
+<symbol id="logo-instagram" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="url(#igGrad)"/><rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="2.9" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16.4" cy="7.6" r="1.15" fill="#fff"/></symbol>
+<symbol id="logo-youtube" viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.2" fill="#ff0000"/><path d="M10 8.6v6.8L15.8 12z" fill="#fff"/></symbol>
+<symbol id="logo-facebook" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#1877f2"/><path d="M13.6 21.5v-7.2h2.4l.4-3h-2.8V9.4c0-.9.3-1.5 1.6-1.5h1.4V5.2c-.3 0-1.1-.1-2-.1-2.1 0-3.5 1.3-3.5 3.6v2.6H8.4v3h2.7v7.2z" fill="#fff"/></symbol>
+<symbol id="logo-x" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#000"/><path transform="translate(4.2 4.2) scale(.65)" fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+<symbol id="logo-snapchat" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#fffc00"/><path d="M12 3.8c2.9 0 4.7 2.1 4.7 5 0 1 .1 2 .4 2.8.2.6.8.8 1.4.6.4-.2 1 0 1.1.5.1.5-.5 1-1.1 1.3-.5.3-.8.7-.7 1.1.1.6-.4 1.1-1 1.1-.8 0-1.4-.3-2.1-.3-.7 0-1.2.3-2 .3s-1.3-.3-2-.3c-.7 0-1.3.3-2.1.3-.6 0-1.1-.5-1-1.1.1-.4-.2-.8-.7-1.1-.6-.3-1.2-.8-1.1-1.3.1-.5.7-.7 1.1-.5.6.2 1.2 0 1.4-.6.3-.8.4-1.8.4-2.8 0-2.9 1.8-5 4.7-5z" fill="#fff" stroke="#111" stroke-width=".8" stroke-linejoin="round"/></symbol>
+<symbol id="logo-whatsapp" viewBox="0 0 24 24"><rect width="24" height="24" rx="6.5" fill="#25d366"/><path d="M12 4.2a7.7 7.7 0 0 0-6.6 11.6L4.2 20l4.3-1.1A7.8 7.8 0 1 0 12 4.2zm3.9 10.9c-.2.5-1 .9-1.4.9-.4.1-.8.2-2.7-.6-2.3-1-3.7-3.2-3.9-3.4-.1-.2-.9-1.2-.9-2.3s.6-1.7.8-1.9c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z" fill="#fff"/></symbol>
+<symbol id="logo-ai" viewBox="0 0 48 48"><defs><linearGradient id="aiGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123a66"/><stop offset="1" stop-color="#04101f"/></linearGradient></defs><circle cx="24" cy="24" r="23" fill="url(#aiGrad)"/><circle cx="24" cy="24" r="22.2" fill="none" stroke="#f5a623" stroke-width="1.6"/><path d="M24 10v5" stroke="#ffd97a" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="8.6" r="2.6" fill="#ffd97a"/><rect x="12.5" y="15" width="23" height="18" rx="7" fill="none" stroke="#ffd97a" stroke-width="2.6"/><circle cx="19" cy="23" r="2.3" fill="#fff"/><circle cx="29" cy="23" r="2.3" fill="#fff"/><path d="M19.5 28.5c1.4 1.3 2.9 1.9 4.5 1.9s3.1-.6 4.5-1.9" fill="none" stroke="#ffd97a" stroke-width="2.2" stroke-linecap="round"/><path d="M12.5 22H9.8M38.2 22h-2.7" stroke="#ffd97a" stroke-width="2.6" stroke-linecap="round"/><path d="M36.8 8.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="#ffd97a"/></symbol></defs></svg>
+<header><div class="wrap hbar">
+  <a class="brandbtn" href="/" aria-label="RJ Mobile Store homepage खोलिए" title="Homepage खोलिए">
+  <span class="logo" style="display:flex;align-items:center;justify-content:center">RJ</span>
+  <span><span class="hname">RJ Mobile Repairing</span><span class="hsub">Darbhanga · Mobile Repair Service</span></span>
+  </a>
+  <div class="hicons">
+    <a class="hbtn store" href="/">🛍️ Accessories Store</a>
+    <a class="hbtn wa" href="https://wa.me/919097377388?text=Namaste%2C%20mujhe%20apne%20mobile%20repair%20ke%20baare%20me%20jaankari%20chahiye.">💬 WhatsApp</a>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="pill">⭐ 4.8/5 · 160+ Google Reviews</span>
+    <h1>RJ Mobile <span class="y">Repairing</span></h1>
+    <div class="tagline">आपके mobile की repair, भरोसे और सही जानकारी के साथ</div>
+    <p class="sub">Screen, battery, charging, software या motherboard — पहले आपकी समस्या समझी जाएगी,
+    फिर repair का estimate बताया जाएगा। Repair शुरू होने के बाद आप अपने phone का status
+    यहीं online भी देख सकेंगे।</p>
+    <div class="cta">
+      <a class="btn btn-y" href="#request">🔧 Repair Request भेजिए</a>
+      <a class="btn btn-g" href="https://wa.me/919097377388?text=Namaste%2C%20mujhe%20apne%20mobile%20repair%20ke%20baare%20me%20jaankari%20chahiye.">💬 WhatsApp पर पूछिए</a>
+      <a class="btn btn-dark" href="#track">🔍 Repair Status देखिए</a>
+    </div>
+    <div class="trust">
+      <span>🧾 Job ID के साथ record</span>
+      <span>💰 पहले estimate, फिर repair</span>
+      <span>📱 Online status tracking</span>
+      <span>⭐ ग्राहकों का भरोसा</span>
+    </div>
+  </div>
+
+
+  <section id="request">
+    <div class="requestcard">
+      <h2>🔧 Repair Request <span class="y">भेजिए</span></h2>
+      <p class="secsub">अपने phone की समस्या बताइए और चाहें तो phone की photo भी लगाइए।
+      समस्या चुनते ही आपको अंदाज़न खर्च दिख जाएगा। Request भेजने के बाद दुकान से
+      आपके mobile पर संपर्क किया जाएगा।</p>
+      <form id="repairRequestForm" novalidate>
+        <div class="reqgrid">
+          <div>
+            <label for="rrName">आपका नाम *</label>
+            <input id="rrName" type="text" placeholder="जैसे: राहुल कुमार" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="rrMobile">आपका Mobile Number *</label>
+            <input id="rrMobile" type="tel" placeholder="जैसे: 9876543210" maxlength="10"
+              inputmode="numeric" autocomplete="tel" required>
+          </div>
+          <div>
+            <label for="rrDevice">Phone Brand / Model *</label>
+            <input id="rrDevice" type="text" placeholder="जैसे: Samsung M14 / iPhone 13" required>
+          </div>
+          <div>
+            <label for="rrProblemType">Phone की समस्या चुनिए *</label>
+            <select id="rrProblemType" required>
+              <option value="">समस्या चुनिए</option>
+              <option value="screen">📱 Screen / Display टूटी है</option>
+              <option value="battery">🔋 Battery की समस्या</option>
+              <option value="charging">🔌 Charging नहीं हो रहा</option>
+              <option value="software">⚙️ Software / FRP Unlock</option>
+              <option value="water">💧 पानी गिरा / Water Damage</option>
+              <option value="motherboard">🔬 Motherboard / Phone बंद है</option>
+              <option value="speaker_mic">🔊 Speaker / Mic की समस्या</option>
+              <option value="camera">📷 Camera की समस्या</option>
+              <option value="back_panel">🪟 Back Panel टूटा है</option>
+              <option value="other">❓ कुछ और समस्या</option>
+            </select>
+          </div>
+        </div>
+        <label for="rrProblemDetail">समस्या थोड़ा विस्तार से बताइए</label>
+        <textarea id="rrProblemDetail" maxlength="1000"
+          placeholder="जैसे: Phone गिर गया था, screen पर line आ रही है और touch ऊपर से काम नहीं कर रहा।"></textarea>
+        <label for="rrPhotos">Phone की Photo लगाइए (1–2 photo, अगर हो तो)</label>
+        <input id="rrPhotos" type="file" accept="image/*" multiple>
+        <p class="help">Photo अपने आप छोटी करके भेजी जाएगी, ताकि आपका data कम लगे।
+        टूटी screen या खराब हिस्से की साफ़ photo लगाने से सही जानकारी मिलेगी।</p>
+        <div class="photopreviews" id="rrPhotoPreviews"></div>
+        <input class="honeypot" id="rrWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="estimatebox" id="rrEstimateBox" aria-live="polite">
+          <div class="elabel">🤖 Auto Estimate</div>
+          <div class="evalue" id="rrEstimateValue">समस्या चुनिए</div>
+          <p id="rrEstimateNote">Phone का model और समस्या चुनते ही अंदाज़न खर्च यहाँ दिख जाएगा।</p>
+        </div>
+        <div class="cta" style="justify-content:stretch">
+          <button class="btn btn-y" id="rrSubmitBtn" type="submit" style="flex:1">📩 Repair Request भेजिए</button>
+        </div>
+        <div class="err" id="rrErr"></div>
+        <div id="rrSuccess"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="track">
+    <div class="track">
+      <h2>🔍 आपका Repair <span class="y">Status</span></h2>
+      <p class="secsub">दुकान से मिली Job ID और वही mobile number डालिए जो repair देते समय बताया था।
+      आपका status, बाकी राशि और तैयार होने की जानकारी यहीं दिख जाएगी।</p>
+      <form class="trackform" id="trackForm">
+        <div>
+          <label for="jobId">Job ID</label>
+          <input id="jobId" type="text" placeholder="जैसे: RJR-261223-AB12" autocomplete="off" required>
+        </div>
+        <div>
+          <label for="trackMobile">आपका Mobile Number</label>
+          <input id="trackMobile" type="tel" placeholder="जैसे: 9876543210" maxlength="10"
+            inputmode="numeric" autocomplete="tel" required>
+        </div>
+        <button class="btn btn-y" id="trackBtn" type="submit">Status देखिए</button>
+      </form>
+      <p class="help">Job ID आपकी repair receipt पर लिखी होती है। अगर Job ID याद नहीं है,
+      तो आप WhatsApp पर अपना mobile number भेजकर पूछ सकते हैं।</p>
+      <div class="err" id="trackErr"></div>
+      <div id="trackResult"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>हमारी Repair <span class="y">Services</span></h2>
+    <p class="secsub">सभी प्रमुख mobile brands की repair के लिए आप संपर्क कर सकते हैं।
+    सही जानकारी के लिए अपने phone का model और समस्या WhatsApp पर भेजिए।</p>
+    <div class="grid">
+      <div class="scard"><div class="ic">📱</div><h3>Screen / Display Repair</h3>
+        <p>टूटी screen, display line, touch काम न करना या display काला पड़ जाना — जाँच के बाद सही विकल्प बताया जाएगा।</p></div>
+      <div class="scard"><div class="ic">🔋</div><h3>Battery Repair</h3>
+        <p>Battery जल्दी ख़त्म होना, फूल जाना या phone अपने आप बंद होना — battery और charging circuit दोनों की जाँच की जाएगी।</p></div>
+      <div class="scard"><div class="ic">🔌</div><h3>Charging Problem</h3>
+        <p>Charge न होना, धीरे charge होना या charging pin ढीला होना — port और board level तक समस्या खोजी जाएगी।</p></div>
+      <div class="scard"><div class="ic">⚙️</div><h3>Software / Update</h3>
+        <p>Phone hang होना, logo पर अटकना, software update या app की समस्या में आपकी मदद की जाएगी।</p></div>
+      <div class="scard"><div class="ic">💧</div><h3>Water Damage</h3>
+        <p>पानी गिरने के बाद phone बंद हो जाए तो उसे बार-बार on करने की कोशिश न कीजिए और जल्द से जल्द जाँच करवाइए।</p></div>
+      <div class="scard"><div class="ic">🔬</div><h3>Motherboard / IC Level</h3>
+        <p>Dead phone, network, audio, camera और power से जुड़ी गहरी board-level समस्याओं की बारीकी से जाँच की जाती है।</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Repair कैसे <span class="y">होगा?</span></h2>
+    <p class="secsub">सिर्फ़ 4 आसान step — हर step पर आपकी जानकारी record में रहेगी।</p>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>समस्या बताइए</h3>
+        <p>WhatsApp या call पर अपने phone का model और समस्या बताइए।</p></div>
+      <div class="step"><span class="num">2</span><h3>जाँच और Estimate</h3>
+        <p>Phone की जाँच के बाद repair का estimate आपको पहले बताया जाएगा।</p></div>
+      <div class="step"><span class="num">3</span><h3>Job ID और Tracking</h3>
+        <p>आपको Job ID मिलेगी, जिससे आप repair का status online देख सकेंगे।</p></div>
+      <div class="step"><span class="num">4</span><h3>Ready होने पर सूचना</h3>
+        <p>Phone तैयार होने पर आपको सूचना दी जाएगी और बाकी राशि साफ़ बताई जाएगी।</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="storeband">
+      <h2>🛍️ Mobile Accessories भी <span class="y">Available हैं</span></h2>
+      <p>Earbuds, smartwatch, charger, cable, power bank और trending mobile accessories
+      हमारे online store पर देखिए। पूरे India में delivery की सुविधा उपलब्ध है।</p>
+      <div class="cta">
+        <a class="btn btn-y" href="/">Accessories Store देखिए</a>
+        <a class="btn btn-g" href="https://wa.me/919097377388?text=Namaste%2C%20mujhe%20mobile%20accessories%20ke%20baare%20me%20jaankari%20chahiye.">💬 WhatsApp पर पूछिए</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>आपके सवाल, <span class="y">हमारे जवाब</span></h2>
+    <details>
+      <summary>Repair का estimate कब पता चलेगा?</summary>
+      <p>आपके phone की जाँच के बाद estimate बताया जाएगा, ताकि repair शुरू होने से पहले
+      आपको खर्च की साफ़ जानकारी मिल सके।</p>
+    </details>
+    <details>
+      <summary>Repair status online कैसे देखूँ?</summary>
+      <p>ऊपर दिए गए box में अपनी Job ID और वही mobile number डालिए जो repair देते समय
+      बताया था। Status तुरंत दिख जाएगा।</p>
+    </details>
+    <details>
+      <summary>क्या सभी mobile brands की repair होती है?</summary>
+      <p>आप अपने phone का brand, model और समस्या WhatsApp पर भेजिए। उपलब्ध parts और
+      repair की संभावना के बारे में आपको सही जानकारी दी जाएगी।</p>
+    </details>
+    <details>
+      <summary>पानी गिरने के बाद phone on नहीं हो रहा, क्या करूँ?</summary>
+      <p>Phone को बार-बार on या charge करने की कोशिश न कीजिए। जितनी जल्दी हो सके
+      WhatsApp पर संपर्क कीजिए, ताकि board की जाँच समय पर हो सके।</p>
+    </details>
+    <details>
+      <summary>Accessories कैसे order करूँ?</summary>
+      <p>आप हमारे <a href="/" style="color:#4ade80;font-weight:700">online accessories store</a>
+      पर products देखकर order कर सकते हैं, या WhatsApp पर सीधे पूछ सकते हैं।</p>
+    </details>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fname">RJ Mobile Repairing</div>
+  <p>Darbhanga, Bihar<br>
+  💬 <a href="https://wa.me/919097377388">Customer Support — WhatsApp कीजिए</a> ·
+  🛍️ <a href="/">Accessories Store</a></p>
+  <p>आपका भरोसा, हमारी ज़िम्मेदारी।</p>
+</div></footer>
+
+<div class="stickybar">
+  <a class="btn btn-g" href="https://wa.me/919097377388?text=Namaste%2C%20mujhe%20apne%20mobile%20repair%20ke%20baare%20me%20jaankari%20chahiye.">💬 WhatsApp</a>
+  <a class="btn btn-y" href="#request">🔧 Request भेजिए</a>
+  <a class="btn btn-dark" href="#track">🔍 Status</a>
+</div>
+
+<script>
+"use strict";
+function $(id){ return document.getElementById(id); }
+function esc(v){
+  return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function inr(n){ return "₹" + Number(n || 0).toLocaleString("en-IN"); }
+var STATUS_LABEL = {
+  received: "📥 आपका phone मिल गया है",
+  in_queue: "⏳ आपका phone repair की line में है",
+  repairing: "🔧 आपके phone की repair चल रही है",
+  ready: "✅ आपका phone तैयार है",
+  delivered: "🎉 आपका phone आपको दे दिया गया है",
+  cancelled: "❌ यह repair रद्द है"
+};
+var STATUS_STEPS = ["received", "in_queue", "repairing", "ready", "delivered"];
+var STEP_LABEL = {
+  received: "मिला", in_queue: "Line में", repairing: "Repair",
+  ready: "तैयार", delivered: "मिल गया"
+};
+function fmtDate(iso){
+  if(!iso) return "—";
+  var d = new Date(iso);
+  if(isNaN(d.getTime())) return esc(iso);
+  return d.toLocaleString("en-IN", {day:"numeric", month:"short", year:"numeric",
+    hour:"numeric", minute:"2-digit"});
+}
+function fmtDay(day){
+  if(!day) return "जानकारी जल्द दी जाएगी";
+  var d = new Date(day + "T12:00:00");
+  if(isNaN(d.getTime())) return esc(day);
+  return d.toLocaleDateString("en-IN", {day:"numeric", month:"long", year:"numeric"});
+}
+function renderJob(job){
+  var label = STATUS_LABEL[job.status] || esc(job.status);
+  var timeline = "";
+  if(job.status !== "cancelled"){
+    var upto = STATUS_STEPS.indexOf(job.status);
+    timeline = '<div class="timeline">' + STATUS_STEPS.map(function(s, i){
+      return '<div class="tstep' + (i <= upto ? " done" : "") + '">' +
+        esc(STEP_LABEL[s]) + "</div>";
+    }).join("") + "</div>";
+  }
+  var totalLabel = Number(job.finalAmount) > 0 ? "Final राशि" : "Estimate राशि";
+  var total = Number(job.finalAmount) > 0 ? job.finalAmount : job.estimate;
+  var readyNote = job.status === "ready"
+    ? '<p class="help" style="color:#bbf7d0;font-weight:700">आपका phone तैयार है। ' +
+      'कृपया दुकान पर आकर अपना phone ले जाइए। कोई सवाल हो तो WhatsApp पर पूछ लीजिए।</p>'
+    : "";
+  $("trackResult").innerHTML =
+    '<div class="result">' +
+      '<span class="statusbadge ' + esc(job.status) + '">' + esc(label) + "</span>" +
+      timeline +
+      '<div class="kv">' +
+        "<div><small>Job ID</small><b>" + esc(job.id) + "</b></div>" +
+        "<div><small>आपका Phone</small><b>" + esc(job.device) + "</b></div>" +
+        "<div><small>समस्या</small><b>" + esc(job.problem) + "</b></div>" +
+        "<div><small>तैयार होने की संभावित तारीख़</small><b>" + fmtDay(job.promisedDate) + "</b></div>" +
+        "<div><small>" + totalLabel + "</small><b>" + inr(total) + "</b></div>" +
+        "<div><small>आपने अब तक दिया</small><b>" + inr(job.totalPaid) + "</b></div>" +
+        "<div><small>बाकी राशि</small><b>" + inr(job.balance) + "</b></div>" +
+        (Number(job.warrantyDays) > 0
+          ? "<div><small>Warranty</small><b>" + esc(job.warrantyDays) + " दिन</b></div>" : "") +
+        "<div><small>Repair दिया था</small><b>" + fmtDate(job.createdAt) + "</b></div>" +
+        "<div><small>आख़िरी update</small><b>" + fmtDate(job.updatedAt) + "</b></div>" +
+      "</div>" + readyNote +
+    "</div>";
+}
+
+/* ---------- Repair Request + Auto Estimate ---------- */
+var RR_PROBLEMS = {
+  screen:{label:"Screen / Display",min:1200,max:4500},
+  battery:{label:"Battery",min:800,max:1800},
+  charging:{label:"Charging Port / Charging Problem",min:500,max:1200},
+  software:{label:"Software / FRP Unlock",min:500,max:1500},
+  water:{label:"Paani gira / Water Damage",min:1000,max:3000},
+  motherboard:{label:"Motherboard / IC Level",min:1500,max:4000},
+  speaker_mic:{label:"Speaker / Mic",min:500,max:1000},
+  camera:{label:"Camera",min:1000,max:3500},
+  back_panel:{label:"Back Panel",min:600,max:1500},
+  other:{label:"Kuch aur problem",min:null,max:null}
+};
+function rrTier(device){
+  var d=" "+String(device||"").toLowerCase().replace(/[^a-z0-9]+/g," ")+" ";
+  if(/\biphone\b/.test(d)||/\bgalaxy\s*(s|z)\s*\d/.test(d)||
+     /\bsamsung\s*s\s*\d/.test(d)||/\bpixel\s*\d+\s*pro\b/.test(d)||
+     /\boneplus\s*(10|11|12|13)\b/.test(d)||/\bgalaxy\s*(fold|flip)\b/.test(d)) return "premium";
+  if(/\b(itel|infinix|tecno|lava|micromax|karbonn)\b/.test(d)||
+     /\b(redmi|realme|poco)\s*(a|c)\s*\d/.test(d)||
+     /\bgalaxy\s*(a0|m0)\d/.test(d)||/\bsamsung\s*(a0|m0)\d/.test(d)) return "budget";
+  return "mid";
+}
+function rrRound(v){ return Math.max(100,Math.round(v/100)*100); }
+function rrEstimate(problemType,device){
+  var p=RR_PROBLEMS[problemType];
+  if(!p) return null;
+  var tier=rrTier(device);
+  if(p.min===null) return {label:p.label,tier:tier,min:null,max:null,
+    text:"दुकान पर check करके बताया जाएगा"};
+  var min=p.min,max=p.max;
+  if(tier==="premium"){ min=rrRound(min*1.5); max=rrRound(max*1.8); }
+  if(tier==="budget"){ min=rrRound(min*0.8); max=rrRound(max*0.75); }
+  if(max<=min) max=min+300;
+  return {label:p.label,tier:tier,min:min,max:max,
+    text:inr(min)+" – "+inr(max)};
+}
+function rrUpdateEstimate(){
+  var est=rrEstimate($("rrProblemType").value,$("rrDevice").value.trim());
+  if(!est){
+    $("rrEstimateValue").textContent="समस्या चुनिए";
+    $("rrEstimateNote").textContent="Phone का model और समस्या चुनते ही अंदाज़न खर्च यहाँ दिख जाएगा।";
+    return null;
+  }
+  $("rrEstimateValue").textContent=est.min===null?est.text:"अंदाज़न खर्च: "+est.text;
+  $("rrEstimateNote").textContent=est.min===null
+    ? "इस समस्या का खर्च phone check करने के बाद ही सही बताया जा सकेगा।"
+    : "यह सिर्फ़ अंदाज़न खर्च है। असली charge आपके phone की जाँच और part की उपलब्धता के बाद बताया जाएगा।";
+  return est;
+}
+$("rrProblemType").addEventListener("change",rrUpdateEstimate);
+$("rrDevice").addEventListener("input",rrUpdateEstimate);
+rrUpdateEstimate();
+
+var rrPhotoData=[];
+function rrRenderPhotos(){
+  $("rrPhotoPreviews").innerHTML=rrPhotoData.map(function(src,i){
+    return '<figure><img src="'+src+'" alt="आपके phone की photo '+(i+1)+'">' +
+      '<button type="button" data-rr-remove="'+i+'">Photo हटाइए</button></figure>';
+  }).join("");
+  Array.prototype.forEach.call(
+    document.querySelectorAll("[data-rr-remove]"),function(btn){
+      btn.addEventListener("click",function(){
+        rrPhotoData.splice(Number(btn.getAttribute("data-rr-remove")),1);
+        $("rrPhotos").value="";
+        rrRenderPhotos();
+      });
+    });
+}
+function rrCompressPhoto(file){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file);
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var scale=Math.min(1,900/Math.max(img.width,img.height));
+        var quality=0.7,dataUrl="";
+        for(var attempt=0;attempt<7;attempt++){
+          var canvas=document.createElement("canvas");
+          canvas.width=Math.max(1,Math.round(img.width*scale));
+          canvas.height=Math.max(1,Math.round(img.height*scale));
+          canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+          dataUrl=canvas.toDataURL("image/jpeg",quality);
+          if(dataUrl.length<=240000) break;
+          if(quality>0.4) quality-=0.1; else scale*=0.75;
+        }
+        URL.revokeObjectURL(url);
+        resolve(dataUrl);
+      }catch(e){ URL.revokeObjectURL(url); reject(e); }
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); reject(new Error("photo")); };
+    img.src=url;
+  });
+}
+$("rrPhotos").addEventListener("change",function(){
+  var files=Array.prototype.slice.call($("rrPhotos").files||[]);
+  $("rrErr").textContent="";
+  if(!files.length) return;
+  if(rrPhotoData.length+files.length>2){
+    $("rrErr").textContent="आप ज़्यादा से ज़्यादा 2 photo लगा सकते हैं।";
+    $("rrPhotos").value="";
+    return;
+  }
+  Promise.all(files.map(rrCompressPhoto)).then(function(list){
+    rrPhotoData=rrPhotoData.concat(list).slice(0,2);
+    rrRenderPhotos();
+  }).catch(function(){
+    $("rrErr").textContent="Photo नहीं लगी। कृपया दूसरी photo चुनकर फिर कोशिश कीजिए।";
+    $("rrPhotos").value="";
+  });
+});
+var RR_ERRORS={
+  invalid_customer_name:"कृपया अपना सही नाम लिखिए।",
+  invalid_mobile:"कृपया सही 10 अंकों का mobile number डालिए।",
+  invalid_device:"कृपया अपने phone का brand/model लिखिए।",
+  invalid_problem_type:"कृपया phone की समस्या चुनिए।",
+  invalid_problem_detail:"कृपया अपनी समस्या थोड़ा विस्तार से बताइए।",
+  invalid_photo:"Photo सही नहीं लगी। कृपया दूसरी photo चुनिए।",
+  photo_too_large:"Photo बहुत बड़ी है। कृपया छोटी photo चुनकर फिर कोशिश कीजिए।",
+  too_many_requests:"इस mobile number से आज की request सीमा पूरी हो गई है। कृपया WhatsApp पर संपर्क कीजिए या कल फिर कोशिश कीजिए।",
+  too_many_repair_requests:"अभी request नहीं जा पायी। कृपया WhatsApp पर संपर्क कीजिए।"
+};
+$("repairRequestForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var payload={
+    customerName:$("rrName").value.trim(),
+    mobile:$("rrMobile").value.replace(/\D/g,"").slice(-10),
+    device:$("rrDevice").value.trim(),
+    problemType:$("rrProblemType").value,
+    problemDetail:$("rrProblemDetail").value.trim(),
+    photos:rrPhotoData,
+    website:$("rrWebsite").value
+  };
+  var est=rrUpdateEstimate();
+  $("rrErr").textContent="";
+  $("rrSuccess").innerHTML="";
+  if(payload.customerName.length<2){ $("rrErr").textContent=RR_ERRORS.invalid_customer_name; return; }
+  if(!/^[6-9]\d{9}$/.test(payload.mobile)){ $("rrErr").textContent=RR_ERRORS.invalid_mobile; return; }
+  if(payload.device.length<2){ $("rrErr").textContent=RR_ERRORS.invalid_device; return; }
+  if(!payload.problemType){ $("rrErr").textContent=RR_ERRORS.invalid_problem_type; return; }
+  if(payload.problemType==="other"&&payload.problemDetail.length<3){
+    $("rrErr").textContent=RR_ERRORS.invalid_problem_detail; return;
+  }
+  var btn=$("rrSubmitBtn");
+  btn.disabled=true; btn.textContent="Request भेजी जा रही है…";
+  fetch("/api/repair/request",{
+    method:"POST",
+    headers:{"content-type":"application/json"},
+    body:JSON.stringify(payload)
+  }).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(data){
+      return {status:res.status,data:data};
+    });
+  }).then(function(r){
+    btn.disabled=false; btn.textContent="📩 Repair Request भेजिए";
+    if((r.status===200||r.status===201)&&r.data.request){
+      var req=r.data.request;
+      var estimateText=req.estimateText||(est?est.text:"दुकान पर check करके बताया जाएगा");
+      var msg="Namaste, maine website se Repair Request bheji hai.\n" +
+        "Request ID: "+req.id+"\n" +
+        "Naam: "+payload.customerName+"\n" +
+        "Mobile: "+payload.mobile+"\n" +
+        "Phone: "+payload.device+"\n" +
+        "Problem: "+(req.problemLabel||(est?est.label:payload.problemType)) +
+        (payload.problemDetail?"\nDetail: "+payload.problemDetail:"")+"\n" +
+        "Andazan kharch: "+estimateText+"\n" +
+        "Kripya mujhe repair ki jaankari dijiye.";
+      var wa="https://wa.me/919097377388?text="+encodeURIComponent(msg);
+      $("rrSuccess").innerHTML='<div class="reqsuccess">' +
+        '<h3>✅ आपकी Repair Request मिल गई है</h3>' +
+        '<div>आपकी Request ID है:</div><span class="rid">'+esc(req.id)+'</span>' +
+        '<div><b>अंदाज़न खर्च:</b> '+esc(estimateText)+'</div>' +
+        '<p class="help">यह सिर्फ़ अंदाज़न खर्च है, असली charge phone check करने के बाद बताया जाएगा। ' +
+        'दुकान से आपके mobile पर संपर्क किया जाएगा। जल्दी जानकारी के लिए आप नीचे वाले button से ' +
+        'WhatsApp पर भी अपनी request भेज सकते हैं। Photo WhatsApp पर अपने आप नहीं जुड़ेगी — ' +
+        'चाहें तो chat में photo आप खुद जोड़ दीजिए, वैसे आपकी photo request के साथ दुकान तक पहुँच गई है।</p>' +
+        '<div class="cta" style="justify-content:stretch">' +
+        '<a class="btn btn-g" style="flex:1" href="'+esc(wa)+'" target="_blank" rel="noopener">💬 WhatsApp पर भी भेजिए</a>' +
+        '<button class="btn btn-dark" id="rrNewBtn" type="button">नयी Request बनाइए</button>' +
+        '</div></div>';
+      $("rrNewBtn").addEventListener("click",function(){
+        $("repairRequestForm").reset();
+        rrPhotoData=[]; rrRenderPhotos(); rrUpdateEstimate();
+        $("rrSuccess").innerHTML=""; $("rrErr").textContent="";
+        $("rrName").focus();
+      });
+      $("rrSuccess").scrollIntoView({behavior:"smooth",block:"center"});
+    }else{
+      $("rrErr").textContent=RR_ERRORS[r.data.error]||
+        "Request नहीं जा पायी। कृपया थोड़ी देर बाद फिर कोशिश कीजिए या WhatsApp पर संपर्क कीजिए।";
+    }
+  }).catch(function(){
+    btn.disabled=false; btn.textContent="📩 Repair Request भेजिए";
+    $("rrErr").textContent="Internet से संपर्क नहीं हुआ। कृपया फिर कोशिश कीजिए या WhatsApp पर संपर्क कीजिए।";
+  });
+});
+
+try {
+  var q = new URLSearchParams(location.search);
+  if(q.get("job")) $("jobId").value = q.get("job");
+} catch(e) {}
+$("trackForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var jobId = $("jobId").value.trim().toUpperCase();
+  var mobile = $("trackMobile").value.replace(/\D/g, "").slice(-10);
+  $("trackErr").textContent = "";
+  $("trackResult").innerHTML = "";
+  if(!jobId || mobile.length !== 10){
+    $("trackErr").textContent = "कृपया सही Job ID और 10 अंकों का mobile number डालिए।";
+    return;
+  }
+  var btn = $("trackBtn");
+  btn.disabled = true; btn.textContent = "Status देखा जा रहा है…";
+  fetch("/api/repair/track", {
+    method: "POST",
+    headers: {"content-type": "application/json"},
+    body: JSON.stringify({jobId: jobId, mobile: mobile})
+  }).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(data){
+      return {status: res.status, data: data};
+    });
+  }).then(function(r){
+    btn.disabled = false; btn.textContent = "Status देखिए";
+    if(r.status === 200 && r.data.job){
+      renderJob(r.data.job);
+    } else if(r.status === 404){
+      $("trackErr").textContent =
+        "इस Job ID और mobile number से कोई repair नहीं मिला। कृपया दोनों जानकारी फिर से जाँचकर डालिए, या WhatsApp पर पूछ लीजिए।";
+    } else {
+      $("trackErr").textContent = "अभी status नहीं दिख पाया। कृपया थोड़ी देर बाद फिर कोशिश कीजिए।";
+    }
+  }).catch(function(){
+    btn.disabled = false; btn.textContent = "Status देखिए";
+    $("trackErr").textContent = "Internet से संपर्क नहीं हुआ। कृपया फिर कोशिश कीजिए।";
+  });
+});
+</script>
+<!-- RJ Assistant Pro — Customer Support chat (button dabane par hi chat banti hai, speed ke liye halka) -->
+<style>
+.rja-btn{position:fixed;left:16px;bottom:16px;z-index:61;background:linear-gradient(135deg,#0b2a4d,#123a66);color:#ffd97a;border:1.5px solid rgba(245,166,35,.75);font-weight:800;border-radius:999px;padding:13px 19px;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;font-size:15px;font-family:inherit}
+.rja-btn:active{transform:scale(.97)}
+@media(max-width:760px){.rja-btn{left:13px;bottom:148px;padding:11px 15px;font-size:14px}}
+.rja-panel{position:fixed;left:16px;bottom:76px;z-index:80;width:min(392px,calc(100vw - 24px));height:min(580px,calc(100dvh - 170px));display:none;flex-direction:column;background:linear-gradient(180deg,#0a2242,#07182e);border:1.5px solid rgba(245,166,35,.65);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden;font-family:inherit}
+.rja-panel.open{display:flex}
+@media(max-width:760px){.rja-panel{left:12px;bottom:206px;height:min(540px,calc(100dvh - 226px))}}
+.rja-head{display:flex;align-items:center;gap:11px;padding:12px 14px;background:rgba(4,16,31,.75);border-bottom:1px solid rgba(245,166,35,.4)}
+.rja-head img{width:42px;height:42px;border-radius:11px;object-fit:cover}
+.rja-head b{color:#fff;font-size:16px;display:block;line-height:1.25;white-space:nowrap}
+.rja-head span{color:#ffd97a;font-size:11.5px;font-weight:700;white-space:nowrap}
+.rja-wahead{margin-left:auto;background:rgba(34,197,94,.18);color:#86efac;border:1.5px solid rgba(34,197,94,.7);border-radius:999px;padding:8px 10px;font-weight:800;font-size:11.5px;white-space:nowrap;text-decoration:none;flex:none;font-family:inherit}
+.rja-close{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(245,166,35,.5);width:38px;height:38px;border-radius:11px;font-size:17px;cursor:pointer;flex:none}
+.rja-msgs{flex:1;overflow-y:auto;padding:14px 13px;display:flex;flex-direction:column;gap:9px}
+.rja-msg{max-width:88%;padding:10px 13px;border-radius:15px;line-height:1.65;font-size:14.5px;white-space:pre-line;word-break:break-word}
+.rja-bot{background:rgba(255,255,255,.09);color:#f3f7ff;border:1px solid rgba(245,166,35,.35);border-bottom-left-radius:5px;align-self:flex-start}
+.rja-user{background:linear-gradient(135deg,#f5a623,#ffd97a);color:#231600;font-weight:700;border-bottom-right-radius:5px;align-self:flex-end}
+.rja-actions{display:flex;flex-wrap:wrap;gap:7px;align-self:flex-start;max-width:96%}
+.rja-act{background:rgba(34,197,94,.16);color:#86efac;border:1.5px solid rgba(34,197,94,.65);border-radius:999px;padding:8px 13px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+.rja-act.gold{background:rgba(245,166,35,.15);color:#ffd97a;border-color:rgba(245,166,35,.7)}
+.rja-chips{display:flex;gap:7px;overflow-x:auto;padding:9px 12px 3px;scrollbar-width:none}
+.rja-chips::-webkit-scrollbar{display:none}
+.rja-chip{flex:none;background:rgba(255,255,255,.07);color:#ffe9b8;border:1px solid rgba(245,166,35,.55);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.rja-inputrow{display:flex;gap:8px;padding:11px 12px 13px;align-items:center}
+.rja-input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1.5px solid rgba(245,166,35,.5);border-radius:999px;padding:12px 16px;color:#fff;font-size:15px;font-family:inherit;outline:none}
+.rja-input::placeholder{color:rgba(255,255,255,.55)}
+.rja-iconbtn{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(245,166,35,.65);background:rgba(255,255,255,.07);color:#ffd97a;font-size:19px;cursor:pointer}
+.rja-send{flex:none;width:46px;height:46px;border-radius:50%;border:none;background:linear-gradient(135deg,#f5a623,#ffd97a);color:#231600;font-size:19px;font-weight:900;cursor:pointer}
+.rja-note{padding:0 14px 10px;color:rgba(255,255,255,.55);font-size:11.5px;text-align:center}
+.rja-floatwrap{position:fixed;z-index:61}
+.rja-floatwrap .rja-btn,.rja-floatwrap .floatwa{position:static!important}
+/* Long-press karke beech me drag karo to hide — Messenger chat-head jaisa */
+.rja-floatwrap{transition:transform .18s ease}
+.rja-floatwrap.rja-longpress{transform:scale(1.14)}
+.rja-dragging{opacity:.94}
+.rja-btn,.floatwa{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rja-hide-target{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,150%) scale(.75);width:88px;height:88px;border-radius:50%;background:rgba(8,10,16,.74);border:2px dashed rgba(255,255,255,.8);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:60;opacity:0;pointer-events:none;transition:transform .25s ease,opacity .25s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.rja-hide-target .rja-hide-x{font-size:32px;font-weight:900;line-height:1}
+.rja-hide-target .rja-hide-label{font-size:11.5px;font-weight:800;letter-spacing:.4px;margin-top:2px}
+.rja-hide-target.show{transform:translate(-50%,0) scale(1);opacity:1}
+.rja-hide-target.hot{transform:translate(-50%,0) scale(1.3);background:rgba(220,38,38,.9);border:2px solid #fff;box-shadow:0 0 0 10px rgba(220,38,38,.28),0 14px 34px rgba(0,0,0,.5)}
+/* Floating logo buttons — WhatsApp LEFT, RJ Assistant AI RIGHT (fixed bottom bar nahi) */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.floatwa{position:fixed;left:16px;right:auto;bottom:calc(18px + env(safe-area-inset-bottom));z-index:61;width:50px;height:50px;padding:0;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
+.floatwa .waglyph{width:28px;height:28px;display:block}
+.floatwa:active{transform:scale(.94)}
+.rja-btn{right:16px;left:auto;bottom:calc(18px + env(safe-area-inset-bottom));width:50px;height:50px;padding:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:#0b2a4d;border:0;box-shadow:0 4px 14px rgba(0,0,0,.35);color:#fff;font-family:inherit;cursor:pointer}
+.rja-btn .aiglyph{width:25px;height:25px;display:block}
+.rja-btn .rjailabel{font-size:9.5px;font-weight:800;line-height:1.1;letter-spacing:.3px;color:#ffd97a}
+.rja-panel{left:auto;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));height:min(560px,calc(100dvh - 118px))}
+.rja-floatwrap{z-index:61;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+@media(max-width:760px){
+ .floatwa{left:14px;right:auto;bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;padding:0}
+ .rja-btn{right:14px;left:auto;bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;padding:0}
+ .rja-panel{left:auto;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));height:min(540px,calc(100dvh - 112px))}
+}
+</style>
+<a class="floatwa" href="https://wa.me/919097377388" target="_blank" rel="noopener" data-rja-direct="1" aria-label="WhatsApp Support — seedha WhatsApp chat kholiye" title="WhatsApp Support"><svg class="waglyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2a7.7 7.7 0 0 0-6.6 11.6L4.2 20l4.3-1.1A7.8 7.8 0 1 0 12 4.2zm3.9 10.9c-.2.5-1 .9-1.4.9-.4.1-.8.2-2.7-.6-2.3-1-3.7-3.2-3.9-3.4-.1-.2-.9-1.2-.9-2.3s.6-1.7.8-1.9c.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .6-.2 1.1z" fill="#fff"/></svg><span class="sr-only">WhatsApp Support</span></a>
+<button class="rja-btn" id="rjaBtn" type="button" aria-label="RJ Assistant AI se baat kijiye" title="RJ Assistant AI"><svg class="aiglyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7v6" stroke="#ffd97a" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="5.5" r="3" fill="#ffd97a"/><rect x="10" y="14" width="28" height="22" rx="8" fill="none" stroke="#ffd97a" stroke-width="3.2"/><circle cx="18.5" cy="24" r="2.8" fill="#fff"/><circle cx="29.5" cy="24" r="2.8" fill="#fff"/><path d="M18.5 30.5c1.7 1.5 3.5 2.2 5.5 2.2s3.8-.7 5.5-2.2" fill="none" stroke="#ffd97a" stroke-width="2.6" stroke-linecap="round"/><path d="M41 6l1 2.6L44.6 9.6 42 10.6 41 13.2 40 10.6 37.4 9.6 40 8.6z" fill="#ffd97a"/></svg><span class="rjailabel">RJ AI</span><span class="sr-only">RJ Assistant AI</span></button>
+<script>
+(function(){
+"use strict";
+var btn=document.getElementById('rjaBtn');
+var panel=null,msgs=null,input=null,built=false;
+var WA_LINK='https://wa.me/919097377388';
+var onRepair=/\/repair\//.test(location.pathname);
+function home(hash){return onRepair?('/'+(hash||'')):(hash||'/');}
+function inr(n){return '₹'+Number(n).toLocaleString('en-IN');}
+function has(q,words){for(var i=0;i<words.length;i++){if(q.indexOf(words[i])!==-1)return true;}return false;}
+function loggedIn(){try{return !!localStorage.getItem('rj_customer_token');}catch(e){return false;}}
+/* ---------- Repair estimate table (form wali hi) ---------- */
+var EST={
+ screen:{label:'Screen / Display',min:1200,max:4500,keys:['screen','display','स्क्रीन','डिस्प्ले','glass','touch','टच','शीशा','toot gayi','toot gaya','टूट']},
+ battery:{label:'Battery',min:800,max:1800,keys:['battery','बैटरी','charge jaldi khatm','backup','phool gayi','फूल']},
+ charging:{label:'Charging Port',min:500,max:1200,keys:['charging port','चार्जिंग','charge nahi ho','port kharab','charging nahi']},
+ software:{label:'Software / FRP Unlock',min:500,max:1500,keys:['software','सॉफ्टवेयर','frp','unlock','लॉक खुल','pattern bhool','password bhool','hang ho','logo par atka','google lock']},
+ water:{label:'Paani gira / Water Damage',min:1000,max:3000,keys:['paani','पानी','water damage','bheeg','भीग']},
+ motherboard:{label:'Motherboard / IC Level',min:1500,max:4000,keys:['motherboard','मदरबोर्ड','ic kharab','dead ho gaya','on nahi ho raha','band ho gaya']},
+ speaker_mic:{label:'Speaker / Mic',min:500,max:1000,keys:['speaker kharab','स्पीकर','mic kharab','माइक','awaaz nahi aa','आवाज़ नहीं','sound nahi aa']},
+ camera:{label:'Camera',min:1000,max:3500,keys:['camera kharab','कैमरा','photo blur','camera nahi chal']},
+ back_panel:{label:'Back Panel',min:600,max:1500,keys:['back panel','बैक पैनल','back glass','peeche ka glass']}
+};
+function tierOf(q){
+ if(/iphone|galaxy\s*(s|z)\s*\d|samsung\s*s\s*\d|pixel\s*\d+\s*pro|fold|flip/.test(q))return 'premium';
+ if(/itel|infinix|tecno|lava|micromax/.test(q))return 'budget';
+ return 'mid';
+}
+function estimateRange(key,q){
+ var p=EST[key],min=p.min,max=p.max,t=tierOf(q);
+ if(t==='premium'){min=Math.round(min*1.5/100)*100;max=Math.round(max*1.8/100)*100;}
+ if(t==='budget'){min=Math.round(min*0.8/100)*100;max=Math.round(max*0.75/100)*100;}
+ return {label:p.label,min:min,max:max};
+}
+function estimateText(key,q){
+ var r=estimateRange(key,q);
+ return '🔧 '+r.label+' का अंदाज़न खर्च: '+inr(r.min)+' – '+inr(r.max)+'\n\nये सिर्फ़ अंदाज़ा है, असली charge phone check करने और part की उपलब्धता के बाद बताया जाएगा। आप Repair Request भेजिए — problem और photo के साथ — हम आपको सही estimate बता देंगे।';
+}
+/* ---------- Products data (chat khulne par hi load) ---------- */
+var PRODUCTS_CACHE=null,PRODUCTS_LOADING=null;
+function loadProducts(){
+ if(PRODUCTS_CACHE)return Promise.resolve(PRODUCTS_CACHE);
+ if(PRODUCTS_LOADING)return PRODUCTS_LOADING;
+ if(typeof PRODUCTS!=='undefined'&&PRODUCTS&&PRODUCTS.length){PRODUCTS_CACHE=PRODUCTS;return Promise.resolve(PRODUCTS_CACHE);}
+ PRODUCTS_LOADING=fetch('/api/products',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){PRODUCTS_CACHE=d.products||[];return PRODUCTS_CACHE;}).catch(function(){PRODUCTS_CACHE=[];return PRODUCTS_CACHE;});
+ return PRODUCTS_LOADING;
+}
+var CAT_KEYS=[
+ {keys:['drone','ड्रोन'],cat:'Drone & Gadgets',label:'Drone',guide:'Drone लेते समय camera quality, उड़ान का समय (flight time) और brushless motor देखिए — brushless वाला ज़्यादा टिकाऊ और stable उड़ता है।'},
+ {keys:['earbuds','airpods','buds','ईयरबड'],cat:'Earbuds & Headphone',label:'Earbuds',guide:'Earbuds चुनते समय playtime (कितने घंटे चलेगा), call के लिए mic quality और Bluetooth version देखिए। गाना ज़्यादा सुनते हैं तो bass वाला, call ज़्यादा करते हैं तो अच्छे mic वाला लीजिए।'},
+ {keys:['headphone','earphone','हेडफोन','neckband'],cat:'Earbuds & Headphone',label:'Headphone / Earphone',guide:'Headphone में sound quality, आरामदायक cushion और battery backup देखिए। Wired वाला बिना charge के चलता है, wireless में आज़ादी ज़्यादा मिलती है।'},
+ {keys:['smartwatch','smart watch','ghadi','घड़ी'],cat:'Smartwatch',label:'Smartwatch',guide:'Smartwatch में calling feature, display की चमक, battery backup और पानी से बचाव (IP rating) देखिए।'},
+ {keys:['speaker','स्पीकर'],cat:'Speaker',label:'Speaker',guide:'Speaker में watt (आवाज़ की ताक़त), battery backup और bass देखिए। कमरे के लिए छोटा, बाहर/party के लिए बड़ा speaker सही रहता है।'},
+ {keys:['power bank','powerbank','पावर बैंक'],cat:'Power Bank',label:'Power Bank',guide:'Power Bank में mAh देखिए — 10000mAh से phone लगभग 2 बार, 20000mAh से 4 बार तक charge होता है। Fast charging (22.5W / PD) वाला लीजिए तो phone जल्दी charge होगा।'},
+ {keys:['charger','चार्जर','adapter'],cat:'Cable',label:'Charger / Adapter',guide:'Charger में watt देखिए — phone जितने watt का fast charge support करता है, उतने या उससे ज़्यादा watt का charger लीजिए। Type-C PD charger आजकल सबसे तेज़ charge करता है।'},
+ {keys:['cable','केबल','data cable','otg'],cat:'Cable',label:'Cable',guide:'Cable अपने phone के port के हिसाब से लीजिए — Type-C, Micro USB या Lightning। Fast charging के लिए अच्छी quality की मोटी cable सही रहती है।'},
+ {keys:['mic','microphone','माइक'],cat:'Drone & Gadgets',label:'Mic',guide:'Mic video/reel बनाने के लिए बहुत काम का है — wireless mic से आवाज़ साफ़ आती है और दूर से भी record होता है।'},
+ {keys:['cover','case','कवर','tempered','glass guard','screen guard'],cat:null,label:'Cover / Tempered Glass',guide:'Cover phone को गिरने से बचाता है और tempered glass screen को टूटने से। अपने phone के exact model का cover/glass लीजिए, तभी सही fit होगा। दुकान पर model बताइए, हम सही वाला दे देंगे।'},
+ {keys:['battery cell','pencil battery','aaa battery','aa battery'],cat:'Battery',label:'Battery (Cell)',guide:'Remote, घड़ी और खिलौनों के लिए AAA/AA cell लगते हैं। Pack में लेने से सस्ता पड़ता है।'}
+];
+function offerOf(p){
+ return 'Prepaid UPI पर 30% OFF';
+}
+function productLine(p){
+ var line='• '+p.name;
+ if(p.desc)line+='\n  '+String(p.desc).slice(0,110);
+ line+='\n  🎉 '+offerOf(p);
+ if(loggedIn()&&p.price)line+=' · Price: '+inr(p.price);
+ return line;
+}
+function findCategory(q){
+ for(var i=0;i<CAT_KEYS.length;i++){if(has(q,CAT_KEYS[i].keys))return CAT_KEYS[i];}
+ return null;
+}
+function budgetOf(q){
+ var m=q.match(/(?:₹|rs\.?|rupee|रुपये?)?\s*(\d{3,6})\s*(?:ke andar|ke neeche|tak|budget|में|तक|अंदर)/);
+ if(m)return Number(m[1]);
+ m=q.match(/(?:budget|andar|neeche)\s*(?:₹|rs\.?)?\s*(\d{3,6})/);
+ if(m)return Number(m[1]);
+ return null;
+}
+var lastTopic=null; /* {type:'cat'|'product'|'repair', cat, label, product} */
+function productAnswer(catInfo,q,cb){
+ loadProducts().then(function(list){
+  var items=(list||[]).filter(function(p){return catInfo.cat&&String(p.category||p.cat||'')===catInfo.cat;});
+  var budget=budgetOf(q);
+  var wantCheap=has(q,['sasta','सस्ता','sabse kam','cheap','kam daam','budget']);
+  if(budget&&items.length){
+   var within=items.filter(function(p){return Number(p.price||0)<=budget;});
+   if(within.length)items=within;
+  }
+  if(wantCheap||budget)items=items.slice().sort(function(a,b){return Number(a.price||0)-Number(b.price||0);});
+  items=items.slice(0,4);
+  lastTopic={type:'cat',cat:catInfo.cat,label:catInfo.label};
+  if(!items.length){
+   cb({text:'🛍️ '+catInfo.label+' के बारे में:\n'+catInfo.guide+'\n\nहमारे पास उपलब्ध options देखने के लिए Products section देखिए — login करने पर पूरी price और offer दिखेगा।',actions:[['🛍️ Products देखिए',home('#products'),'gold'],['💬 WhatsApp पर बात कीजिए',WA_LINK,'']]});
+   return;
+  }
+  var head=budget?('🛍️ '+inr(budget)+' के अंदर '+catInfo.label+' में ये options हैं:'):('🛍️ हमारे पास ये '+catInfo.label+' हैं:');
+  var lines=items.map(productLine).join('\n\n');
+  var tail=loggedIn()?'':'\n\nपूरी price देखने के लिए free account से login कीजिए — कोई पैसा नहीं लगता।';
+  cb({text:head+'\n\n'+lines+tail+'\n\n💡 '+catInfo.guide,actions:[['🛍️ Products में देखिए',home('#products'),'gold'],['💬 WhatsApp पर बात कीजिए',WA_LINK,'']]});
+ });
+}
+function namedProductAnswer(q,cb){
+ return loadProducts().then(function(list){
+  var best=null,bestScore=0;
+  (list||[]).forEach(function(p){
+   var name=String(p.name||'').toLowerCase();
+   var words=name.split(/[^a-z0-9]+/).filter(function(w){return w.length>=3;});
+   var score=0;
+   words.forEach(function(w){if(q.indexOf(w)!==-1)score+=w.length;});
+   if(score>bestScore){bestScore=score;best=p;}
+  });
+  if(best&&bestScore>=4){
+   lastTopic={type:'product',product:best,label:best.name};
+   var priceLine=loggedIn()&&best.price?('\n💰 Price: '+inr(best.price)+' ('+offerOf(best)+')'):'\n💰 पूरी price login करने पर दिखेगी — free account है, कोई पैसा नहीं लगता।';
+   cb({text:'🛍️ '+best.name+'\n\n'+(best.desc?String(best.desc)+'\n':'')+'🎉 '+offerOf(best)+priceLine+'\n🚚 ₹599+ के order पर delivery FREE है।',actions:[['🛍️ Products में देखिए',home('#products'),'gold'],['💬 WhatsApp पर बात कीजिए',WA_LINK,'']]});
+   return true;
+  }
+  return false;
+ });
+}
+/* ---------- Jawab ---------- */
+function answer(raw,cb){
+ var q=' '+String(raw||'').toLowerCase()+' ';
+ var repairWords=['repair','रिपेयर','theek','ठीक कर','kharab','खराब','estimate','kharch','खर्च','kitna lagega','kitne ka','charge lagega','banega','ban jayega','toot','टूट'];
+ var priceWords=['kitna','kitne','price','rate','daam','दाम','कितना','कितने','cost'];
+ /* Paani gira — pehle turant salah */
+ if(has(q,['paani','पानी','water','bheeg','भीग'])&&has(q,['gir','गिर','mein','में','damage','kharab','खराब','repair','theek','kya karun','क्या करूँ','kya karu'])){
+  lastTopic={type:'repair',label:'Water Damage'};
+  cb({text:'💧 Phone में पानी गिरा है तो तुरंत ये कीजिए:\n\n1️⃣ Phone तुरंत बंद कीजिए\n2️⃣ Charge बिल्कुल मत लगाइए\n3️⃣ SIM tray निकालकर phone को सूखी जगह रखिए\n4️⃣ चावल में रखने से ज़्यादा फ़ायदा नहीं होता — जितनी जल्दी दुकान पर दिखाएँगे, बचने की उम्मीद उतनी ज़्यादा\n\n'+estimateText('water',q),actions:[['🔧 Repair Request भेजिए','/repair/#request','gold'],['💬 WhatsApp पर बात कीजिए',WA_LINK,'']]});return;
+ }
+ /* Repair estimate */
+ for(var k in EST){ if(has(q,EST[k].keys)&&(has(q,repairWords)||has(q,priceWords))){
+   lastTopic={type:'repair',label:EST[k].label};
+   cb({text:estimateText(k,q),actions:[['🔧 Repair Request भेजिए','/repair/#request','gold'],['💬 WhatsApp पर बात कीजिए',WA_LINK,'']]});return; } }
+ /* Repair samay */
+ if(has(q,['kitna samay','kitna time','कितना समय','कितनी देर','kab milega phone','repair me kitna','theek hone me','banne me kitna'])){
+  cb({text:'⏰ Repair में लगने वाला समय problem पर निर्भर करता है:\n\n• छोटी repair (charging port, speaker, battery) — आमतौर पर उसी दिन\n• Screen बदलना — part उपलब्ध हो तो कुछ घंटों में\n• Motherboard / पानी वाला काम — जाँच के बाद ही सही समय बताया जा सकता है, कुछ दिन भी लग सकते हैं\n\nये सिर्फ़ आम अंदाज़ा है, पक्का समय phone देखने के बाद ही बताया जाएगा। Repair Request भेजिए, हम आपको बता देंगे।',actions:[['🔧 Repair Request भेजिए','/repair/#request','gold'],['📍 Repair Tracking','/repair/#track','']]});return;
+ }
+ /* Warranty */
+ if(has(q,['warranty','वारंटी','guarantee','गारंटी'])){
+  cb({text:'🛡️ Warranty काम और part के हिसाब से होती है — हर repair पर एक जैसी नहीं होती। इसलिए मैं यहाँ पक्का वादा नहीं करूँगा।\n\nRepair करवाते समय दुकान पर आपको साफ़ बता दिया जाएगा कि आपके काम पर warranty है या नहीं और कितनी है। Job Card पर भी ये लिखा रहता है। पक्की जानकारी के लिए WhatsApp पर पूछ लीजिए।',actions:[['💬 WhatsApp पर बात कीजिए',WA_LINK,''],['🔧 Repair Request भेजिए','/repair/#request','gold']]});return;
+ }
+ /* Data suraksha */
+ if(has(q,['data','डेटा','photo delete','data delete','data safe','data surakshit','data rahega'])){
+  cb({text:'🔐 Repair में आपका data सुरक्षित रखने की पूरी कोशिश होती है। फिर भी, अगर phone चालू हो रहा है तो repair से पहले अपनी ज़रूरी photos का backup ले लीजिए — ये सबसे सुरक्षित तरीक़ा है।\n\nSoftware/FRP वाले काम में data मिट सकता है, ऐसा हो तो आपको पहले ही बता दिया जाएगा।',actions:[['🔧 Repair Request भेजिए','/repair/#request','gold'],['💬 WhatsApp पर बात कीजिए',WA_LINK,'']]});return;
+ }
+ /* Pickup / ghar baithe */
+ if(has(q,['pickup','pick up','ghar se le','ghar baithe repair','घर से','home service'])){
+  cb({text:'🏠 Repair के लिए phone दुकान पर देना होता है, ताकि उसकी ठीक से जाँच हो सके। आप पहले Repair Request भेज दीजिए — problem और photo के साथ — हम estimate बता देंगे, फिर आप दुकान आकर phone दे दीजिए।\n\nकोई ख़ास दिक्क़त हो तो WhatsApp पर बात कीजिए, हम रास्ता निकालेंगे।',actions:[['🔧 Repair Request भेजिए','/repair/#request','gold'],['💬 WhatsApp पर बात कीजिए',WA_LINK,'']]});return;
+ }
+ /* Tracking */
+ if(has(q,['track','tracking','job id','status kahan','repair status','phone kahan','मेरा phone','status देख','status dekh','job card'])){
+  cb({text:'📍 आप अपने repair का status खुद देख सकते हैं। Tracking page पर अपना Job ID (जो Job Card पर लिखा होता है) और mobile number डालिए — phone की हालत, खर्च और बाक़ी रक़म सब दिख जाएगा।',actions:[['📍 Repair Tracking','/repair/#track','gold']]});return;
+ }
+ /* Pichhla topic — "uska price?" */
+ if(lastTopic&&has(q,['uska','uski','उसका','उसकी','wahi wala','price kya','daam kya','kitne ka hai','kitna hai'])&&!findCategory(q)){
+  if(lastTopic.type==='product'&&lastTopic.product){
+   var p=lastTopic.product;
+   if(loggedIn()&&p.price){cb({text:'💰 '+p.name+' की price '+inr(p.price)+' है, और '+offerOf(p)+' मिलेगा।',actions:[['🛍️ Products में देखिए',home('#products'),'gold']]});}
+   else{cb({text:'💰 '+p.name+' पर '+offerOf(p)+' मिलेगा। पूरी price देखने के लिए free account से login कीजिए — कोई पैसा नहीं लगता, सिर्फ़ mobile number और PIN से account बन जाता है।',actions:[['🛍️ Products में देखिए',home('#products'),'gold'],['💬 WhatsApp पर बात कीजिए',WA_LINK,'']]});}
+   return;
+  }
+  if(lastTopic.type==='cat'){
+   var ci=null;for(var i=0;i<CAT_KEYS.length;i++){if(CAT_KEYS[i].label===lastTopic.label)ci=CAT_KEYS[i];}
+   if(ci){productAnswer(ci,q,cb);return;}
+  }
+ }
+ if(has(q,['prime','प्राइम','repeat order','loyalty'])){
+  cb({text:'👑 Prime Customer बनना बिल्कुल free है!\n\n3 order पूरे कीजिए और आप Prime बन जाएँगे। उसके बाद हर order पर extra 3% OFF मिलेगा — Prepaid 30% offer, Referral और coupon के ऊपर भी, COD पर भी। ये छूट हमेशा के लिए है।',actions:[['👑 Prime देखिए',home('#prime'),'gold'],['🛍️ Products देखिए',home('#products'),'']]});return;}
+ if(has(q,['refer','दोस्त को','share karne par','coupon milega','earn'])){
+  cb({text:'🎁 Refer & Earn से दोनों को फ़ायदा है!\n\nआप अपना link दोस्त को भेजिए — दोस्त को पहले order पर 2% Extra OFF मिलेगा। दोस्त order करेगा तो आपको 5% OFF का coupon मिलेगा, जो ₹5,000 या उससे बड़े order पर चलेगा।',actions:[['🎁 Refer & Earn',home('#refer'),'gold']]});return;}
+ if(has(q,['offer','ऑफर','discount','छूट','sale chal'])){
+  cb({text:'🎉 अभी ये offers चल रहे हैं:\n\n• हर product पर Prepaid UPI से 30% OFF\n• COD पर 30% OFF नहीं मिलेगा (COD पर 50% advance, बाकी delivery पर)\n• ₹599 या उससे बड़े order पर FREE delivery\n• Prime Customer को हर order पर extra 3% OFF\n• दोस्त को share करने पर दोस्त को 2% OFF, आपको 5% coupon\n\nपूरी price देखने के लिए free account से login कीजिए।',actions:[['🛍️ Products देखिए',home('#products'),'gold']]});return;}
+ if(has(q,['delivery','डिलीवरी','kitne din','कितने दिन','kab milega','kab aayega','bhejte ho','courier'])){
+  cb({text:'🚚 हम पूरे India में delivery करते हैं।\n\n• ₹599 या उससे बड़े order पर delivery बिल्कुल FREE\n• ₹599 से छोटे order पर delivery charge ₹99\n\nOrder confirm होने के बाद सामान भेजा जाता है, पहुँचने में आपके शहर के हिसाब से कुछ दिन लग सकते हैं। पक्की जानकारी के लिए आप WhatsApp पर पूछ लीजिए।',actions:[['💬 WhatsApp पर बात कीजिए',WA_LINK,'']]});return;}
+ if(has(q,['cod','cash on delivery','advance','payment kaise','pay kaise','upi','पैसे कैसे','bhugtan'])){
+  cb({text:'💳 Payment के दो तरीक़े हैं:\n\n1️⃣ Prepaid UPI — पहले payment कीजिए और हर product पर 30% OFF पाइए\n2️⃣ COD — order का 50% advance UPI से, बाक़ी पैसा सामान मिलने पर। COD पर 30% OFF नहीं मिलता, लेकिन Prime Customer को COD पर भी extra 3% OFF मिलता है।',actions:[['🛍️ Products देखिए',home('#products'),'gold']]});return;}
+ if(has(q,['order kaise','order karna','kaise kharid','खरीदना है','order karun','order karu','mangwana','मंगवाना','ऑर्डर कैसे','ऑर्डर करना','कैसे करूँ','कैसे करूं','खरीदूँ','खरीदूं'])){
+  cb({text:'🛒 Order करना बहुत आसान है:\n\n1️⃣ Free account बनाकर login कीजिए (पूरी price तभी दिखेगी)\n2️⃣ पसंद का product Cart में डालिए\n3️⃣ Checkout पर नाम-पता भरिए\n4️⃣ Order WhatsApp पर confirm होगा, payment UPI से कीजिए\n\nकोई दिक्क़त हो तो हम WhatsApp पर मदद कर देंगे।',actions:[['🛍️ Products देखिए',home('#products'),'gold'],['💬 WhatsApp पर बात कीजिए',WA_LINK,'']]});return;}
+ if(has(q,['login','account ban','price nahi dikh','price kyun','दाम नहीं दिख','register','sign up'])){
+  cb({text:'👤 पूरी price देखने के लिए free account बनाना होता है — सिर्फ़ mobile number और PIN से बन जाता है, कोई पैसा नहीं लगता। Login करने पर offer वाली price दिखेगी और order भी कर पाएँगे।',actions:[['🛍️ Products देखिए',home('#products'),'gold']]});return;}
+ if(has(q,['repair','रिपेयर','phone theek','mobile theek','kharab ho gaya','services kya','kya kya repair'])){
+  cb({text:'🔧 हम सभी तरह की repair करते हैं:\n\n• Screen / Display बदलना\n• Battery बदलना\n• Charging port ठीक करना\n• Software / FRP unlock\n• पानी गिरा phone\n• Motherboard / IC level काम\n• Speaker, Mic, Camera, Back Panel\n\nआप Repair Request भेजिए — problem और phone की photo के साथ। अंदाज़न खर्च भी वहीं दिख जाएगा, और हम आपको सही estimate बता देंगे।',actions:[['🔧 Repair Request भेजिए','/repair/#request','gold'],['📍 Repair Tracking','/repair/#track','']]});return;}
+ if(has(q,['app download','app hai','android app','ऐप','application'])){
+  cb({text:'📱 हमारी free Android app है — RJ Mobile Store। Website के App Download section से आप उसे download कर सकते हैं। iPhone पर Safari से "Add to Home Screen" कर लीजिए, app जैसा ही खुलेगा।',actions:[['📱 App Download',home('#appdownload'),'gold']]});return;}
+ if(has(q,['instagram','youtube','facebook','social','reel','video dekho','review','rating','google par'])){
+  cb({text:'⭐ Google पर हमारी rating 4.8/5 है, 160 से ज़्यादा reviews के साथ — 2014 से आपकी सेवा में हैं।\n\n📸 Social media पर भी जुड़िए:\n• Instagram: @rjmobilerepairing\n• YouTube: @rjmobile-repairing\n• Facebook: rjmobileshorts\n\nWebsite पर हमारे latest videos भी दिखते हैं।',actions:[['🛍️ Products देखिए',home('#products'),'gold']]});return;}
+ if(has(q,['owner','मालिक','dukaan wala kaun','rj kaun','aap kaun','tum kaun','आप कौन','since when','kab se hai','कब से'])){
+  cb({text:'👑 मैं RJ Assistant हूँ, RJ Mobile Store का Customer Support सहायक। दुकान के Owner RJ जी हैं — 2014 से दरभंगा में आपकी सेवा में हैं, यानी 10 साल से ज़्यादा का अनुभव। Website के सबसे नीचे Owner Details में आप उनसे जुड़ भी सकते हैं।',actions:[['👑 Owner Details',home('#owner'),'gold']]});return;}
+ if(has(q,['kahan hai','कहाँ है','address','पता','location','dukaan kahan','shop kahan','map'])){
+  cb({text:'📍 हमारी दुकान RJ Mobile Repairing, दरभंगा (बिहार) में है — 2014 से आपकी सेवा में। हम पूरे India में delivery भी करते हैं, तो आप घर बैठे order कर सकते हैं। दुकान का रास्ता देखने के लिए website के menu में Google Map का option है।',actions:[['💬 WhatsApp पर बात कीजिए',WA_LINK,'']]});return;}
+ if(has(q,['timing','समय','kitne baje','कितने बजे','khulti hai','band kab','open kab'])){
+  cb({text:'🙏 दुकान के समय की पक्की जानकारी के लिए आप WhatsApp पर पूछ लीजिए, हम तुरंत बता देंगे। Online order आप किसी भी समय कर सकते हैं।',actions:[['💬 WhatsApp पर बात कीजिए',WA_LINK,'']]});return;}
+ if(has(q,['number','नंबर','phone number','call karna','baat karni','contact','संपर्क','whatsapp number','insaan se','aadmi se'])){
+  cb({text:'💬 आप हमसे सीधा WhatsApp पर बात कीजिए — ऊपर वाले हरे button को दबाइए, chat खुल जाएगी। हम आपकी पूरी मदद करेंगे।',actions:[['💬 WhatsApp पर बात कीजिए',WA_LINK,'']]});return;}
+ /* Sasta/budget/guide sawal category se, baaki naam se */
+ var ciFirst=findCategory(q);
+ if(ciFirst&&has(q,['sasta','सस्ता','sabse kam','cheap','budget','ke andar','guide','kaise chune','kaun sa lun','kaun sa lu','kitne mah','kitna mah','कौन सा','कैसे चुन'])){
+  productAnswer(ciFirst,q,cb);return;
+ }
+ namedProductAnswer(q,cb).then(function(found){
+  if(found)return;
+  var ci=findCategory(q);
+  if(ci){productAnswer(ci,q,cb);return;}
+  if(has(q,['namaste','नमस्ते','hello','hii','hey','ram ram','jai ho'])){
+   cb({text:'🙏 नमस्ते! मैं RJ Assistant हूँ। आप मुझसे offer, delivery, order, किसी product या repair के खर्च के बारे में पूछिए — मैं तुरंत बता दूँगा।',actions:[]});return;}
+  if(has(q,['dhanyavaad','धन्यवाद','thank','shukriya','bahut badhiya','acha hai'])){
+   cb({text:'🙏 आपका बहुत-बहुत धन्यवाद! कोई और सवाल हो तो बेझिझक पूछिए। आपकी सेवा में — RJ Mobile Store, Since 2014।',actions:[]});return;}
+  cb({text:'🙏 माफ़ कीजिए, ये बात मुझे ठीक से समझ नहीं आई। आप offer, delivery, order, किसी product या repair के खर्च के बारे में पूछिए — या सीधा हमारे Customer Support से WhatsApp पर बात कीजिए, हम आपकी पूरी मदद करेंगे।',actions:[['💬 WhatsApp पर बात कीजिए',WA_LINK,'']]});
+ });
+}
+function addMsg(text,who){
+ var d=document.createElement('div');d.className='rja-msg '+(who==='user'?'rja-user':'rja-bot');d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
+}
+function addActions(list){
+ if(!list||!list.length)return;
+ var wrap=document.createElement('div');wrap.className='rja-actions';
+ list.forEach(function(a){
+  if(typeof a[3]==='function'){
+   var b=document.createElement('button');b.type='button';b.className='rja-act'+(a[2]==='gold'?' gold':'');b.textContent=a[0];
+   b.addEventListener('click',a[3]);wrap.appendChild(b);return;
+  }
+  var el=document.createElement('a');el.href=a[1];
+  if(/^https?:/.test(a[1])){el.target='_blank';el.rel='noopener';}
+  el.className='rja-act'+(a[2]==='gold'?' gold':'');
+  var brand=/Instagram/.test(a[0])?'instagram':/Facebook/.test(a[0])?'facebook':/YouTube/.test(a[0])?'youtube':/WhatsApp/.test(a[0])?'whatsapp':null;
+  if(brand){el.innerHTML='<svg class="blogo" aria-hidden="true"><use href="#logo-'+brand+'"/></svg>';el.appendChild(document.createTextNode(a[0].replace(/^[📸👍▶️💬]\uFE0F?\s*/,'')));}
+  else el.textContent=a[0];
+  el.addEventListener('click',function(){closeChat();});
+  wrap.appendChild(el);
+ });
+ msgs.appendChild(wrap);msgs.scrollTop=msgs.scrollHeight;
+}
+var lastBotText='';
+var followShown=false;
+function askSolved(){
+ setTimeout(function(){
+  addMsg('क्या आपकी problem solve हो गई?','bot');
+  addActions([
+   ['✅ हाँ, हो गई',null,'gold',function(){
+     if(followShown){addMsg('🙏 बहुत-बहुत धन्यवाद! आपकी सेवा में — RJ Mobile Store, Since 2014।','bot');return;}
+     followShown=true;
+     addMsg('🎉 बहुत बढ़िया! आपकी मदद करके खुशी हुई।\n\n🙏 एक छोटी-सी request — हमें follow/subscribe कीजिए, नए products, offers और repair videos सबसे पहले आपको मिलेंगे। Google पर review देंगे तो हमारी दुकान को बहुत मदद मिलेगी। धन्यवाद!','bot');
+     addActions([
+      ['📸 Instagram @rjmobilerepairing','https://www.instagram.com/rjmobilerepairing','gold'],
+      ['👍 Facebook rjmobileshorts','https://www.facebook.com/rjmobileshorts',''],
+      ['▶️ YouTube @rjmobile-repairing','https://youtube.com/@rjmobile-repairing',''],
+      ['⭐ Google पर Review दीजिए','https://g.page/r/CfQowZnHRUxZECk/review','gold']
+     ]);
+   }],
+   ['❌ नहीं, और मदद चाहिए',null,'',function(){
+     addMsg('🙏 कोई बात नहीं, हम आपकी पूरी मदद करेंगे। आप सीधा हमारे Customer Support से WhatsApp पर बात कीजिए — RJ जी खुद आपको जवाब देंगे।','bot');
+     addActions([['💬 Customer Support — WhatsApp कीजिए',WA_LINK,'']]);
+   }]
+  ]);
+ },650);
+}
+
+function ask(text){
+ text=String(text||'').trim();if(!text)return;
+ addMsg(text,'user');input.value='';
+ var typing=addMsg('✍️ सोच रहा हूँ…','bot');
+ setTimeout(function(){
+  answer(text,function(res){
+   typing.remove();lastBotText=res.text;addMsg(res.text,'bot');addActions(res.actions);
+   if(!/माफ़ कीजिए|नमस्ते! मैं RJ Assistant हूँ। आप|आपका बहुत-बहुत धन्यवाद/.test(res.text))askSolved();
+  });
+ },420);
+}
+function speak(){
+ if(!('speechSynthesis' in window)||!lastBotText)return;
+ try{
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(lastBotText.replace(/[🤖💬🛍️🔧📍👑🎁🚚💳🛒👤📱📸🙏✍️⭐💧⏰🛡️🔐🏠🎉💡💰1️⃣2️⃣3️⃣4️⃣•]/g,''));
+  u.lang='hi-IN';u.rate=0.98;
+  var vs=speechSynthesis.getVoices().filter(function(v){return /hi/i.test(v.lang);});
+  if(vs.length)u.voice=vs[0];
+  speechSynthesis.speak(u);
+ }catch(e){}
+}
+function build(){
+ built=true;
+ panel=document.createElement('div');panel.className='rja-panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','RJ Assistant Customer Support');
+ panel.innerHTML=
+  '<div class="rja-head"><img src="/logo.png" alt="RJ Mobile Store logo"><div><b>RJ Assistant</b><span>Customer Support · Since 2014</span></div>'+
+  '<a class="rja-wahead" href="'+WA_LINK+'" target="_blank" rel="noopener">💬 WhatsApp पर बात कीजिए</a>'+
+  '<button class="rja-close" type="button" aria-label="Chat band kijiye">✕</button></div>'+
+  '<div class="rja-msgs"></div>'+
+  '<div class="rja-chips"></div>'+
+  '<div class="rja-inputrow">'+
+   '<button class="rja-iconbtn" id="rjaMic" type="button" aria-label="Bolkar poochhiye" title="Bolkar poochhiye">🎤</button>'+
+   '<input class="rja-input" type="text" placeholder="अपना सवाल लिखिए…" aria-label="Apna sawal likhiye">'+
+   '<button class="rja-iconbtn" id="rjaSpeak" type="button" aria-label="Jawab suniye" title="Jawab suniye">🔊</button>'+
+   '<button class="rja-send" type="button" aria-label="Bhejiye">➤</button>'+
+  '</div>'+
+  '<div class="rja-note">RJ Assistant आपके सवालों के जवाब देता है · इंसान से बात करने के लिए ऊपर WhatsApp button है</div>';
+ document.body.appendChild(panel);
+ msgs=panel.querySelector('.rja-msgs');input=panel.querySelector('.rja-input');
+ panel.querySelector('.rja-close').addEventListener('click',closeChat);
+ panel.querySelector('.rja-send').addEventListener('click',function(){ask(input.value);});
+ input.addEventListener('keydown',function(e){if(e.key==='Enter')ask(input.value);});
+ panel.querySelector('#rjaSpeak').addEventListener('click',speak);
+ var chips=['🎉 Offer क्या है?','🛍️ सबसे सस्ता Earbuds','🚚 Delivery कितने दिन में?','🔧 Screen repair कितना लगेगा?','💧 Phone में पानी गिर गया','👑 Prime क्या है?'];
+ var chipBox=panel.querySelector('.rja-chips');
+ chips.forEach(function(c){
+  var b=document.createElement('button');b.type='button';b.className='rja-chip';b.textContent=c;
+  b.addEventListener('click',function(){ask(c.replace(/^[^\w\u0900-\u097F]+/,''));});
+  chipBox.appendChild(b);
+ });
+ var mic=panel.querySelector('#rjaMic');
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){mic.style.display='none';}
+ else{
+  mic.addEventListener('click',function(){
+   try{
+    var rec=new SR();rec.lang='hi-IN';rec.interimResults=false;
+    mic.textContent='🔴';
+    rec.onresult=function(e){mic.textContent='🎤';ask(e.results[0][0].transcript);};
+    rec.onerror=function(){mic.textContent='🎤';addMsg('🙏 आवाज़ ठीक से सुनाई नहीं दी। आप सवाल लिखकर पूछ लीजिए।','bot');};
+    rec.onend=function(){mic.textContent='🎤';};
+    rec.start();
+   }catch(e){mic.style.display='none';}
+  });
+ }
+ if(!('speechSynthesis' in window)){panel.querySelector('#rjaSpeak').style.display='none';}
+ lastBotText='नमस्ते! मैं RJ Assistant हूँ, RJ Mobile Store का Customer Support सहायक। आप offer, delivery, order, किसी product या repair के खर्च के बारे में पूछिए।';
+ addMsg('🙏 नमस्ते! मैं RJ Assistant हूँ, RJ Mobile Store का Customer Support सहायक।\n\nआप offer, delivery, order, किसी product या repair के खर्च के बारे में पूछिए — लिखकर या 🎤 बोलकर। इंसान से बात करनी हो तो ऊपर हरा WhatsApp button है।','bot');
+}
+function openChat(){if(!built){build();loadProducts();}panel.classList.add('open');btn.setAttribute('aria-expanded','true');setTimeout(function(){input.focus();},80);}
+function closeChat(){if(panel)panel.classList.remove('open');btn.setAttribute('aria-expanded','false');if('speechSynthesis' in window)speechSynthesis.cancel();}
+btn.addEventListener('click',function(){if(panel&&panel.classList.contains('open'))closeChat();else openChat();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeChat();});
+/* Customer Support button dabane par pehle Assistant khule (WhatsApp button chat ke upar hai).
+   Order/checkout aur Owner Details wale WhatsApp seedha WhatsApp jayenge. */
+document.addEventListener('click',function(e){
+ var a=e.target.closest?e.target.closest('a[href*="wa.me/919097377388"]'):null;
+ if(!a)return;
+ if(a.closest('#owner')||a.closest('#drawer')||a.closest('.rja-panel')||a.hasAttribute('data-rja-direct'))return;
+ e.preventDefault();
+ var menu=document.getElementById('sideMenu');
+ if(menu&&menu.classList.contains('open')){var mc=document.getElementById('menuClose');if(mc)mc.click();}
+ openChat();
+});
+
+/* ---------- Floating button: tap / drag / long-press beech me laakar hide + menu se wapas ---------- */
+var floatWraps={};
+var hideTarget=null;
+function getHideTarget(){
+ if(hideTarget)return hideTarget;
+ hideTarget=document.createElement('div');hideTarget.className='rja-hide-target';hideTarget.setAttribute('aria-hidden','true');
+ hideTarget.innerHTML='<span class="rja-hide-x">✕</span><span class="rja-hide-label">Hide</span>';
+ document.body.appendChild(hideTarget);
+ return hideTarget;
+}
+function setupFloat(el,key){
+ if(!el||floatWraps[key])return;
+ var wrap=document.createElement('div');wrap.className='rja-floatwrap';wrap.id='rjaFloat-'+key;
+ var r=el.getBoundingClientRect();
+ el.parentNode.insertBefore(wrap,el);wrap.appendChild(el);
+ wrap.style.left=r.left+'px';wrap.style.top=r.top+'px';
+ try{
+  var pos=JSON.parse(localStorage.getItem('rj_float_pos3_'+key)||'null');
+  if(pos&&typeof pos.left==='number'){wrap.style.left=Math.max(4,Math.min(pos.left,innerWidth-60))+'px';wrap.style.top=Math.max(4,Math.min(pos.top,innerHeight-60))+'px';}
+  try{localStorage.removeItem('rj_float_hidden_'+key);sessionStorage.removeItem('rj_float_hidden_'+key);}catch(e2){}
+ }catch(e){}
+ floatWraps[key]=wrap;
+ var defL=r.left,defT=r.top;
+ var startX=0,startY=0,origL=0,origT=0,dragging=false,moved=false,longPressed=false,overTarget=false,longTimer=null;
+ el.addEventListener('contextmenu',function(ev){ev.preventDefault();});
+ el.addEventListener('pointerdown',function(ev){
+  startX=ev.clientX;startY=ev.clientY;origL=wrap.offsetLeft;origT=wrap.offsetTop;dragging=true;moved=false;longPressed=false;overTarget=false;
+  try{el.setPointerCapture(ev.pointerId);}catch(e){}
+  clearTimeout(longTimer);
+  longTimer=setTimeout(function(){
+   if(!dragging)return;
+   longPressed=true;wrap.classList.add('rja-longpress');getHideTarget().classList.add('show');
+   try{if(navigator.vibrate)navigator.vibrate(35);}catch(e){}
+  },400);
+ });
+ el.addEventListener('pointermove',function(ev){
+  if(!dragging)return;
+  var dx=ev.clientX-startX,dy=ev.clientY-startY;
+  if(!moved&&Math.hypot(dx,dy)<9)return;
+  moved=true;wrap.classList.add('rja-dragging');
+  var nl=Math.max(4,Math.min(origL+dx,innerWidth-wrap.offsetWidth-4));
+  var nt=Math.max(4,Math.min(origT+dy,innerHeight-wrap.offsetHeight-4));
+  wrap.style.left=nl+'px';wrap.style.top=nt+'px';
+  if(longPressed){
+   var t=getHideTarget(),tr=t.getBoundingClientRect();
+   var cx=nl+wrap.offsetWidth/2,cy=nt+wrap.offsetHeight/2;
+   var dist=Math.hypot(cx-(tr.left+tr.width/2),cy-(tr.top+tr.height/2));
+   overTarget=dist<78;
+   t.classList.toggle('hot',overTarget);
+  }
+  ev.preventDefault();
+ });
+ function endDrag(){
+  if(!dragging)return;dragging=false;clearTimeout(longTimer);
+  wrap.classList.remove('rja-dragging');wrap.classList.remove('rja-longpress');
+  var t=getHideTarget();t.classList.remove('show');t.classList.remove('hot');
+  if(longPressed&&overTarget){
+   /* Beech wale Hide target par chhoda — button hide, wapas menu/footer se aayega apni default jagah par */
+   wrap.style.display='none';
+   wrap.style.left=defL+'px';wrap.style.top=defT+'px';
+   try{localStorage.removeItem('rj_float_pos3_'+key);}catch(e){}
+  }else if(moved){
+   try{localStorage.setItem('rj_float_pos3_'+key,JSON.stringify({left:wrap.offsetLeft,top:wrap.offsetTop}));}catch(e){}
+  }
+  if(moved||longPressed){
+   var suppress=function(ev){ev.preventDefault();ev.stopPropagation();document.removeEventListener('click',suppress,true);};
+   document.addEventListener('click',suppress,true);
+   setTimeout(function(){document.removeEventListener('click',suppress,true);},350);
+  }
+  longPressed=false;overTarget=false;
+ }
+ el.addEventListener('pointerup',endDrag);
+ el.addEventListener('pointercancel',endDrag);
+}
+function restoreFloat(key){
+ var wrap=floatWraps[key];
+ if(wrap)wrap.style.display='';
+ try{localStorage.removeItem('rj_float_hidden_'+key);sessionStorage.removeItem('rj_float_hidden_'+key);}catch(e){}
+}
+setupFloat(btn,'assistant');
+setupFloat(document.querySelector('.floatwa'),'whatsapp');
+/* Menu / footer me wapas lane wale item */
+(function(){
+ function closeSideMenu(){var mc=document.getElementById('menuClose');if(mc)mc.click();}
+ var menu=document.querySelector('.sidemenu');
+ if(menu){
+  var waItem=menu.querySelector('a[href*="wa.me/919097377388"]');
+  var aItem=document.createElement('a');aItem.className='smitem';aItem.href='#';aItem.id='menuRjAssistant';
+  aItem.innerHTML='<span class="smic"><svg class="blogo" aria-hidden="true"><use href="#logo-ai"/></svg></span><span>RJ Assistant<small>Button chhupa diya ho to yahan dabakar wapas layein aur chat kholein</small></span>';
+  aItem.addEventListener('click',function(ev){ev.preventDefault();restoreFloat('assistant');closeSideMenu();openChat();});
+  var wItem=document.createElement('a');wItem.className='smitem';wItem.href=WA_LINK;wItem.target='_blank';wItem.rel='noopener';wItem.id='menuWaSupport';wItem.setAttribute('data-rja-direct','1');
+  wItem.innerHTML='<span class="smic"><svg class="blogo" aria-hidden="true"><use href="#logo-whatsapp"/></svg></span><span>WhatsApp Support<small>Button chhupa diya ho to yahan dabakar wapas layein aur WhatsApp kholein</small></span>';
+  wItem.addEventListener('click',function(){restoreFloat('whatsapp');closeSideMenu();});
+  if(waItem&&waItem.parentNode){waItem.parentNode.insertBefore(wItem,waItem.nextSibling);waItem.parentNode.insertBefore(aItem,wItem);}
+  else{menu.appendChild(aItem);menu.appendChild(wItem);}
+ }else{
+  var foot=document.querySelector('footer');
+  if(foot){
+   var d=document.createElement('div');
+   d.innerHTML='<a href="#" id="footRjAssistant"><svg class="blogo" aria-hidden="true"><use href="#logo-ai"/></svg> RJ Assistant AI</a> · <a href="'+WA_LINK+'" target="_blank" rel="noopener" id="footWaSupport" data-rja-direct="1"><svg class="blogo" aria-hidden="true"><use href="#logo-whatsapp"/></svg> WhatsApp Support</a><br><small>Button chhupa diya ho to yahan dabakar wapas layein</small>';
+   foot.appendChild(d);
+   d.querySelector('#footRjAssistant').addEventListener('click',function(ev){ev.preventDefault();restoreFloat('assistant');openChat();});
+   d.querySelector('#footWaSupport').addEventListener('click',function(){restoreFloat('whatsapp');});
+  }
+ }
+})();
+})();
+</script>
+
+<!-- Upar Jaiye (back to top) — scroll karne par dikhta hai -->
+<style>
+#backTopBtn{position:fixed;left:24px;right:auto;bottom:calc(94px + env(safe-area-inset-bottom));z-index:62;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,217,122,.55);background:rgba(8,22,42,.34);-webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);color:#ffd97a;box-shadow:0 6px 20px rgba(0,0,0,.28),0 0 14px rgba(245,166,35,.16),inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.04);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;opacity:0;transform:translateY(12px) scale(.94);pointer-events:none;transition:opacity .3s ease,transform .3s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease;-webkit-tap-highlight-color:transparent}
+#backTopBtn svg{width:21px;height:21px;display:block;filter:drop-shadow(0 1px 4px rgba(245,166,35,.45));transition:transform .25s ease}
+#backTopBtn.show{opacity:.96;transform:translateY(0) scale(1);pointer-events:auto}
+#backTopBtn:hover,#backTopBtn:focus-visible{background:rgba(245,166,35,.20);border-color:rgba(255,217,122,.95);box-shadow:0 8px 24px rgba(0,0,0,.32),0 0 22px rgba(245,166,35,.38),inset 0 1px 0 rgba(255,255,255,.30);outline:none}
+#backTopBtn:hover svg,#backTopBtn:focus-visible svg{transform:translateY(-2px)}
+#backTopBtn:active{transform:scale(.93);background:rgba(245,166,35,.28)}
+@media(max-width:760px){#backTopBtn{left:22px;right:auto;bottom:calc(88px + env(safe-area-inset-bottom));width:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){#backTopBtn,#backTopBtn svg{transition:none}}
+</style>
+<button id="backTopBtn" type="button" aria-label="ऊपर जाइए — page के सबसे ऊपर" title="ऊपर जाइए" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5.5M5.8 11.3 12 5.1l6.2 6.2" stroke="#ffd97a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+(function(){
+"use strict";
+var b=document.getElementById('backTopBtn');
+if(!b)return;
+var ticking=false;
+function update(){
+ ticking=false;
+ var y=window.scrollY||document.documentElement.scrollTop||0;
+ var show=y>600;
+ b.classList.toggle('show',show);
+ b.setAttribute('aria-hidden',show?'false':'true');
+ b.tabIndex=show?0:-1;
+}
+window.addEventListener('scroll',function(){
+ if(!ticking){ticking=true;window.requestAnimationFrame(update);}
+},{passive:true});
+window.addEventListener('resize',update,{passive:true});
+b.addEventListener('click',function(){
+ var reduce=false;
+ try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+ window.scrollTo({top:0,left:0,behavior:reduce?'auto':'smooth'});
+});
+update();
+})();
+</script>
+
+<!-- WhatsApp chat window — floating WhatsApp button dabane par yahin chat window khulti hai,
+     customer message likhta hai, Send dabane par WhatsApp par redirect (message pehle se bhara) -->
+<style>
+.rjwa-win{position:fixed;left:14px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:79;width:min(340px,calc(100vw - 28px));border-radius:16px;overflow:hidden;background:#ece5dd;box-shadow:0 18px 48px rgba(0,0,0,.5);font-family:inherit;display:none;transform-origin:bottom left}
+.rjwa-win.open{display:block;animation:rjwaPop .22s ease}
+@keyframes rjwaPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rjwa-win.open{animation:none}}
+.rjwa-head{display:flex;align-items:center;gap:10px;padding:11px 12px;background:linear-gradient(135deg,#075e54,#128c7e);color:#fff}
+.rjwa-ava{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:cover;flex:none}
+.rjwa-headtext{flex:1;min-width:0}
+.rjwa-headtext b{display:block;font-size:15.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rjwa-headtext span{display:flex;align-items:center;gap:5px;font-size:12px;color:rgba(255,255,255,.88)}
+.rjwa-dot{width:8px;height:8px;border-radius:50%;background:#25d366;box-shadow:0 0 0 2px rgba(37,211,102,.35);flex:none}
+.rjwa-close{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.rjwa-close:active{background:rgba(255,255,255,.28)}
+.rjwa-body{padding:14px 12px 10px;background:#ece5dd;background-image:radial-gradient(rgba(7,94,84,.07) 1px,transparent 1.4px);background-size:18px 18px;max-height:min(300px,44dvh);overflow-y:auto}
+.rjwa-bubble{position:relative;max-width:88%;background:#fff;color:#111b21;border-radius:10px;border-top-left-radius:2px;padding:9px 11px 7px;font-size:14.5px;line-height:1.55;box-shadow:0 1px 1.5px rgba(0,0,0,.16)}
+.rjwa-bubble small{display:block;text-align:right;color:#8696a0;font-size:11px;margin-top:3px}
+.rjwa-chips{display:flex;flex-wrap:wrap;gap:7px;padding:2px 12px 12px;background:#ece5dd}
+.rjwa-chip{border:1.5px solid #128c7e;background:#fff;color:#075e54;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.rjwa-chip:active{background:#d9fdd3}
+.rjwa-row{display:flex;align-items:flex-end;gap:8px;padding:9px 10px calc(10px + env(safe-area-inset-bottom));background:#f0f2f5}
+.rjwa-input{flex:1;min-width:0;border:0;border-radius:22px;background:#fff;color:#111b21;padding:11px 15px;font-size:15px;line-height:1.4;font-family:inherit;outline:none;resize:none;max-height:96px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.rjwa-input::placeholder{color:#8696a0}
+.rjwa-send{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#00a884;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.rjwa-send svg{width:22px;height:22px;display:block;margin-left:2px}
+.rjwa-send:disabled{background:#b6c2c9;box-shadow:none;cursor:default}
+.rjwa-send:not(:disabled):active{transform:scale(.93)}
+body.rjwa-open #backTopBtn{opacity:0!important;pointer-events:none!important}
+</style>
+<div class="rjwa-win" id="rjwaWin" role="dialog" aria-modal="false" aria-label="RJ Mobile Store — WhatsApp chat" aria-hidden="true">
+ <div class="rjwa-head">
+  <img class="rjwa-ava" src="/logo.png" alt="" width="40" height="40">
+  <div class="rjwa-headtext"><b>RJ Mobile Store</b><span><i class="rjwa-dot"></i>Online — आमतौर पर जल्दी जवाब मिलता है</span></div>
+  <button class="rjwa-close" id="rjwaClose" type="button" aria-label="Chat window बंद कीजिए">✕</button>
+ </div>
+ <div class="rjwa-body">
+  <div class="rjwa-bubble">नमस्ते 🙏 RJ Mobile Store में आपका स्वागत है।<br>आप अपना सवाल नीचे लिखकर Send कीजिए — आपकी chat WhatsApp पर खुल जाएगी।<small>अभी</small></div>
+ </div>
+ <div class="rjwa-chips">
+  <button class="rjwa-chip" type="button" data-rjwa-msg="नमस्ते, मुझे एक product की price पूछनी है।">💰 Price पूछना है</button>
+  <button class="rjwa-chip" type="button" data-rjwa-msg="नमस्ते, मुझे order करना है।">🛒 Order करना है</button>
+  <button class="rjwa-chip" type="button" data-rjwa-msg="नमस्ते, मुझे अपने mobile की repairing करवानी है।">🔧 Repairing</button>
+ </div>
+ <div class="rjwa-row">
+  <textarea class="rjwa-input" id="rjwaInput" rows="1" placeholder="Message लिखिए..." aria-label="WhatsApp message लिखिए"></textarea>
+  <button class="rjwa-send" id="rjwaSend" type="button" aria-label="WhatsApp पर Send कीजिए" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z" fill="#fff"/></svg></button>
+ </div>
+</div>
+<script>
+(function(){
+"use strict";
+var win=document.getElementById('rjwaWin');
+var input=document.getElementById('rjwaInput');
+var sendBtn=document.getElementById('rjwaSend');
+var closeBtn=document.getElementById('rjwaClose');
+var waBtn=document.querySelector('.floatwa');
+if(!win||!input||!sendBtn||!waBtn)return;
+waBtn.setAttribute('aria-haspopup','dialog');
+waBtn.setAttribute('aria-expanded','false');
+waBtn.setAttribute('title','WhatsApp Support — chat कीजिए');
+function isOpen(){return win.classList.contains('open');}
+function syncSend(){
+ var has=input.value.trim().length>0;
+ sendBtn.disabled=!has;
+ input.style.height='auto';
+ input.style.height=Math.min(input.scrollHeight,96)+'px';
+}
+function openWin(){
+ var aiPanel=document.querySelector('.rja-panel.open');
+ if(aiPanel)aiPanel.classList.remove('open');
+ win.classList.add('open');
+ win.setAttribute('aria-hidden','false');
+ document.body.classList.add('rjwa-open');
+ waBtn.setAttribute('aria-expanded','true');
+ syncSend();
+ setTimeout(function(){try{input.focus({preventScroll:true});}catch(e){input.focus();}},90);
+}
+function closeWin(){
+ win.classList.remove('open');
+ win.setAttribute('aria-hidden','true');
+ document.body.classList.remove('rjwa-open');
+ waBtn.setAttribute('aria-expanded','false');
+}
+/* Drag / long-press ke baad wala click chat window na khole (hide wala behavior pehle jaisa) */
+var downX=0,downY=0,downT=0,suppressUntil=0;
+waBtn.addEventListener('pointerdown',function(ev){downX=ev.clientX;downY=ev.clientY;downT=Date.now();});
+waBtn.addEventListener('pointerup',function(ev){
+ if(Math.hypot(ev.clientX-downX,ev.clientY-downY)>9||Date.now()-downT>=380)suppressUntil=Date.now()+450;
+});
+/* Floating WhatsApp tap = yahin chat window (seedha WhatsApp nahi) */
+document.addEventListener('click',function(ev){
+ var a=ev.target.closest?ev.target.closest('.floatwa'):null;
+ if(!a)return;
+ ev.preventDefault();ev.stopPropagation();
+ if(Date.now()<suppressUntil)return;
+ if(isOpen())closeWin();else openWin();
+},true);
+/* Bahar tap par band */
+document.addEventListener('pointerdown',function(ev){
+ if(!isOpen())return;
+ if(win.contains(ev.target))return;
+ if(ev.target.closest&&ev.target.closest('.floatwa'))return;
+ closeWin();
+},true);
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&isOpen())closeWin();});
+closeBtn.addEventListener('click',closeWin);
+Array.prototype.forEach.call(win.querySelectorAll('.rjwa-chip'),function(chip){
+ chip.addEventListener('click',function(){
+  input.value=chip.getAttribute('data-rjwa-msg')||'';
+  syncSend();
+  try{input.focus({preventScroll:true});}catch(e){input.focus();}
+ });
+});
+input.addEventListener('input',syncSend);
+input.addEventListener('keydown',function(ev){
+ if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();doSend();}
+});
+function doSend(){
+ var msg=input.value.trim();
+ if(!msg){syncSend();return;}
+ var url='https://wa.me/919097377388?text='+encodeURIComponent(msg);
+ var opened=window.open(url,'_blank');
+ if(!opened)window.location.href=url;
+ input.value='';syncSend();closeWin();
+}
+sendBtn.addEventListener('click',doSend);
+})();
+</script>
+</body>
+</html>

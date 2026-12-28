@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="hi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RJ AI Assistant</title><meta name="theme-color" content="#07162e">
+<style>
+:root{--navy:#07162e;--navy2:#0d2447;--gold:#f5b921;--gold2:#ffd65c;--bg:#eef2f8;--ink:#12213a;--muted:#66758c;--line:#dfe7f2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:980px;margin:auto;padding:0 14px 30px}
+header{background:radial-gradient(700px 320px at 85% -80px,#27579a 0,transparent 60%),linear-gradient(145deg,var(--navy),var(--navy2));color:#fff;padding:22px 0 54px;border-radius:0 0 30px 30px}
+.top{display:flex;align-items:center;gap:13px}.logo{width:58px;height:58px;border-radius:17px;background:linear-gradient(145deg,var(--gold2),var(--gold));color:var(--navy);display:grid;place-items:center;font-weight:950;font-size:25px}
+h1{font-size:clamp(25px,6vw,38px);margin:0;line-height:1.05}h1 span{color:var(--gold2)}.tag{opacity:.85;margin-top:5px;font-size:14px}
+.badge{display:inline-flex;margin-top:16px;padding:7px 11px;border:1px solid #ffffff33;border-radius:999px;background:#ffffff14;font-size:13px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:-34px;position:relative;z-index:2;box-shadow:0 16px 38px #12213a24}
+.panel p{color:var(--muted);line-height:1.55}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.quick button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-weight:750;font-size:13px;cursor:pointer}
+.chat{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+.msg{max-width:94%;padding:13px 15px;border-radius:18px;line-height:1.65;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.msg.user{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{align-self:flex-start;background:#fbfcfe;border:1px solid var(--line);border-bottom-left-radius:6px;width:100%}
+.msg.ai a{color:#174a8b;font-weight:800}
+.conf{display:inline-block;padding:5px 11px;border-radius:999px;font-weight:900;font-size:13px;margin:4px 0}
+.conf.hi{background:#e2f5ec;color:#0b7a55}.conf.mid{background:#fff3cf;color:#8a6500}.conf.low{background:#ffe8e8;color:#a51d1d}
+.models{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.model{background:#eaf1ff;border:1px solid #c9dcf5;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:750}
+.src{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:13px}.src div{margin:6px 0}
+.askrow{display:flex;gap:8px;margin-top:14px;position:sticky;bottom:12px}
+.askrow input{flex:1;border:2px solid var(--line);border-radius:15px;padding:14px;background:#fff;font-size:16px;box-shadow:0 8px 24px #12213a1a}
+.askrow button{border:0;border-radius:15px;padding:0 20px;font-weight:950;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);cursor:pointer}
+.askrow button:disabled{opacity:.55}
+.notice{margin-top:14px;background:#fff7df;border:1px solid #f3d98b;color:#6d4a00;border-radius:16px;padding:13px 15px;line-height:1.55;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;padding:24px 10px 8px}
+.typing{color:var(--muted);font-style:italic}
+.imgs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.imgs figure{margin:0;width:31%;min-width:96px}
+.imgs img{width:100%;height:110px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#e8eef7}
+.imgs figcaption{font-size:11px;color:var(--muted);line-height:1.35;margin-top:4px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.offbtn{margin-top:12px;width:100%;border:0;border-radius:15px;padding:14px;font-weight:950;background:var(--navy);color:#fff;cursor:pointer}
+.off{display:none;margin-top:14px}.off.open{display:block}
+.off h3{margin:16px 0 8px}.off video{width:100%;border-radius:16px;background:#000}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid img{width:100%;height:110px;object-fit:cover;border-radius:12px}
+.guides a{display:block;padding:11px 13px;border:1px solid var(--line);border-radius:13px;margin:7px 0;color:var(--ink);text-decoration:none;font-weight:750;background:#fbfcfe}
+</style></head><body>
+<header><div class="wrap" style="padding-bottom:0">
+<div class="top"><div class="logo">RJ</div><div><h1>RJ <span>AI Assistant</span></h1><div class="tag">Mobile repairing का कोई भी सवाल पूछिए</div></div></div>
+<div class="badge">⭐ RJ Mobile Repairing · Since 2014 · दरभंगा का भरोसा</div>
+</div></header>
+<main class="wrap">
+<section class="panel">
+<p>पूछिए — किस mobile का <b>temper, display/folder, frame, charging pin</b> किस model में लगेगा, या repairing की कोई भी जानकारी। AI पहले <b>internet पर research</b> करता है, फिर sources cross-check करके <b>exact model list</b> देता है, साथ में सही होने का <b>confidence %</b> भी दिखता है। Internet के लिए net ON चाहिए।</p>
+<div class="quick">
+<button type="button" onclick="quickAsk(this)">Samsung F16 का display किसमें लगेगा?</button>
+<button type="button" onclick="quickAsk(this)">Redmi Note 11 का display किसमें लगेगा?</button>
+<button type="button" onclick="quickAsk(this)">Samsung A32 का temper किसमें लगेगा?</button>
+<button type="button" onclick="quickAsk(this)">Vivo Y20 का frame किसमें लगेगा?</button>
+<button type="button" onclick="quickAsk(this)">Realme C11 charging pin किसमें लगेगा?</button>
+<button type="button" onclick="quickAsk(this)">Phone charge नहीं हो रहा, क्या check करूँ?</button>
+</div>
+<div class="chat" id="chatBox"></div>
+<div class="askrow"><input id="askInput" type="text" placeholder="अपना सवाल लिखिए..." autocomplete="off"><button id="askBtn" type="button" onclick="askAI()">पूछिए</button></div>
+<button class="offbtn" type="button" onclick="document.getElementById('offBox').classList.toggle('open')">📚 Offline Guides, Catalog और Shop Reel (बिना net)</button>
+<div class="off" id="offBox">
+<h3>🎬 RJ Mobile Store Reel</h3><video controls preload="metadata" src="offline/shop-reel.mp4"></video>
+<h3>📖 Repairing Guides (offline)</h3><div class="guides"><a href="offline/guides/phone-me-paani-gir-jaye-to-kya-karein/index.html">💧 Phone में पानी गिर जाए तो क्या करें?</a><a href="offline/guides/mobile-screen-badalne-ka-kharch/index.html">📱 Mobile Screen बदलने का खर्च</a><a href="offline/guides/original-vs-duplicate-screen-fark/index.html">🔍 Original vs Duplicate Screen फर्क</a><a href="offline/guides/charging-slow-ya-charge-nahi-ho-raha/index.html">🔌 Charging Slow / Charge नहीं हो रहा</a><a href="offline/guides/battery-jaldi-khatm-hone-ke-karan/index.html">🔋 Battery जल्दी खत्म क्यों होती है?</a><a href="offline/guides/phone-hang-slow-chal-raha-hai/index.html">🐌 Phone Hang / Slow चल रहा है</a><a href="offline/guides/phone-garam-hota-hai/index.html">🌡️ Phone बहुत गर्म होता है</a><a href="offline/guides/camera-blur-photo-aa-rahi-hai/index.html">📷 Camera Blur Photo आ रही है</a><a href="offline/guides/speaker-mic-awaaz-problem/index.html">🔊 Speaker / Mic आवाज़ Problem</a><a href="offline/guides/frp-google-lock-kya-hai/index.html">🔐 FRP / Google Lock क्या है?</a></div>
+<h3>🛍️ Product Catalog (offline photos)</h3><div class="grid"><img loading="lazy" src="offline/photos/3in1-cable.jpg" alt=""><img loading="lazy" src="offline/photos/banner-djw-m4-ultra.jpg" alt=""><img loading="lazy" src="offline/photos/banner-e88-evo-drone.jpg" alt=""><img loading="lazy" src="offline/photos/banner-k8-single-mic.jpg" alt=""><img loading="lazy" src="offline/photos/banner-k9-dual-mic.jpg" alt=""><img loading="lazy" src="offline/photos/banner-m3-max-drone.jpg" alt=""><img loading="lazy" src="offline/photos/banner-premium-dual-mic.jpg" alt=""><img loading="lazy" src="offline/photos/boat-airdopes-prime-512.jpg" alt=""><img loading="lazy" src="offline/photos/djw-m4-ultra-drone.jpg" alt=""><img loading="lazy" src="offline/photos/e88-evo-drone.jpg" alt=""><img loading="lazy" src="offline/photos/e88-pro-drone.jpg" alt=""><img loading="lazy" src="offline/photos/fame-power-bank.jpg" alt=""><img loading="lazy" src="offline/photos/k8-single-mic.jpg" alt=""><img loading="lazy" src="offline/photos/k9-dual-mic.jpg" alt=""><img loading="lazy" src="offline/photos/led-projector.jpg" alt=""><img loading="lazy" src="offline/photos/m3-max-drone.jpg" alt=""><img loading="lazy" src="offline/photos/meibo-arc-tempered-glass.jpg" alt=""><img loading="lazy" src="offline/photos/mini-cooling-fan.jpg" alt=""><img loading="lazy" src="offline/photos/office-mobile-stand.jpg" alt=""><img loading="lazy" src="offline/photos/oneplus-typec-aux-adapter.jpg" alt=""><img loading="lazy" src="offline/photos/otg-lighter.jpg" alt=""><img loading="lazy" src="offline/photos/panasonic-battery.jpg" alt=""><img loading="lazy" src="offline/photos/premium-dual-mic.jpg" alt=""><img loading="lazy" src="offline/photos/realme-buds-2.jpg" alt=""><img loading="lazy" src="offline/photos/realme-buds-t200-lite.jpg" alt=""><img loading="lazy" src="offline/photos/samsung-ultra-cover-brown.jpg" alt=""><img loading="lazy" src="offline/photos/samsung-ultra-cover-grey.jpg" alt=""><img loading="lazy" src="offline/photos/savings-box.jpg" alt=""><img loading="lazy" src="offline/photos/smart-watch-ws-x9.jpg" alt=""><img loading="lazy" src="offline/photos/usb-hub.jpg" alt=""><img loading="lazy" src="offline/photos/vip-cool-fan.jpg" alt=""></div>
+<h3>🎨 Shop Posters</h3><div class="grid"><img loading="lazy" src="offline/posters/post1-drone-status.jpg" alt=""><img loading="lazy" src="offline/posters/post1-drone.jpg" alt=""><img loading="lazy" src="offline/posters/post2-20off-sale-status.jpg" alt=""><img loading="lazy" src="offline/posters/post2-20off-sale.jpg" alt=""><img loading="lazy" src="offline/posters/post3-premium-cover-glass-status.jpg" alt=""><img loading="lazy" src="offline/posters/post3-premium-cover-glass.jpg" alt=""><img loading="lazy" src="offline/posters/post4-mobile-repairing-status.jpg" alt=""><img loading="lazy" src="offline/posters/post4-mobile-repairing.jpg" alt=""><img loading="lazy" src="offline/posters/post5-refer-prime-status.jpg" alt=""><img loading="lazy" src="offline/posters/post5-refer-prime.jpg" alt=""></div></div>
+<div class="notice"><b>⚠️ ध्यान दीजिए:</b> Confidence 80% से कम हो तो जवाब पक्का नहीं है। Part लगाने से पहले connector, size, frame और 4G/5G version <b>check करके लगाएँ</b>।</div>
+</section>
+<footer><b>RJ AI Assistant</b><br>Internet research + free AI · कोई paid service नहीं</footer>
+</main>
+<script>
+const DEFAULT_DATA=[
+ {brand:'Redmi / Poco',group:'Redmi Note 11 AMOLED Group',models:['Redmi Note 11','Redmi Note 11S','Poco M4 Pro 4G'],type:'AMOLED',size:'6.43 inch',frame:'With / Without frame — check',note:'आम तौर पर एक ही family का combo आता है। Fingerprint side-mounted है; connector और frame match करके लगाएँ।'},
+ {brand:'Redmi / Poco',group:'Redmi Note 10 AMOLED Group',models:['Redmi Note 10','Redmi Note 10S','Poco M5s'],type:'AMOLED',size:'6.43 inch',frame:'With / Without frame — check',note:'Note 10 Pro/Pro Max इससे अलग है। Exact model देखकर ही combo चुनें।'},
+ {brand:'Redmi / Poco',group:'Redmi 9A LCD Group',models:['Redmi 9A','Redmi 9C','Redmi 10A','Poco C3','Poco C31'],type:'IPS LCD',size:'6.53 inch',frame:'Check करके लगाएँ',note:'Waterdrop notch family है। Sensor/flex position पुराने display से match कीजिए।'},
+ {brand:'Redmi / Poco',group:'Redmi Note 9 LCD Group',models:['Redmi Note 9','Redmi 10X 4G'],type:'IPS LCD',size:'6.53 inch',frame:'Check करके लगाएँ',note:'Note 9 Pro और Note 9 Pro Max का display अलग आता है — check करके लगाएँ।'},
+ {brand:'Samsung',group:'Samsung A52 AMOLED Group',models:['Galaxy A52','Galaxy A52s 5G'],type:'AMOLED',size:'6.5 inch',frame:'With / Without frame — check',note:'In-display fingerprint वाला combo है। A53 से mix न करें; connector match ज़रूरी है।'},
+ {brand:'Samsung',group:'Samsung A32 / M32 AMOLED Group',models:['Galaxy A32 4G','Galaxy M32','Galaxy A22 4G'],type:'AMOLED',size:'6.4 inch',frame:'Check करके लगाएँ',note:'A32 5G का display अलग है। 4G version confirm करके ही लगाएँ।'},
+ {brand:'Samsung',group:'Samsung M31 AMOLED Group',models:['Galaxy M31','Galaxy M31s','Galaxy F41'],type:'AMOLED',size:'6.4 inch',frame:'Check करके लगाएँ',note:'Common family group है, फिर भी flex/connector और frame पहले match कीजिए।'},
+ {brand:'Samsung',group:'Samsung A12 LCD Group',models:['Galaxy A12','Galaxy M12','Galaxy F12'],type:'IPS LCD',size:'6.5 inch',frame:'Check करके लगाएँ',note:'A02/A02s/A03s जैसे models से बिना match किए mix न करें।'},
+ {brand:'Samsung',group:'Samsung A12 Universal Folder',models:['Galaxy A12','Galaxy M23 5G','Galaxy M32 5G','Galaxy M33','Galaxy M33 5G','Galaxy A022','Galaxy A326','Galaxy M022','Galaxy M127','Galaxy M326','Galaxy M12'],type:'Universal Folder',size:'Check करके लगाएँ',frame:'Check करके लगाएँ',note:'RJ के बताए अनुसार Samsung A12 Universal Folder इन models में support करता है। लगाने से पहले connector, frame और exact model number match कर लीजिए।'},
+ {brand:'Samsung',group:'Samsung A15 Folder',models:['Galaxy A15','Galaxy A15 5G','Galaxy A15 4G','Galaxy F15','Galaxy F15 5G','Galaxy M15','Galaxy M15 5G'],type:'Folder',size:'Check करके लगाएँ',frame:'Check करके लगाएँ',note:'RJ के बताए अनुसार Samsung A15 Folder इन models में support करता है। लगाने से पहले connector, frame और exact model number match कर लीजिए।'},
+ {brand:'Vivo',group:'Vivo Y16 Universal Folder',models:['Vivo Y16','Vivo Y20g','Vivo Y01','Vivo Y02s','Vivo Y12 new','Vivo Y12g','Vivo Y15a','Vivo Y15c','Vivo Y17s','Vivo Y20','Vivo Y21','Vivo Y21a','Vivo Y21e','Vivo Y21g','Vivo Y21s','Vivo Y21t','Vivo Y22','Vivo Y22 new','Vivo Y22s','Vivo Y28 5G','Vivo Y30 5G','Vivo Y32','Vivo Y33 5G','Vivo Y33t','Vivo Y36','Vivo Y36i'],type:'Universal Folder',size:'Check करके लगाएँ',frame:'Check करके लगाएँ',note:'RJ के बताए अनुसार Vivo Y16 Universal Folder इन models में support करता है। लगाने से पहले connector, frame और exact model number match कर लीजिए।'},
+ {brand:'Vivo',group:'Vivo Y20 LCD Group',models:['Vivo Y20','Vivo Y20i','Vivo Y20s','Vivo Y12s','Vivo Y11s'],type:'IPS LCD',size:'6.51 inch',frame:'Check करके लगाएँ',note:'एक ही design family के common models हैं। Flex की position match करके लगाएँ।'},
+ {brand:'Vivo',group:'Vivo Y21 LCD Group',models:['Vivo Y21','Vivo Y21s','Vivo Y33s','Vivo Y33T'],type:'IPS LCD',size:'6.51 inch',frame:'Check करके लगाएँ',note:'Model suffix ध्यान से देखें; connector अलग मिले तो ज़बरदस्ती fit न करें।'},
+ {brand:'Oppo / Realme',group:'Realme C11 / C15 LCD Group',models:['Realme C11','Realme C12','Realme C15','Narzo 20','Narzo 30A'],type:'IPS LCD',size:'6.5 inch',frame:'Check करके लगाएँ',note:'पुरानी C-series family है। C11 2021 version अलग हो सकता है — check करके लगाएँ।'},
+ {brand:'Oppo / Realme',group:'Oppo A15 LCD Group',models:['Oppo A15','Oppo A15s','Oppo A16K'],type:'IPS LCD',size:'6.52 inch',frame:'Check करके लगाएँ',note:'A16/A16s से mix न करें। Notch और flex match ज़रूरी है।'},
+ {brand:'Oppo / Realme',group:'Realme 8 / Narzo 30 AMOLED Group',models:['Realme 8 4G','Realme 8 Pro','Narzo 30 4G'],type:'AMOLED',size:'6.4 inch',frame:'Check करके लगाएँ',note:'Realme 8 5G का LCD display अलग है। 4G confirm करके लगाएँ।'},
+ {brand:'Infinix / Tecno',group:'Infinix Hot 10 / 11 Group',models:['Infinix Hot 10','Infinix Hot 11','Infinix Hot 10S'],type:'IPS LCD',size:'6.78 inch',frame:'Check करके लगाएँ',note:'बड़ी screen family है; Hot 10 Play/Hot 11 Play से बिना match किए न लगाएँ।'},
+ {brand:'Infinix / Tecno',group:'Tecno Spark / Infinix Smart Group',models:['Tecno Spark 6 Go','Infinix Smart 5','Infinix Hot 10 Lite'],type:'IPS LCD',size:'6.52 inch',frame:'Check करके लगाएँ',note:'Budget family के common models हैं। Connector और sensor position match कीजिए।'}
+];
+const $=id=>document.getElementById(id);
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9\u0900-\u097f]+/g,' ').trim();
+const esc=x=>String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function allData(){try{const x=JSON.parse(localStorage.getItem('rjDisplayDataV1')||'null');if(Array.isArray(x)&&x.length){const names=new Set(x.map(d=>d.group));return x.concat(DEFAULT_DATA.filter(d=>!names.has(d.group)))}}catch(e){}return DEFAULT_DATA}
+function addMsg(who,text,html){const d=document.createElement('div');d.className='msg '+who;if(html)d.innerHTML=html;else d.textContent=text;$('chatBox').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'end'});return d}
+addMsg('ai','नमस्ते भाई 🙏 मैं RJ AI Assistant हूँ।\nMobile repairing का कुछ भी पूछिए — जैसे “Samsung F16 का display किसमें लगेगा?” या “Vivo Y20 temper किसमें लगेगा?”\nपहले internet पर research करके, फिर exact जवाब confidence % के साथ दूँगा।');
+function quickAsk(b){$('askInput').value=b.textContent.trim();askAI()}
+$('askInput').addEventListener('keydown',e=>{if(e.key==='Enter')askAI()});
+
+const STOP=new Set(('ka ki ke ko me mein hai hain lagega lagegi lagta lagti kis kisme kismein wala wali konsa konsi kaun sa si aur ya bhi to kya batao bataiye please bhai display folder combo temper glass frame charging pin board cc screen touch panel part mobile phone smartphone model compatible compatibility replacement universal support folder').split(' '));
+const HSTOP=['का','की','के','को','में','है','हैं','लगेगा','लगेगी','किस','किसमें','वाला','वाली','कौन','सा','सी','और','या','भी','तो','क्या','बताओ','बताइए','भाई','टेम्पर','डिस्प्ले','फ्रेम','चार्जिंग','पिन','फोल्डर','मोबाइल','फोन'];
+function detectPart(q){const t=q.toLowerCase();
+ if(/temper|टेम्पर|screen ?guard/.test(t))return{key:'temper',hi:'Temper Glass',en:'tempered glass screen guard compatible'};
+ if(/charging|चार्जिंग|cc board|sub board/.test(t))return{key:'charging',hi:'Charging Pin / Board',en:'charging board pin sub board compatible'};
+ if(/frame|फ्रेम|housing|body|बॉडी/.test(t))return{key:'frame',hi:'Frame / Body',en:'middle frame housing compatible'};
+ if(/display|डिस्प्ले|folder|फोल्डर|combo|screen|touch/.test(t))return{key:'display',hi:'Display / Folder',en:'display combo folder compatible'};
+ return{key:'general',hi:'जानकारी',en:''}}
+function modelTokens(q){return norm(q).split(' ').filter(w=>w&&!STOP.has(w)&&!HSTOP.includes(w))}
+function localHits(tokens,q){if(!tokens.length)return[];const key=tokens.join(' '),qn=norm(q);
+ const scored=allData().map(d=>{
+  const models=d.models.map(norm),hay=norm([d.brand,d.group,...d.models].join(' '));
+  if(!(hay.includes(key)||tokens.every(t=>hay.includes(t))))return null;
+  let score=0;
+  if(norm(d.group).includes(key))score+=100;               // group ka naam hi poocha hai (jaise Vivo Y16 Universal Folder)
+  if(models.includes(key))score+=60;                        // exact model list me hai
+  if(models.some(m=>m.startsWith(key+' ')))score+=30;
+  if(/universal/.test(qn)&&/universal/.test(norm(d.group)))score+=50;
+  return{d,score}}).filter(Boolean).sort((a,b)=>b.score-a.score);
+ if(!scored.length)return[];
+ // Sabse pakka match akela jeete to sirf wahi group dikhao, bheed nahi
+ if(scored.length===1||scored[0].score>=scored[1].score+40)return[scored[0].d];
+ return scored.slice(0,3).map(x=>x.d)}
+
+let seq=0;const waiters={},searchWaiters={},imageWaiters={};
+window.__rjAiCallback=(id,json)=>{const w=waiters[id];if(w){delete waiters[id];w(json||'')}};
+window.__rjSearchCallback=(id,json)=>{const w=searchWaiters[id];if(w){delete searchWaiters[id];w(json||'[]')}};
+window.__rjImageCallback=(id,json)=>{const w=imageWaiters[id];if(w){delete imageWaiters[id];w(json||'[]')}};
+function aiChat(prompt){return new Promise(res=>{
+ if(!(window.AndroidBridge&&AndroidBridge.aiChat)){res(null);return}
+ const id='a'+(++seq);waiters[id]=j=>{try{const o=JSON.parse(j||'{}');res(o.ok&&o.text?o:null)}catch(e){res(null)}};
+ try{AndroidBridge.aiChat(prompt,id)}catch(e){delete waiters[id];res(null);return}
+ setTimeout(()=>{if(waiters[id]){delete waiters[id];res(null)}},70000)})}
+function webSearch(query){return new Promise(res=>{
+ if(!(window.AndroidBridge&&AndroidBridge.webSearch)){res([]);return}
+ const id='s'+(++seq);searchWaiters[id]=j=>{try{const o=JSON.parse(j||'[]');res(Array.isArray(o)?o:[])}catch(e){res([])}};
+ try{AndroidBridge.webSearch(query,id)}catch(e){delete searchWaiters[id];res([]);return}
+ setTimeout(()=>{if(searchWaiters[id]){delete searchWaiters[id];res([])}},20000)})}
+
+function imageSearch(query){return new Promise(res=>{
+ if(!(window.AndroidBridge&&AndroidBridge.imageSearch)){res([]);return}
+ const id='i'+(++seq);imageWaiters[id]=j=>{try{const o=JSON.parse(j||'[]');res(Array.isArray(o)?o:[])}catch(e){res([])}};
+ try{AndroidBridge.imageSearch(query,id)}catch(e){delete imageWaiters[id];res([]);return}
+ setTimeout(()=>{if(imageWaiters[id]){delete imageWaiters[id];res([])}},15000)})}
+function imgHtml(images,part,tokens){
+ const label=esc(tokens.join(' ')+' '+part.hi);
+ const list=(images||[]).filter(x=>x&&x.thumb).slice(0,3);
+ if(!list.length)return '<div class="imgs"><figure><img src="offline/parts/'+part.key+'.jpg" alt="'+label+'"><figcaption>'+label+' (photo net se nahi mili)</figcaption></figure></div>';
+ return '<div class="imgs">'+list.map(x=>'<figure><img loading="lazy" src="'+esc(x.thumb)+'" onerror="this.onerror=null;this.src=\'offline/parts/'+part.key+'.jpg\'" onclick="AndroidBridge.openUrl(\''+esc(x.full||x.thumb).replace(/'/g,"\\'")+'\')" alt="'+label+'"><figcaption>'+esc((x.title||label).slice(0,70))+'</figcaption></figure>').join('')+'</div>';
+}
+// --- Research: search queries, junk filter, source scoring ---
+const JUNK=/flipkart|amazon\.|meesho|myntra|snapdeal|jiomart|paytmmall|shopclues|official store|buy .*online|online at best price|price in india|mobiles online|phones online|latest .*models & prices/i;
+const GOOD=/display|folder|combo|compatible|compatibility|lcd|screen|temper|glass|frame|housing|charging|spare|touch/i;
+function buildQueries(q,part,tokens){
+ const model=tokens.join(' ');
+ if(part.key==='general')return[q+' mobile repairing'];
+ const partEn={display:'display combo folder',temper:'tempered glass',frame:'middle frame housing',charging:'charging board pin'}[part.key];
+ return[
+  model+' '+partEn+' compatible models',
+  model+' universal '+partEn.split(' ')[0]+' support models list',
+  '"'+model+'" '+partEn+' compatible with'
+ ]}
+function scoreSource(r,tokens){
+ const hay=norm((r.title||'')+' '+(r.snip||'')+' '+(r.url||''));
+ if(JUNK.test((r.title||'')+' '+(r.url||'')))return-1;
+ const modelHit=tokens.filter(t=>hay.includes(t)).length;
+ if(tokens.length&&modelHit===0)return-1;              // model ka naam hi nahi = bekaar
+ let sc=modelHit*10;
+ if(GOOD.test(hay))sc+=8;
+ if(/compatible|compatibility|universal|support/.test(hay))sc+=10;
+ if(/spare|parts|repair|technician/.test(hay))sc+=4;
+ return sc}
+async function research(q,part,tokens,status){
+ const queries=buildQueries(q,part,tokens);
+ status('🔎 Research chal rahi hai…');
+ // Saari search EK SAATH (parallel) — ek ke baad ek nahi, isliye fast
+ const all=await Promise.all(queries.map(query=>webSearch(query).catch(()=>[])));
+ const seen=new Map();
+ all.flat().forEach(r=>{
+  const sc=scoreSource(r,tokens);
+  if(sc<0)return;
+  const key=(r.url||r.title||'').replace(/^https?:\/\/(www\.)?/,'').split(/[?#]/)[0];
+  if(!seen.has(key)||seen.get(key).sc<sc)seen.set(key,{...r,sc});
+ });
+ return[...seen.values()].sort((a,b)=>b.sc-a.sc).slice(0,8)}
+function domainOf(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return''}}
+function fmtAI(text){
+ let t=esc(text.trim());
+ t=t.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/^#{1,3}\s*(.+)$/gm,'<b>$1</b>');
+ return t;
+}
+function confBadge(conf,reason){
+ const cls=conf>=80?'hi':conf>=60?'mid':'low';
+ return '<span class="conf '+cls+'">सही होने का chance: '+conf+'%</span> <span style="color:var(--muted);font-size:13px">('+esc(reason)+')</span>\n';
+}
+async function askAI(){
+ const q=$('askInput').value.trim();if(!q)return;
+ $('askInput').value='';addMsg('user',q);
+ const btn=$('askBtn');btn.disabled=true;
+ const part=detectPart(q),tokens=modelTokens(q);
+ const isCompat=part.key!=='general'&&tokens.length>0;
+ const hits=isCompat?localHits(tokens,q):[];
+ const wait=addMsg('ai','🔎 Research chal rahi hai…');wait.classList.add('typing');
+ const status=t=>{wait.textContent=t};
+ // 1) Web research pehle — Google search jaisi
+ let sources=[];
+ const imgQuery=tokens.length?(tokens.join(' ')+' '+({display:'display combo folder',temper:'tempered glass',frame:'middle frame',charging:'charging board',general:''}[part.key]||'')):q;
+ const imgPromise=imageSearch(imgQuery).catch(()=>[]);
+ try{sources=await research(q,part,tokens,status)}catch(e){sources=[]}
+ const images=await Promise.race([imgPromise,new Promise(r=>setTimeout(()=>r([]),4000))]);
+ const pics=imgHtml(images,part,tokens);
+ status(sources.length?('✅ '+sources.length+' sources mile — cross-check karke jawab bana raha hoon…'):'🤖 AI jawab bana raha hai…');
+ // 2) Local data sirf EK source ki tarah
+ const localSrc=hits.length?('SOURCE (app ka apna data, RJ ke bataye anusar): '+hits.map(d=>d.group+' — '+d.models.join(', ')).join(' | ')):'';
+ const webSrc=sources.map((r,i)=>'SOURCE '+(i+1)+' ['+domainOf(r.url)+']: '+r.title+' — '+(r.snip||'')).join('\n');
+ const prompt='Tum RJ Mobile Repairing (Darbhanga, since 2014) ke mobile technician AI assistant ho. Tumne internet research ki hai, sources neeche diye hain.\n'
+  +'User ka sawal: "'+q+'"\n'
+  +(localSrc?localSrc+'\n':'')
+  +(webSrc?webSrc+'\n':'Internet sources nahi mile.\n')
+  +'PEHLE YE SAMJHO: "Universal Folder" mobile market ka aam shabd hai, matlab compatible display/combo group — ek hi display jin-jin models me lagta hai. '
+  +'Ye kabhi mat bolo ki ye standard term nahi hai ya compatibility batana mushkil hai. Lecture bilkul nahi, Google search jaisa seedha jawab do.\n'
+  +'NIYAM: Compatible models ki list sources ko cross-check karke banao — jo model app data aur/ya 2+ sources me mile wo pakka, jo sirf 1 source me mile use bhi list me rakho lekin Confidence us hisaab se rakho. '
+  +'Sources me jo model hai hi nahi, wo guess karke mat jodo. Shopping/price wali baat bilkul nahi.\n'
+  +(isCompat
+    ?'Jawab SIRF is format me do, isse zyada kuch nahi:\n'
+     +'Jawab: <model> ka <part> in models me lagega:\n'
+     +'• <model 1>\n• <model 2> (har model alag bullet me, poori list)\n'
+     +'Confidence: XX%\n'
+     +'Warning: connector, size, frame aur 4G/5G version check karke lagayein.\n'
+     +'Confidence imaandari se: app data + sources dono sahmat hon to 88-94%, sirf app data ya kai sources sahmat hon to 82-88%, ek hi source ho to 65-78%, sources hi na mile hon aur sirf apni jaankari ho to 55-70% aur list chhoti rakho. '
+     +'Pakki list bilkul na pata ho to seedha likho "Pakki list ki jaankari nahi hai" aur Confidence 50% se kam — lambi safai mat do.\n'
+    :'General repairing sawal hai — sources ki madad se chhote steps me seedha jawab do, zyada se zyada 120 shabd, aakhir me "Confidence: XX%" line do.\n')
+  +'Confidence ka matlab samjhane wala paragraph bilkul mat likho. Koi link mat do.';
+ const ai=await aiChat(prompt);
+ wait.remove();
+ const srcHtml=sources.length?'\n<div class="src"><b>🔎 Research sources:</b>'+sources.slice(0,5).map(r=>'<div>🔗 <a href="#" onclick="AndroidBridge.openUrl(\''+esc(r.url).replace(/'/g,"\\'")+'\');return false">'+esc(domainOf(r.url))+'</a> — '+esc((r.title||'').slice(0,80))+'</div>').join('')+'</div>':'';
+ if(ai){
+  const m=ai.text.match(/confidence[:\s]*(\d{1,3})\s*%/i);
+  const conf=m?Math.min(95,parseInt(m[1])):(sources.length?80:70);
+  let h=pics+confBadge(conf,sources.length?('research: '+sources.length+' sources'+(hits.length?' + app data':'')):(hits.length?'app data + AI':'AI jawab'))+'\n'+fmtAI(ai.text);
+  if(conf<80)h+='\n\n⚠️ <b>Confidence 80% से कम है — जवाब पक्का नहीं।</b> लगाने से पहले connector, size, frame और 4G/5G version ज़रूर <b>check करके लगाएँ</b>।';
+  h+=srcHtml;
+  addMsg('ai','',h);
+ }else if(hits.length){
+  // AI fail, lekin app data hai — wahi exact list
+  const rjData=hits.every(d=>/RJ के बताए/.test(d.note||''));
+  let h=pics+confBadge(rjData?90:85,'app के अपने data से')+'\n📱 <b>App के अपने data से:</b>\n';
+  hits.forEach(d=>{h+='• <b>'+esc(d.group)+'</b> ('+esc(d.type)+') — कुल '+d.models.length+' models\n<div class="models">'+d.models.map(m=>'<span class="model">'+esc(m)+'</span>').join('')+'</div>'+esc(d.note)+'\n'});
+  h+='\n⚠️ लगाने से पहले connector और exact model version match कर लीजिए।'+srcHtml;
+  addMsg('ai','',h);
+ }else if(sources.length){
+  addMsg('ai','',pics+'माफ़ कीजिए भाई, research में sources मिले लेकिन AI जवाब नहीं बना पाया — net ON check करके थोड़ी देर बाद फिर पूछिए।'+srcHtml);
+ }else{
+  addMsg('ai','माफ़ कीजिए भाई, research से भी जवाब नहीं आया — net ON check कीजिए और थोड़ी देर बाद फिर पूछिए।\nगलत जवाब देने से अच्छा है साफ़ बोल दूँ।');
+ }
+ btn.disabled=false;$('askInput').focus();
+}
+</script></body></html>

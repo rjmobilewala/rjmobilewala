@@ -1,0 +1,20 @@
+# RJ Mobile Store — Cloudflare Pages
+# Project name "rjmobilestore" hoga to URL milega: https://rjmobilestore.pages.dev
+name = "rjmobilestore"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+# KV namespace binding — API (functions/api/[[path]].js) env.RJ_STORE use karta hai.
+# Parent ke liye: Cloudflare dashboard me Workers & Pages > KV > Create namespace
+# (naam: rj-mobile-store) bana kar uski ID neeche daalo, YA Pages project ke
+# Settings > Bindings me UI se KV binding add karo:
+#   Variable name: RJ_STORE  ->  KV namespace: rj-mobile-store
+# Dashboard direct-upload deploy me wrangler.toml ki binding hamesha apply nahi
+# hoti, isliye UI binding set karna sabse pakka tareeka hai.
+[[kv_namespaces]]
+binding = "RJ_STORE"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Optional vars (dashboard Settings > Variables me set kar sakte ho):
+# ADMIN_EMAIL = "rjmobileinfo@gmail.com"   # default yahi hai, zaroori nahi
+# ADMIN_PASSWORD = "..."                   # set karne par setup flow band ho jayega

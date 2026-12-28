@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fogvisionbyrj.pages.dev/sitemap.xml

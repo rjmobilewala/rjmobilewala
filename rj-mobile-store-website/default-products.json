@@ -1,0 +1,300 @@
+{
+  "products": [
+    {
+      "id": "samsung-ultra-premium-cover",
+      "name": "Samsung Ultra Premium MagSafe Cover",
+      "price": 1499,
+      "img": "assets/samsung-ultra-cover-brown.jpg",
+      "category": "Cover & Tempered Glass",
+      "desc": "Premium leather-finish MagSafe cover — wireless charging support, camera protection, drop protection aur slim premium look. Order karte samay apna Samsung Ultra model aur color chuniye, wahi bheja jayega.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true,
+      "featured": true,
+      "models": [
+        "Samsung S23 Ultra",
+        "Samsung S24 Ultra",
+        "Samsung S25 Ultra",
+        "Samsung S26 Ultra"
+      ],
+      "colors": [
+        "Black",
+        "Brown",
+        "Grey"
+      ],
+      "colorImgs": {
+        "Brown": "assets/samsung-ultra-cover-brown.jpg",
+        "Grey": "assets/samsung-ultra-cover-grey.jpg"
+      },
+      "featuredRank": 1
+    },
+    {
+      "id": "meibo-arc-tempered-glass",
+      "name": "MEIBO ARC Borderless Tempered Glass",
+      "price": 249,
+      "img": "assets/meibo-arc-tempered-glass.jpg",
+      "category": "Cover & Tempered Glass",
+      "desc": "ARC Borderless ultra curved screen protector — 9H hardness tempered glass, HD clarity, anti-fingerprint, oil/dirt resistance. Order karte samay apna iPhone model chuniye, wahi model bheja jayega.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true,
+      "models": [
+        "iPhone 13",
+        "iPhone 14",
+        "iPhone 15",
+        "iPhone 16",
+        "iPhone 17",
+        "iPhone 15 Pro",
+        "iPhone 15 Pro Max",
+        "iPhone 14 Pro Max",
+        "iPhone 18 Pro",
+        "iPhone 18 Pro Max",
+        "iPhone Duo"
+      ],
+      "featured": true,
+      "featuredRank": 2
+    },
+    {
+      "id": 1,
+      "name": "DJW M4 Ultra Drone",
+      "price": 13999,
+      "img": "assets/djw-m4-ultra-drone.jpg",
+      "category": "Drone & Gadgets",
+      "desc": "8K Ultra Clear Camera, 90° adjustable lens, brushless motor, 4.3-inch large screen remote control.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 2,
+      "name": "boAt Airdopes Prime 512",
+      "price": 799,
+      "img": "assets/boat-airdopes-prime-512.jpg",
+      "category": "Earbuds & Headphone",
+      "desc": "Playtime up to 50 hours, 4 mics with AI-ENx Technology, volume swipe control, selfie control.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 3,
+      "name": "realme Buds 2",
+      "price": 399,
+      "img": "assets/realme-buds-2.jpg",
+      "category": "Earbuds & Headphone",
+      "desc": "Wired earphones — Feel The Real Bass.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 4,
+      "name": "OnePlus Type-C to AUX Adapter",
+      "price": 99,
+      "img": "assets/oneplus-typec-aux-adapter.jpg",
+      "category": "Cable",
+      "desc": "Type-C से 3.5mm AUX — wired earphone लगाने के लिए adapter cable.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 5,
+      "name": "FAME 22.5W PD Power Bank 10000mAh",
+      "price": 999,
+      "img": "assets/fame-power-bank.jpg",
+      "category": "Power Bank",
+      "desc": "Model FM-VQPD367. Rapid charging, 22W PPS output, PD fast charging, over charge protection.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 6,
+      "name": "OTG Lighter",
+      "price": 149,
+      "img": "assets/otg-lighter.jpg",
+      "category": "Cable",
+      "desc": "Type-C OTG & USB adapter, key ring के साथ. High quality packet.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 7,
+      "name": "Panasonic Pencil Battery AAA (2 Pieces Pack)",
+      "price": 19,
+      "img": "assets/panasonic-battery.jpg",
+      "category": "Battery",
+      "desc": "AAA 1.5V Zinc Carbon, Multipurpose. 2 pieces का pack सिर्फ़ ₹19 में.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 8,
+      "name": "K9 Dual Mic Wireless Microphone",
+      "price": 499,
+      "img": "assets/k9-dual-mic.jpg",
+      "category": "Drone & Gadgets",
+      "desc": "Dual mic setup — live show, interview और vlog short video के लिए wireless microphone.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 9,
+      "name": "K8 Single Mic Wireless Microphone",
+      "price": 399,
+      "img": "assets/k8-single-mic.jpg",
+      "category": "Drone & Gadgets",
+      "desc": "Single mic — live show, interview और vlog short video के लिए wireless microphone.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 10,
+      "name": "M3 Max Drone",
+      "price": 4449,
+      "img": "assets/m3-max-drone.jpg",
+      "category": "Drone & Gadgets",
+      "desc": "Dual camera, 90° ESC camera, altitude holding, headless mode, visual obstacle avoidance, optical flow positioning. Age 14+.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 11,
+      "name": "E88 EVO Drone",
+      "price": 2999,
+      "img": "assets/e88-evo-drone.jpg",
+      "category": "Drone & Gadgets",
+      "desc": "Brushless motor drone. App Store / Google Play app support. Age 14+.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 12,
+      "name": "Office Mobile Stand — Wireless Induction Bluetooth Speaker",
+      "price": 599,
+      "img": "assets/office-mobile-stand.jpg",
+      "category": "Speaker",
+      "desc": "Mobile stand के साथ wireless induction Bluetooth speaker, black colour. Office desk के लिए best.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 13,
+      "name": "3-in-1 Fast Charging Data Cable 100W",
+      "price": 399,
+      "img": "assets/3in1-cable.jpg",
+      "category": "Cable",
+      "desc": "100W power, Lightning + Type-C + Micro connectors, USB input. एक cable से तीनों type के phone charge करो.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 14,
+      "name": "realme Buds T200 Lite",
+      "price": 599,
+      "img": "assets/realme-buds-t200-lite.jpg",
+      "category": "Earbuds & Headphone",
+      "desc": "Blue colour wireless earbuds.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 15,
+      "name": "Premium Dual Mic For Reels And Video Shoot",
+      "price": 1299,
+      "img": "assets/premium-dual-mic.jpg",
+      "category": "Drone & Gadgets",
+      "desc": "Wireless microphone, dual mic और charging case के साथ. Reels और video shoot के लिए premium mic.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 16,
+      "name": "USB Hub 4 Ports (For Macbook or Phone)",
+      "price": 249,
+      "img": "assets/usb-hub.jpg",
+      "category": "Drone & Gadgets",
+      "desc": "USB to Hub, 4 ports. Keyboard, gamepad, mouse और U disk support.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 17,
+      "name": "E88 Pro Drone",
+      "price": 1299,
+      "img": "assets/e88-pro-drone.jpg",
+      "category": "Drone & Gadgets",
+      "desc": "4K HD camera, APP control, folding body, 360 degree roll, air pressure fixed height.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 18,
+      "name": "Smart Watch WS-X9 Ultra (7+1 Straps)",
+      "price": 799,
+      "img": "assets/smart-watch-ws-x9.jpg",
+      "category": "Smartwatch",
+      "desc": "WS-X9 Ultra smart watch, 7+1 (Seven Plus One) straps के साथ.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 19,
+      "name": "LED Projector",
+      "price": 1999,
+      "img": "assets/led-projector.jpg",
+      "category": "Drone & Gadgets",
+      "desc": "High resolution LED projector — घर पर बड़ी screen पर film और video देखो.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 20,
+      "name": "VIP Cool Fan with LED Light",
+      "price": 299,
+      "img": "assets/vip-cool-fan.jpg",
+      "category": "Drone & Gadgets",
+      "desc": "Fan with LED light, 2500mAh battery.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 21,
+      "name": "Mini Cooling Fan",
+      "price": 399,
+      "img": "assets/mini-cooling-fan.jpg",
+      "category": "Drone & Gadgets",
+      "desc": "Strong air supply, third gear turbine mini cooling fan.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    },
+    {
+      "id": 22,
+      "name": "₹1,00,000 Savings Box (Gullak)",
+      "price": 199,
+      "img": "assets/savings-box.jpg",
+      "category": "Drone & Gadgets",
+      "desc": "Small Amounts Become Big Savings — chart पर tick करते जाओ और ₹1,00,000 की बचत का target पूरा करो.",
+      "offer": 30,
+      "stock": null,
+      "inStock": true
+    }
+  ]
+}

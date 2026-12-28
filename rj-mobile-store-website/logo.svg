@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="RJ Mobile Store logo">
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123a6b"/>
+      <stop offset=".45" stop-color="#07182e"/>
+      <stop offset="1" stop-color="#04101f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/>
+      <stop offset=".35" stop-color="#f5c542"/>
+      <stop offset=".62" stop-color="#f5a623"/>
+      <stop offset="1" stop-color="#b96a00"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".28"/>
+      <stop offset=".45" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="14" y="14" width="484" height="484" rx="112" fill="url(#navy)"/>
+  <rect x="14" y="14" width="484" height="484" rx="112" fill="url(#shine)"/>
+  <rect x="30" y="30" width="452" height="452" rx="98" fill="none" stroke="url(#gold)" stroke-width="5" opacity=".9"/>
+  <!-- subtle phone outline behind the monogram -->
+  <rect x="181" y="118" width="150" height="286" rx="34" fill="none" stroke="#f5c542" stroke-width="5" opacity=".34"/>
+  <rect x="226" y="136" width="60" height="10" rx="5" fill="#f5c542" opacity=".34"/>
+  <circle cx="256" cy="380" r="7" fill="#f5c542" opacity=".34"/>
+  <!-- crown -->
+  <g fill="url(#gold)">
+    <path d="M176 128 L206 82 L238 116 L256 66 L274 116 L306 82 L336 128 L326 158 L186 158 Z"/>
+    <rect x="184" y="166" width="144" height="14" rx="7"/>
+    <circle cx="206" cy="74" r="11"/>
+    <circle cx="256" cy="56" r="13"/>
+    <circle cx="306" cy="74" r="11"/>
+  </g>
+  <text x="256" y="338" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="176" font-weight="900" letter-spacing="-8" fill="url(#gold)">RJ</text>
+  <rect x="146" y="372" width="220" height="5" rx="2.5" fill="url(#gold)" opacity=".85"/>
+  <text x="256" y="430" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="37" font-weight="800" letter-spacing="9" fill="#ffffff">MOBILE STORE</text>
+</svg>
