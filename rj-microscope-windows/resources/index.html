@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><title>RJ Microscope Camera</title>
+<style>
+*{box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif}body{margin:0;background:#000;color:#fff;overflow:hidden}
+#wrap{position:fixed;inset:0;background:#000}
+video{width:100%;height:100%;object-fit:contain;background:#000;display:block}#v,#v2{position:absolute;inset:0}
+#status{position:absolute;top:14px;left:14px;background:rgba(10,25,47,.85);padding:8px 14px;border-radius:20px;font-weight:700;border:1px solid #d4af37}
+#wm{position:absolute;left:0;right:0;bottom:96px;text-align:center;pointer-events:none;background:transparent;border:none;padding:0;opacity:.55;}
+#wm b{color:rgba(255,213,74,.85);font-size:26px;letter-spacing:2px}#wm span{display:block;font-size:17px;color:rgba(255,255,255,.85)}
+body.fs video{object-fit:cover;width:100vw;height:100vh}
+body.fs #status,body.fs .panel,body.fs #help{display:none!important}
+body.fs #wm{bottom:18px}
+body.fs #bar{opacity:0;pointer-events:none;transition:opacity .25s}
+body.fs.showbar #bar{opacity:1;pointer-events:auto}
+body.fs #timer{opacity:.75}
+#bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;align-items:center;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+button,select{background:#12294d;color:#fff;border:1px solid #d4af37;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer}
+#rec{background:#c62828;border-radius:50%;width:64px;height:64px;font-size:13px}
+#rec.on{border-radius:14px}
+#timer{position:absolute;top:14px;right:14px;color:#ff5252;font-size:28px;font-weight:800;display:none;text-shadow:0 2px 6px #000}
+.panel{position:absolute;top:64px;right:14px;width:300px;background:rgba(10,25,47,.96);border:1px solid #d4af37;border-radius:16px;padding:16px;display:none;max-height:75vh;overflow:auto}
+.panel label{display:block;margin:12px 0 4px}.panel input[type=range]{width:100%}.panel select{width:100%}
+#gallery{left:14px;right:auto;width:340px}
+#gallery img,#gallery video{width:100%;height:auto;margin:8px 0;border-radius:10px}
+#help{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}
+#help div{background:#0a192f;border:2px solid #d4af37;border-radius:20px;padding:28px;max-width:560px;text-align:center;line-height:1.6}
+</style></head><body><div id="wrap">
+<video id="v" autoplay playsinline muted></video><video id="v2" autoplay playsinline muted style="position:absolute;inset:0;opacity:0;pointer-events:none"></video>
+<div id="status">● Camera dhoondh raha hoon…</div><div id="timer">● REC 00:00</div>
+<div id="wm"><b>RJ MOBILE REPAIRING</b><span id="wmt"></span></div>
+<div id="help"><div><h2>🔬 RJ Microscope Camera</h2><p>Microscope camera ko <b>Type-C / USB cable</b> se laptop me lagayein.<br>Camera apne aap connect hoga. Windows Allow puche to <b>Allow</b> dabayein.</p><p id="helpmsg">Camera ka wait kar raha hoon…</p><button onclick="connect()">🔄 Camera phir chalao</button></div></div>
+
+<div class="panel" id="settings"><h3>⚙️ Settings</h3>
+<label>Camera</label><select id="cams"></select>
+<label>Quality (Default: Auto Smooth — MOS 4K ka smooth mode)</label><select id="quality">
+<option value="smooth" selected>Auto Smooth — Full HD 1080p 60FPS, angle ghumane par bhi smooth (recommended)</option>
+<option value="auto">Auto — Normal (camera jaisa de)</option>
+<option value="1280x720">HD 1280×720</option><option value="1920x1080">Full HD 1920×1080</option>
+<option value="3840x2160">4K 3840×2160 30FPS — Highest Detail (photo/still ke liye, angle par slow ho sakta hai)</option></select>
+<label>FPS (Default: Auto — lag nahi hoga)</label><select id="fps"><option value="auto" selected>Auto — Smooth (recommended)</option><option>15</option><option>24</option><option>30</option><option>60</option></select>
+<p id="actual" style="color:#ffd54a"></p>
+<label>Brightness <span id="bv">100</span>%</label><input type="range" id="bright" min="40" max="180" value="100">
+<label>Contrast <span id="cvv">100</span>%</label><input type="range" id="contrast" min="40" max="180" value="100">
+<label>Colour <span id="sv">100</span>%</label><input type="range" id="sat" min="0" max="200" value="100">
+<label>Zoom (aap khud badhayein) <span id="zv">1.0</span>x</label><input type="range" id="zoom" min="100" max="300" value="100">
+<label><input type="checkbox" id="mic"> 🎤 Awaaz bhi record karo</label>
+<label><input type="checkbox" id="wmburn"> Video me watermark burn karo (load badhega, lag ho sakta hai)</label>
+<label><input type="checkbox" id="heat"> 🌡️ Heat View (effect, asal thermal nahi)</label>
+<button onclick="resetSettings()">Reset</button></div>
+
+<div class="panel" id="gallery"><h3>🖼 Gallery</h3><p>Photo/Video laptop ke <b>Pictures → RJ Microscope</b> folder me save hote hain.</p><button onclick="openFolder()">📁 Folder kholo</button><div id="glist"></div></div>
+
+<div id="bar">
+<button onclick="toggle('gallery')">🖼 Gallery</button>
+<button onclick="photo()">📸 Photo</button>
+<button id="rec" onclick="recordToggle()">● REC</button>
+<button id="pause" onclick="pauseToggle()" style="display:none">⏸ Pause</button>
+<button onclick="toggle('settings')">⚙️ Settings</button>
+<button onclick="full()">⛶ Full Screen</button>
+</div></div>
+<canvas id="cv" style="display:none"></canvas>
+<script src="js/neutralino.js"></script>
+<script>
+let v=document.getElementById('v');const cv=document.getElementById('cv'),ctx=cv.getContext('2d',{alpha:false,desynchronized:true});
+ctx.imageSmoothingEnabled=false;const wmCv=document.createElement('canvas'),wmCtx=wmCv.getContext('2d');let wmKey='';
+let stream=null,rec=null;let fpsCount=0,fpsWinStart=0,connectAt=0;chunks=[],recStart=0,pausedAt=0,pauseTotal=0,timerInt=null,raf=null,saveDir=null,sessionFiles=[];
+try{Neutralino.init()}catch(e){}
+function fmtDate(d){return d.toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})}
+setInterval(()=>{const t=fmtDate(new Date()),e=document.getElementById('wmt');if(e.textContent!=t)e.textContent=t},1000);document.getElementById('wmt').textContent=fmtDate(new Date());
+function status(t){const e=document.getElementById('status');if(e.textContent!=t)e.textContent=t}
+function toggle(id){const e=document.getElementById(id);e.style.display=e.style.display=='block'?'none':'block'}
+let fsTimer=null;
+function showBar(){document.body.classList.add('showbar');clearTimeout(fsTimer);fsTimer=setTimeout(()=>document.body.classList.remove('showbar'),3000)}
+let lastMove=0;document.addEventListener('mousemove',()=>{const n=Date.now();if(n-lastMove<400)return;lastMove=n;if(document.body.classList.contains('fs'))showBar()},{passive:true});
+document.addEventListener('click',e=>{if(document.body.classList.contains('fs')&&!e.target.closest('#bar'))showBar()});
+document.addEventListener('fullscreenchange',()=>{document.body.classList.toggle('fs',!!document.fullscreenElement);if(document.fullscreenElement)showBar()});
+async function full(){
+ if(document.fullscreenElement||document.body.classList.contains('fs')){if(document.fullscreenElement)document.exitFullscreen();document.body.classList.remove('fs','showbar');try{if(window.Neutralino&&Neutralino.window&&Neutralino.window.exitFullScreen)Neutralino.window.exitFullScreen()}catch(e){}return}
+ try{await document.documentElement.requestFullscreen()}catch(e){}
+ document.body.classList.add('fs');showBar();
+ try{if(window.Neutralino&&Neutralino.window&&Neutralino.window.setFullScreen)await Neutralino.window.setFullScreen()}catch(e){}
+}
+async function getSaveDir(){if(saveDir)return saveDir;try{const p=await Neutralino.os.getPath('pictures');saveDir=p.replace(/\\/g,'/')+'/RJ Microscope';try{await Neutralino.filesystem.createDirectory(saveDir)}catch(e){}return saveDir}catch(e){return null}}
+async function openFolder(){const d=await getSaveDir();if(d){try{await Neutralino.os.open(d)}catch(e){alert(d)}}else alert('Pictures folder me RJ Microscope dekhein')}
+async function listCams(){try{const ds=await navigator.mediaDevices.enumerateDevices();const cams=ds.filter(d=>d.kind=='videoinput');const sel=document.getElementById('cams');const cur=sel.value;sel.innerHTML=cams.map((c,i)=>`<option value="${c.deviceId}">${c.label||('Camera '+(i+1))}</option>`).join('');if(cur)sel.value=cur;return cams}catch(e){return[]}}
+let connecting=false;
+async function connect(){
+ if(connecting)return;connecting=true;
+ const hadStream=!!(stream&&stream.active&&v.videoWidth);
+ if(!hadStream)status('● Camera connect kar raha hoon…'); // live picture par overlay/re-render nahi
+ try{
+  const sel=document.getElementById('cams');
+  const q=document.getElementById('quality').value,f=document.getElementById('fps').value;
+  // MOS 4K ke asal USB mode: 4K30 aur 1080p60 (2K mode hai hi nahi). Default Auto Smooth = 1080p60 native smooth mode - pehle frame se smooth, beech me reconnect/jhatka bilkul nahi.
+  let W=1920,H=1080;
+  if(q!='smooth'&&q!='auto'){[W,H]=q.split('x').map(Number)}
+  let video={width:{ideal:W},height:{ideal:H}};
+  if(sel.value)video.deviceId={exact:sel.value};
+  if(q=='auto'){delete video.width;delete video.height}
+  if(f!='auto')video.frameRate={ideal:+f,max:+f};
+  else video.frameRate={ideal:(W<=1920?60:30)}; // FPS Auto: Full HD par 60 ki taraf smooth, 4K par 30 - force nahi
+  const micOn=document.getElementById('mic').checked;
+  const newStream=await navigator.mediaDevices.getUserMedia({video,audio:micOn?{echoCancellation:false,noiseSuppression:false,autoGainControl:false}:false});
+  try{newStream.getVideoTracks()[0].contentHint='motion'}catch(e){} // motion ko priority, frame drop kam
+  // Seamless swap: naya video peeche ready karo, phir ek frame me direct badlo - beech me blank/render nahi
+  const standby=document.getElementById(v.id=='v'?'v2':'v');
+  standby.srcObject=newStream;
+  try{await standby.play();await new Promise(r=>{if(standby.readyState>=2)r();else{standby.onloadeddata=r;setTimeout(r,800)}})}catch(e){}
+  const oldStream=stream,oldV=v;
+  standby.style.opacity='1';oldV.style.opacity='0';v=standby;stream=newStream;applyView();
+  if(oldStream&&oldStream!=newStream)setTimeout(()=>{oldStream.getTracks().forEach(t=>t.stop());oldV.srcObject=null},300);
+  document.getElementById('help').style.display='none';status('● LIVE');connectAt=Date.now();fpsCount=0;fpsWinStart=performance.now();
+  await listCams();
+  const t=stream.getVideoTracks()[0],s=t.getSettings();
+  document.getElementById('actual').textContent='Camera de raha hai: '+(s.width||v.videoWidth)+'×'+(s.height||v.videoHeight)+(s.frameRate?' · '+Math.round(s.frameRate)+' FPS':'');
+  t.onended=()=>{status('● Video phir chala raha hoon…');setTimeout(connect,1500)};
+ }catch(e){if(!hadStream){status('● Camera nahi mila');document.getElementById('help').style.display='flex';
+  document.getElementById('helpmsg').textContent='Camera nahi mila. Cable lagakar Allow dabayein, phir neeche wala button dabayein. ('+e.name+')'}}
+ finally{connecting=false}
+}
+navigator.mediaDevices&&navigator.mediaDevices.addEventListener('devicechange',()=>{listCams();if(!stream||!stream.active)connect()});
+document.getElementById('cams').onchange=connect;
+document.getElementById('quality').onchange=connect;
+document.getElementById('fps').onchange=connect;
+document.getElementById('mic').onchange=connect;
+function filters(){return `brightness(${bright.value}%) contrast(${contrast.value}%) saturate(${sat.value}%)`}
+function isDefaultView(){return bright.value==100&&contrast.value==100&&sat.value==100&&!heat.checked}
+function applyView(){const f=isDefaultView()?'none':filters()+(heat.checked?' hue-rotate(180deg) saturate(300%) contrast(130%)':'');
+ const tr=zoom.value==100?'':`scale(${zoom.value/100})`;
+ document.querySelectorAll('#v,#v2').forEach(el=>{if(el.style.filter!=f)el.style.filter=f;if(el.style.transform!=tr)el.style.transform=tr});
+ bv.textContent=bright.value;cv2();sv.textContent=sat.value;zv.textContent=(zoom.value/100).toFixed(1)}
+function cv2(){document.getElementById("cvv").textContent=contrast.value}
+['bright','contrast','sat','zoom','heat'].forEach(id=>document.getElementById(id).oninput=applyView);
+function resetSettings(){bright.value=contrast.value=sat.value=zoom.value=100;heat.checked=false;document.getElementById('quality').value='smooth';document.getElementById('fps').value='auto';applyView();connect()}
+function renderWatermark(W,H){
+ const sec=Math.floor(Date.now()/1000),key=W+'x'+H+'_'+sec;
+ if(key==wmKey)return;wmKey=key;
+ const bh=Math.max(44,Math.round(H*0.09));
+ if(wmCv.width!=W||wmCv.height!=bh){wmCv.width=W;wmCv.height=bh}
+ wmCtx.clearRect(0,0,W,bh);wmCtx.textAlign='center';
+ wmCtx.fillStyle='rgba(255,213,74,.55)';wmCtx.font=`bold ${Math.round(bh*0.42)}px Arial`;
+ wmCtx.fillText('RJ MOBILE REPAIRING',W/2,bh*0.48);
+ wmCtx.fillStyle='rgba(255,255,255,.55)';wmCtx.font=`${Math.round(bh*0.32)}px Arial`;
+ wmCtx.fillText(fmtDate(new Date()),W/2,bh*0.86);
+}
+function drawFrame(){
+ const W=v.videoWidth,H=v.videoHeight;if(!W)return false;
+ if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H;wmKey=''} // native resolution, koi resize nahi
+ const z=zoom.value/100;
+ if(isDefaultView()&&z==1){ctx.drawImage(v,0,0,W,H)} // fast path: koi filter/shadow nahi
+ else{ctx.filter=isDefaultView()?'none':filters()+(heat.checked?' hue-rotate(180deg) saturate(300%) contrast(130%)':'');
+  const sw=W/z,sh=H/z;ctx.drawImage(v,(W-sw)/2,(H-sh)/2,sw,sh,0,0,W,H);ctx.filter='none'}
+ renderWatermark(W,H); // watermark 1 sec me ek baar banta hai, har frame sirf chipakta hai
+ ctx.drawImage(wmCv,0,H-wmCv.height);
+ return true}
+async function saveBlob(blob,name){
+ const dir=await getSaveDir();
+ if(dir){try{await Neutralino.filesystem.writeBinaryFile(dir+'/'+name,await blob.arrayBuffer());status('● Save ho gaya: '+name);addGallery(blob,name);return}catch(e){}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();addGallery(blob,name)}
+function addGallery(blob,name){const url=URL.createObjectURL(blob);const el=name.endsWith('.jpg')?`<img src="${url}">`:`<video src="${url}" controls preload="none"></video>`;
+ document.getElementById('glist').insertAdjacentHTML('afterbegin',`<div>${el}<div>${name}</div></div>`)}
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`}
+async function photo(){if(!drawFrame()){alert('Pehle camera connect karein');return}
+ cv.toBlob(b=>saveBlob(b,'RJ_'+stamp()+'.jpg'),'image/jpeg',1.0)}
+function recordToggle(){rec&&rec.state!='inactive'?stopRec():startRec()}
+function startRec(){if(!v.videoWidth){alert('Pehle camera connect karein');return}
+ const trk=stream&&stream.getVideoTracks()[0],ts=trk?trk.getSettings():{};const fps=Math.min(60,Math.max(15,Math.round(ts.frameRate||30)));
+ // DIRECT recording: default view me camera stream seedha encoder ko - beech me 4K canvas copy/render bilkul nahi, isiliye preview smooth, quality native highest
+ const direct=isDefaultView()&&zoom.value==100&&!document.getElementById('wmburn').checked;
+ let cs,capTrack=null;window._directRec=direct;
+ if(direct){cs=new MediaStream([trk.clone()])}
+ else{drawFrame();cs=cv.captureStream(0);capTrack=cs.getVideoTracks()[0];if(!capTrack||!capTrack.requestFrame){cs=cv.captureStream(fps);capTrack=cs.getVideoTracks()[0]}}
+ if(document.getElementById('mic').checked&&stream)stream.getAudioTracks().forEach(t=>cs.addTrack(direct?t.clone():t));
+ const mime=['video/mp4;codecs=avc1.640034,mp4a.40.2','video/mp4;codecs=avc1.640033,mp4a.40.2','video/mp4;codecs=avc1.640028,mp4a.40.2','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+ const px2=(ts.width||cv.width)*(ts.height||cv.height);const bps=Math.round(Math.min(32000000,Math.max(14000000,px2*fps*0.16))); // Highest Quality MP4: 1080p60 ~20 Mbps, 4K30 ~32 Mbps, direct stream isliye preview smooth
+ rec=new MediaRecorder(cs,mime?{mimeType:mime,videoBitsPerSecond:bps,audioBitsPerSecond:256000}:undefined);chunks=[];
+ rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+ rec.onstop=async()=>{stopLoop();clearInterval(timerInt);
+  document.getElementById('timer').style.display='none';document.getElementById('pause').style.display='none';
+  const b=document.getElementById('rec');b.textContent='● REC';b.classList.remove('on');
+  const ext=(rec.mimeType||'').includes('mp4')?'mp4':'webm';
+  const blob=new Blob(chunks,{type:rec.mimeType||'video/mp4'});if(!blob.size){alert('Recording save nahi hui — phir se try karein');return}status('● Video save ho raha hai… '+(blob.size/1048576).toFixed(1)+' MB');await saveBlob(blob,'RJ_'+stamp()+'.'+ext)};
+ if(!direct)startLoop(capTrack,fps); // direct mode me koi loop/render nahi
+ rec.start(2000);recStart=Date.now();pauseTotal=0;
+ document.getElementById('timer').style.display='block';document.getElementById('pause').style.display='block';
+ const b=document.getElementById('rec');b.textContent='⏹ STOP';b.classList.add('on');
+ timerInt=setInterval(()=>{if(rec.state=='paused')return;const s=Math.floor((Date.now()-recStart-pauseTotal)/1000);
+  document.getElementById('timer').textContent='● REC '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500)}
+let loopOn=false,capTrk=null,loopFps=30,lastDraw=0;
+function startLoop(track,fps){capTrk=track||capTrk;loopFps=fps||loopFps;if(loopOn)return;loopOn=true;
+ const step=()=>{if(!loopOn)return;
+  if(rec&&rec.state=='recording'){drawFrame();if(capTrk&&capTrk.requestFrame)capTrk.requestFrame()}
+  if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(step); // sirf naye camera frame par kaam, 60fps faltu loop nahi
+  else{const tick=()=>{if(!loopOn)return;const n=performance.now();if(n-lastDraw>=1000/loopFps){lastDraw=n;step()}else raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}};
+ step()}
+function stopLoop(){loopOn=false;if(raf)cancelAnimationFrame(raf)}
+function pauseToggle(){if(!rec)return;const b=document.getElementById('pause');
+ if(rec.state=='recording'){rec.pause();stopLoop();pausedAt=Date.now();b.textContent='▶ Resume';document.getElementById('timer').textContent='⏸ PAUSE'}
+ else if(rec.state=='paused'){rec.resume();if(!window._directRec)startLoop();pauseTotal+=Date.now()-pausedAt;b.textContent='⏸ Pause'}}
+function stopRec(){if(rec&&rec.state!='inactive'){try{rec.requestData()}catch(e){}setTimeout(()=>{if(rec&&rec.state!='inactive')rec.stop()},250)}}
+document.addEventListener('keydown',e=>{if(e.code=='Space'){e.preventDefault();recordToggle()}if(e.key=='p'||e.key=='P')photo();if(e.key=='f'||e.key=='F')full()});
+
+// Asal FPS sirf Settings me dikhao - quality khud kabhi mat badlo, reconnect se hi jhatka aata tha
+function fpsMonitor(){
+ const step=()=>{fpsCount++;window._lastFrame=performance.now();
+  const now=performance.now(),el=now-fpsWinStart;
+  if(el>=2000&&fpsWinStart){const fps=Math.round(fpsCount*1000/el);fpsCount=0;fpsWinStart=now;
+   const t=stream&&stream.getVideoTracks()[0],st=t?t.getSettings():{};
+   if(v.videoWidth)document.getElementById('actual').textContent='Camera de raha hai: '+v.videoWidth+'×'+v.videoHeight+' · asal '+fps+' FPS'+(st.frameRate?' (mode '+Math.round(st.frameRate)+' FPS)':'')}
+  if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(step);else setTimeout(step,33)};
+ if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(step);else setTimeout(step,33)}
+setInterval(()=>{if(stream&&stream.active&&performance.now()-(window._lastFrame||0)>1200)fpsMonitor()},1000);
+applyView();listCams().then(()=>{connect();fpsMonitor()});
+</script></body></html>

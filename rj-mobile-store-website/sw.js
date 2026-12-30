@@ -1,5 +1,5 @@
 /* RJ Mobile Store service worker */
-const CACHE = 'rj-mobile-store-v65';
+const CACHE = 'rj-mobile-store-v70';
 const CORE = ['/', '/index.html', '/manifest.webmanifest',
   '/logo.svg', '/logo.png', '/assets/banner-djw-m4-ultra.jpg', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png', '/tips/', '/privacy/', '/about/', '/contact/'];
 

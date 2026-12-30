@@ -4,6 +4,36 @@
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="d53y6k5m7UVkAKmfhUoCe3UhV8uUWJU4ZGjmckD51ig">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html.rj-app-installed .appbtn,html.rj-app-installed a[href="#appdownload"],html.rj-app-installed #appdownload,html.rj-app-installed #installBtn{display:none!important}</style>
+<script>
+/* App installed hai to App Download option hide (RJ ki maang) */
+(function(){
+  var hide=false;
+  try{
+    var q=new URLSearchParams(location.search);
+    if(q.get('app')==='1'){hide=true;try{localStorage.setItem('rjAppInstalled','1')}catch(e){}}
+    if(!hide){try{hide=localStorage.getItem('rjAppInstalled')==='1'}catch(e){}}
+    if(!hide && /;\s*wv\)/.test(navigator.userAgent)) hide=true; /* Android app WebView ke andar */
+    if(!hide && window.matchMedia && matchMedia('(display-mode: standalone)').matches) hide=true; /* PWA installed */
+    if(!hide && navigator.standalone===true) hide=true; /* iOS home screen */
+  }catch(e){}
+  window.__rjAppInstalled=hide;
+  if(hide) document.documentElement.classList.add('rj-app-installed');
+  /* Chrome Android: phone me app installed hai to browser se bhi pata chal sakta hai */
+  try{
+    if(!hide && navigator.getInstalledRelatedApps){
+      navigator.getInstalledRelatedApps().then(function(apps){
+        if(apps && apps.length){
+          window.__rjAppInstalled=true;
+          document.documentElement.classList.add('rj-app-installed');
+          try{localStorage.setItem('rjAppInstalled','1')}catch(e){}
+        }
+      }).catch(function(){});
+    }
+  }catch(e){}
+})();
+</script>
+
 <title>RJ Mobile Store — Mobile Accessories & Trending Products | Darbhanga</title>
 <meta name="description" content="RJ Mobile Store — मोबाइल Accessories के सारे Trending Products एक ही जगह। Earbuds, smartwatch, drone, charger, cable, power bank। हर product पर Prepaid UPI order पर 30% OFF। All India delivery, ₹599+ पर delivery FREE। COD कम से कम 50% advance के साथ (COD पर 30% OFF नहीं)। Customer Support — WhatsApp पर chat कीजिए">
 <meta property="og:title" content="RJ Mobile Store — मोबाइल Accessories के सारे Trending Products, एक ही जगह!">
@@ -820,6 +850,8 @@ footer .blogo{display:inline-block;vertical-align:-5px;width:21px;height:21px;bo
   <div class="smgroup">संपर्क कीजिए</div>
   <a class="smitem" href="https://wa.me/919097377388" target="_blank" rel="noopener"><span class="smic"><svg class="blogo" aria-hidden="true"><use href="#logo-whatsapp"/></svg></span><span>Customer Support — WhatsApp कीजिए<small>सीधा chat शुरू कीजिए</small></span></a>
   <a class="smitem" href="https://maps.app.goo.gl/MKTx3AfsYQkDuk1s9" target="_blank" rel="noopener"><span class="smic">🗺️</span><span>Google Map / Reviews<small>दुकान का रास्ता और reviews देखिए</small></span></a>
+
+  <a class="smitem" href="https://rj-imei-check.pages.dev" target="_blank" rel="noopener"><span class="smic">📱</span><span>IMEI Check<small>Phone genuine / blacklist check कीजिए</small></span></a>
 
   <div class="smgroup">Social Media</div>
   <a class="smitem" href="https://www.instagram.com/rjmobilerepairing" target="_blank" rel="noopener"><span class="smic"><svg class="blogo" aria-hidden="true"><use href="#logo-instagram"/></svg></span><span>Instagram<small>@rjmobilerepairing</small></span></a>
@@ -3836,6 +3868,7 @@ function answer(raw,cb){
  if(has(q,['repair','रिपेयर','phone theek','mobile theek','kharab ho gaya','services kya','kya kya repair'])){
   cb({text:'🔧 हम सभी तरह की repair करते हैं:\n\n• Screen / Display बदलना\n• Battery बदलना\n• Charging port ठीक करना\n• Software / FRP unlock\n• पानी गिरा phone\n• Motherboard / IC level काम\n• Speaker, Mic, Camera, Back Panel\n\nआप Repair Request भेजिए — problem और phone की photo के साथ। अंदाज़न खर्च भी वहीं दिख जाएगा, और हम आपको सही estimate बता देंगे।',actions:[['🔧 Repair Request भेजिए','/repair/#request','gold'],['📍 Repair Tracking','/repair/#track','']]});return;}
  if(has(q,['app download','app hai','android app','ऐप','application'])){
+  if(window.__rjAppInstalled){cb({text:'📱 आप RJ Mobile Store app पहले से इस्तेमाल कर रहे हैं — धन्यवाद! सारे products, offers और order यहीं से कर सकते हैं।'});return;}
   cb({text:'📱 हमारी free Android app है — RJ Mobile Store। Website के App Download section से आप उसे download कर सकते हैं। iPhone पर Safari से "Add to Home Screen" कर लीजिए, app जैसा ही खुलेगा।',actions:[['📱 App Download',home('#appdownload'),'gold']]});return;}
  if(has(q,['instagram','youtube','facebook','social','reel','video dekho','review','rating','google par'])){
   cb({text:'⭐ Google पर हमारी rating 4.8/5 है, 160 से ज़्यादा reviews के साथ — 2014 से आपकी सेवा में हैं।\n\n📸 Social media पर भी जुड़िए:\n• Instagram: @rjmobilerepairing\n• YouTube: @rjmobile-repairing\n• Facebook: rjmobileshorts\n\nWebsite पर हमारे latest videos भी दिखते हैं।',actions:[['🛍️ Products देखिए',home('#products'),'gold']]});return;}

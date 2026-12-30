@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07182e">
+<title>RJ IMEI Check — RJ Mobile Repairing</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/logo.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+:root{--navy:#07182e;--navy2:#0b2a4a;--gold:#f5a623;--gold2:#d4af37;--green:#16a34a;--red:#dc2626;--orange:#ea580c;--grey:#64748b;--bg:#eef2f7;--card:#fff;--text:#0f172a;--muted:#64748b;--line:#dbe3ee}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--text);padding-bottom:86px}
+.hidden{display:none!important}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2) 60%,#123a63);color:#fff;padding:14px 16px 12px;border-bottom:3px solid var(--gold)}
+.head{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto}
+.head img{width:52px;height:52px;border-radius:13px;object-fit:cover}
+.head h1{font-size:21px;margin:0;letter-spacing:.2px}
+.head h1 span{color:var(--gold)}
+.head p{margin:2px 0 0;font-size:12.5px;color:#cbd5e1}
+.head .spacer{flex:1}
+#ownerChip{font-size:11.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 9px;border-radius:99px;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:14px 14px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(7,24,46,.06)}
+.card h2{margin:0 0 6px;font-size:18px}
+.card h3{margin:0 0 8px;font-size:16px}
+.help{color:var(--muted);font-size:13.5px;line-height:1.55;margin:6px 0}
+label{display:block;font-weight:700;font-size:13.5px;margin:13px 0 5px}
+input[type=text],input[type=password],input[type=tel],input[type=search],input[type=date],select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:11px;font-size:16px;background:#fff;color:var(--text);font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+textarea{min-height:74px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:13px 16px;font-size:15.5px;font-weight:800;cursor:pointer;font-family:inherit;text-decoration:none;text-align:center}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#231a02}
+.btn-navy{background:var(--navy2);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-light{background:#eef2f7;color:var(--navy2);border:1.5px solid var(--line)}
+.full{width:100%;margin-top:14px}
+.big{width:100%;padding:17px;font-size:17px;margin-top:12px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.err{display:none;background:#fef2f2;border:1.5px solid #fecaca;color:#991b1b;border-radius:11px;padding:11px 13px;font-size:14px;margin-top:13px;line-height:1.5}
+.ok{display:none;background:#f0fdf4;border:1.5px solid #bbf7d0;color:#166534;border-radius:11px;padding:11px 13px;font-size:14px;margin-top:13px;line-height:1.5}
+.warnbox{background:#fffbeb;border:1.5px solid #fde68a;color:#92400e;border-radius:11px;padding:11px 13px;font-size:13.5px;line-height:1.55;margin-top:12px}
+.checkline{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px;line-height:1.5;margin-top:14px;cursor:pointer}
+.stepHead{font-weight:800;color:var(--navy2);margin:4px 0 8px}
+.pendingCheck{border:2px solid #f5a623!important;background:#fffbeb}
+.checkBtn{margin-top:10px;width:100%}
+.checkline input{width:21px;height:21px;flex:none;margin-top:1px;accent-color:var(--navy2)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--navy);border-top:2.5px solid var(--gold);display:flex;z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;background:none;border:0;color:#cbd5e1;font-family:inherit;font-size:12px;font-weight:700;padding:9px 2px 8px;cursor:pointer;line-height:1.35}
+nav.tabs button .ic{display:block;font-size:20px}
+nav.tabs button.active{color:var(--gold);background:rgba(245,166,35,.12)}
+.steps{margin:8px 0;padding-left:22px;line-height:1.65;font-size:14.5px}
+.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.resultgrid label{margin:0;border:2px solid var(--line);border-radius:13px;padding:13px 10px;text-align:center;cursor:pointer;font-size:14.5px;background:#fff}
+.resultgrid input{display:none}
+.resultgrid label.sel-genuine{border-color:var(--green);background:#f0fdf4;color:#166534}
+.resultgrid label.sel-blacklist{border-color:var(--red);background:#fef2f2;color:#991b1b}
+.resultgrid label.sel-duplicate{border-color:var(--orange);background:#fff7ed;color:#9a3412}
+.resultgrid label.sel-pending{border-color:var(--grey);background:#f8fafc;color:#334155}
+.badge{display:inline-block;padding:3.5px 10px;border-radius:99px;font-size:12px;font-weight:900;letter-spacing:.3px;color:#fff}
+.b-genuine{background:var(--green)}.b-blacklist{background:var(--red)}.b-duplicate{background:var(--orange)}.b-pending{background:var(--grey)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border-radius:99px;padding:7px 12px;font-size:13px;font-weight:800;background:#eef2f7;color:var(--navy2);border:1.5px solid var(--line)}
+.chip b{font-size:15px}
+.rec{border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;margin-top:11px;cursor:pointer;background:#fff}
+.modelHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 2px 2px;padding:9px 12px;border-radius:11px;background:var(--navy);color:#fff;font-weight:900;font-size:15px}
+.modelHead .cnt{flex:none;background:rgba(255,255,255,.18);border-radius:99px;padding:2px 10px;font-size:12.5px}
+.rec:active{background:#f8fafc}
+.rec .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.rec .name{font-weight:900;font-size:16px}
+.rec .meta{color:var(--muted);font-size:13px;line-height:1.6;margin-top:3px;word-break:break-all}
+.photoBox{border:1.5px dashed #b6c3d6;border-radius:13px;padding:12px;margin-top:6px;text-align:center;background:#f8fafc}
+.photoBox img{max-width:100%;max-height:190px;border-radius:10px;display:block;margin:0 auto 8px}
+.photoBox input[type=file]{width:100%;font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(7,24,46,.72);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.modal .sheet{background:#fff;width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:19px 17px 24px}
+@media(min-width:640px){.modal{align-items:center}.modal .sheet{border-radius:20px}}
+.recoverykey{font-size:19px;font-weight:900;letter-spacing:1.5px;text-align:center;background:var(--navy);border:2px dashed var(--gold);border-radius:13px;padding:17px 8px;margin:14px 0;word-break:break-all;color:#fde68a;line-height:1.6}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid #eef2f7;font-size:14.5px}
+.kv b{text-align:right;word-break:break-all}
+.kv span{color:var(--muted);flex:none}
+.detailImg{width:100%;border-radius:13px;border:1.5px solid var(--line);margin-top:8px;cursor:zoom-in}
+.photoHint{color:var(--muted);font-size:13px;font-weight:700;margin-top:5px;text-align:center}
+.photoViewer{position:fixed;inset:0;background:#000;z-index:95;display:flex;flex-direction:column}
+.pvHead{display:flex;align-items:center;gap:10px;color:#fff;padding:12px 14px;background:#07182e}
+.pvHead h3{margin:0;font-size:16.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvCount{flex:none;font-size:13px;font-weight:800;background:rgba(255,255,255,.16);border-radius:99px;padding:3px 10px}
+.pvClose{flex:none;background:var(--red);color:#fff;border:0;border-radius:11px;padding:10px 14px;font-size:15px;font-weight:900;cursor:pointer;font-family:inherit}
+.pvStage{position:relative;flex:1;min-height:0;overflow:hidden;background:#000;touch-action:none;cursor:grab}
+.pvStage:active{cursor:grabbing}
+.pvStage img{position:absolute;left:50%;top:50%;max-width:none;user-select:none;-webkit-user-drag:none;transform-origin:center center}
+.pvFoot{padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:#07182e;color:#fff}
+.pvBtns{display:flex;gap:8px}
+.pvBtns button{flex:1;background:rgba(255,255,255,.13);color:#fff;border:1.5px solid rgba(255,255,255,.28);border-radius:11px;padding:11px 4px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1.3}
+.pvBtns button:disabled{opacity:.35;cursor:default}
+.pvBtns button:active:not(:disabled){background:rgba(245,166,35,.35)}
+.pvHint{text-align:center;font-size:13px;color:#cbd5e1;margin:9px 0 0;line-height:1.5}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:99px;font-size:14.5px;font-weight:700;z-index:80;display:none;max-width:92vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.imeiRow{display:flex;gap:9px;align-items:stretch}
+.imeiRow input{flex:1;min-width:0}
+.scanBtn{flex:none;border:0;border-radius:11px;padding:0 15px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#231a02;font-weight:900;font-size:15px;cursor:pointer;font-family:inherit}
+.scanBtn:active{transform:scale(.97)}
+.scanModal{position:fixed;inset:0;background:rgba(3,10,22,.94);z-index:90;display:flex;flex-direction:column}
+.scanHead{display:flex;align-items:center;gap:10px;color:#fff;padding:14px 16px}
+.scanHead h3{margin:0;font-size:18px;flex:1}
+.scanClose{background:rgba(255,255,255,.14);color:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer}
+.scanStage{position:relative;flex:1;min-height:0;background:#000;overflow:hidden}
+.scanStage video{width:100%;height:100%;object-fit:cover}
+#scanReader{width:100%;height:100%}
+#scanReader video{width:100%!important;height:100%!important;object-fit:cover}
+.scanFrame{position:absolute;left:7%;right:7%;top:34%;height:24%;border:3px solid var(--gold);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.38);pointer-events:none;z-index:3}
+.scanFoot{padding:14px 16px calc(16px + env(safe-area-inset-bottom));color:#fff;background:#07182e}
+.scanMsg{font-size:15px;line-height:1.55;text-align:center;margin:0 0 12px}
+.scanFoot .row{margin-top:10px}
+.scanFoot input[type=file]{width:100%;color:#fff;font-size:14px}
+.linkbtn{background:none;border:0;color:var(--navy2);font-weight:800;font-size:14.5px;cursor:pointer;font-family:inherit;padding:10px 4px;text-decoration:underline}
+#printArea{display:none}
+@media print{
+  body>*{display:none!important}
+  #printArea{display:block!important;color:#000;padding:8px;font-size:15px}
+  #printArea h1{font-size:22px;margin:0}
+  #printArea table{width:100%;border-collapse:collapse;margin-top:14px}
+  #printArea td{border:1px solid #999;padding:9px 11px}
+  #printArea td:first-child{width:38%;font-weight:700;background:#f3f4f6}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <img src="/logo.png" alt="RJ">
+    <div>
+      <h1>RJ <span>IMEI Check</span></h1>
+      <p>RJ Mobile Repairing · Darbhanga · Owner Only</p>
+    </div>
+    <div class="spacer"></div>
+    <div id="ownerChip" class="hidden"></div>
+  </div>
+</header>
+
+<main>
+  <!-- Loading -->
+  <section id="viewLoading" class="card">
+    <h2>⏳ कृपया प्रतीक्षा कीजिए…</h2>
+    <p class="help">आपका RJ IMEI Check खुल रहा है।</p>
+  </section>
+
+  <!-- First-time setup -->
+  <section id="viewSetup" class="card hidden">
+    <h2>🔐 पहली बार Owner Setup कीजिए</h2>
+    <p class="help">यह app सिर्फ़ आपके लिए है। आप अपनी <b>ID / Email</b> और <b>password खुद बनाइए</b> — password किसी को मत बताइए, chat में भी मत भेजिए। Setup के बाद आपकी <b>Recovery Key</b> दिखेगी, उसे काग़ज़ पर लिखकर संभालिए।</p>
+    <label for="setupId">आपकी ID / Email *</label>
+    <input id="setupId" type="text" autocomplete="username" placeholder="जैसे: आपका email">
+    <label for="setupPass">नया Password बनाइए (कम से कम 8 अक्षर) *</label>
+    <input id="setupPass" type="password" autocomplete="new-password" placeholder="मज़बूत password बनाइए">
+    <label for="setupPass2">Password दोबारा डालिए *</label>
+    <input id="setupPass2" type="password" autocomplete="new-password" placeholder="वही password फिर से">
+    <div class="warnbox">⚠️ <b>Data Lock:</b> Customer का Aadhaar, address और photo आपके password से lock होकर server पर save होंगे। Password भूल जाएँ तो सिर्फ़ <b>Recovery Key</b> से data खुलेगा — इसलिए Recovery Key काग़ज़ पर लिखना बहुत ज़रूरी है, उसकी <b>photo मत लीजिए</b>।</div>
+    <div class="err" id="setupErr"></div>
+    <button class="btn btn-gold big" id="setupBtn" type="button">✅ Setup कीजिए और Recovery Key देखिए</button>
+  </section>
+
+  <!-- Login -->
+  <section id="viewLogin" class="card hidden">
+    <h2>🔐 Owner Login कीजिए</h2>
+    <p class="help">आपकी ID और password डालिए। Login के बाद आपकी सारी IMEI history यहीं मिलेगी।</p>
+    <label for="loginId">आपकी ID / Email</label>
+    <input id="loginId" type="text" autocomplete="username" placeholder="Setup वाली ID डालिए">
+    <label for="loginPass">Password</label>
+    <input id="loginPass" type="password" autocomplete="current-password" placeholder="आपका password">
+    <div class="err" id="loginErr"></div>
+    <button class="btn btn-gold big" id="loginBtn" type="button">🔓 Login कीजिए</button>
+    <div style="text-align:center"><button class="linkbtn" id="forgotBtn" type="button">Password भूल गए हैं? Recovery Key से नया बनाइए</button></div>
+  </section>
+
+  <!-- Unlock (token hai, data lock kholna hai) -->
+  <section id="viewUnlock" class="card hidden">
+    <h2>🔐 Data Lock खोलिए</h2>
+    <p class="help">आप login हैं। Customer का data देखने के लिए अपना <b>password</b> डालिए — data सिर्फ़ आपके phone/PC पर खुलता है, server पर lock ही रहता है।</p>
+    <label for="unlockPass">आपका Password</label>
+    <input id="unlockPass" type="password" autocomplete="current-password" placeholder="आपका password">
+    <div class="err" id="unlockErr"></div>
+    <button class="btn btn-gold big" id="unlockBtn" type="button">🔓 Data Lock खोलिए</button>
+    <div style="text-align:center"><button class="linkbtn" id="unlockLogoutBtn" type="button">दूसरी ID से login कीजिए (Logout)</button></div>
+  </section>
+
+  <!-- Recovery -->
+  <section id="viewRecovery" class="card hidden">
+    <h2>🔑 Recovery Key से नया Password</h2>
+    <p class="help">आपकी ID और काग़ज़ पर लिखी <b>Recovery Key</b> डालिए। Key सही होगी तो आप नया password बना पाएँगे और आपको <b>नयी Recovery Key</b> मिलेगी (पुरानी बंद हो जाएगी)।</p>
+    <label for="recId">आपकी ID / Email</label>
+    <input id="recId" type="text" autocomplete="username">
+    <label for="recKey">Recovery Key</label>
+    <input id="recKey" type="text" autocomplete="off" placeholder="RJRK-XXXX-XXXX-…">
+    <div id="recStep2" class="hidden">
+      <label for="recPass">नया Password बनाइए (कम से कम 8 अक्षर)</label>
+      <input id="recPass" type="password" autocomplete="new-password">
+      <label for="recPass2">नया Password दोबारा डालिए</label>
+      <input id="recPass2" type="password" autocomplete="new-password">
+    </div>
+    <div class="err" id="recErr"></div>
+    <div class="ok" id="recOk"></div>
+    <button class="btn btn-gold big" id="recBtn" type="button">🔑 Recovery Key Check कीजिए</button>
+    <div style="text-align:center"><button class="linkbtn" id="recBackBtn" type="button">← Login पर वापस जाइए</button></div>
+  </section>
+
+  <!-- App -->
+  <div id="viewApp" class="hidden">
+    <!-- CHECK -->
+    <section id="tab-check">
+      <div class="card">
+        <h2>🔍 Sanchar Saathi IMEI Check</h2>
+        <p class="help">पूरा check <b>यहीं इसी app में</b> होगा — IMEI डालिए, official page पर check कीजिए, फिर यहीं result भरकर save कीजिए। <b>OTP / captcha आप खुद डालेंगे</b> — यह सरकारी सुरक्षा है, यही सही और official तरीक़ा है।</p>
+        <div class="stepHead">Step 1 — IMEI डालिए</div>
+        <label for="checkImei">IMEI Number (15 अंक)</label>
+        <div class="imeiRow">
+          <input id="checkImei" type="tel" inputmode="numeric" maxlength="19" placeholder="जैसे: 356789012345678">
+          <button class="scanBtn" id="scanCheckBtn" type="button">📷 Scan</button>
+        </div>
+        <p class="help">Phone के box पर लगा <b>IMEI barcode</b> scan कीजिए — IMEI अपने आप भर जाएगा।</p>
+        <div class="warnbox hidden" id="checkLuhnWarn">⚠️ इस IMEI का आख़िरी अंक (check digit) सही नहीं लग रहा है — number फिर से देख लीजिए। फिर भी आप check/entry कर सकते हैं।</div>
+        <div class="stepHead">Step 2 — Official check कीजिए</div>
+        <a class="btn btn-gold big" id="sancharBtn" href="https://ceir.sancharsaathi.gov.in/Device/SancharSaathiKym.jsp" rel="noopener">🌐 Sanchar Saathi पर Check कीजिए</a>
+        <p class="help">📱 <b>Android app में</b> Sanchar Saathi app के <b>अंदर ही</b> खुलता है — नीचे वाले <b>Sanchar Saathi tab</b> में। <b>Web पर</b> सरकारी page इसी tab में खुलेगा (सरकार उसे किसी app के अंदर खोलने नहीं देती) — check के बाद <b>Back</b> दबाकर यहाँ वापस आइए, आपका IMEI और record यहाँ याद रहेगा। वहाँ IMEI डालने के लिए पहले <b>IMEI Copy</b> कर लीजिए।</p>
+        <div class="row">
+          <button class="btn btn-light" id="copyImeiBtn" type="button">📋 IMEI Copy कीजिए</button>
+          <a class="btn btn-green" id="smsBtn" href="sms:14422?&body=KYM%20">📩 SMS 14422 भेजिए</a>
+        </div>
+        <div class="err" id="checkErr"></div>
+      </div>
+      <div class="card" id="checkResultCard">
+        <div class="stepHead">Step 3 — Result यहीं भरकर Save कीजिए</div>
+        <div class="warnbox hidden" id="pendingCheckBox"></div>
+        <label>Sanchar Saathi पर क्या Result आया?</label>
+        <div class="resultgrid" id="checkResultGrid">
+          <label data-result="genuine"><input type="radio" name="cResult" value="genuine">✅ GENUINE<br><small>सही phone</small></label>
+          <label data-result="blacklist"><input type="radio" name="cResult" value="blacklist">🚫 BLACKLIST<br><small>blocked / चोरी</small></label>
+          <label data-result="duplicate"><input type="radio" name="cResult" value="duplicate">⚠️ DUPLICATE<br><small>IMEI दोहराया</small></label>
+        </div>
+        <div class="row">
+          <div><label for="cBrand">Result में दिखा Brand</label><input id="cBrand" type="text" placeholder="जैसे: Samsung"></div>
+          <div><label for="cModel">Result में दिखा Model</label><input id="cModel" type="text" placeholder="जैसे: Galaxy A15"></div>
+        </div>
+        <label>Result का Screenshot (अगर लिया हो तो)</label>
+        <div class="photoBox"><img id="imgCheckShot" class="hidden" alt=""><input id="cResultShot" type="file" accept="image/*"><div class="help" id="stCheckShot"></div></div>
+        <div id="checkNewFields">
+          <label for="cName">Customer का नाम *</label>
+          <input id="cName" type="text" placeholder="पूरा नाम">
+          <label for="cAadhaar">Aadhaar Number (12 अंक, अगर दिया हो — lock होगा)</label>
+          <input id="cAadhaar" type="tel" inputmode="numeric" maxlength="14" placeholder="XXXX XXXX XXXX">
+          <label class="checkline"><input type="checkbox" id="cConsent"><span>Customer ने अपनी जानकारी दुकान के record के लिए देने की <b>सहमति</b> दी है। *</span></label>
+        </div>
+        <div class="err" id="checkSaveErr"></div>
+        <div class="ok" id="checkSaveOk"></div>
+        <button class="btn btn-gold big" id="checkSaveBtn" type="button">💾 Result Save कीजिए</button>
+        <button class="btn btn-navy full" id="toEntryBtn" type="button" style="margin-top:10px">➕ Entry Form में पूरी Detail भरिए (Aadhaar photo समेत)</button>
+      </div>
+      <div class="card">
+        <h3>कैसे check कीजिए — 3 आसान step</h3>
+        <ol class="steps">
+          <li>ऊपर IMEI डालिए, <b>IMEI Copy</b> कीजिए और <b>Sanchar Saathi पर Check कीजिए</b> दबाइए — या <b>SMS</b> button से <b>KYM IMEI</b> लिखकर <b>14422</b> पर भेजिए।</li>
+          <li>Official page पर अपना mobile number, <b>OTP और captcha आप खुद</b> डालिए, IMEI paste कीजिए। Result आएगा — <b>Genuine / Blacklist / Duplicate</b>। Result का <b>screenshot</b> ले लीजिए।</li>
+          <li>Back दबाकर यहाँ आइए, Step 3 में result चुनिए और <b>💾 Result Save</b> दबाइए — record यहीं save हो जाएगा, History में दिखेगा।</li>
+        </ol>
+        <p class="help">🔒 आपकी सारी entry आपके अपने server पर lock होकर save होती है। आप phone या PC, कहीं से भी login करके history देख सकते हैं।</p>
+      </div>
+    </section>
+
+    <!-- ENTRY -->
+    <section id="tab-entry" class="hidden">
+      <div class="card">
+        <h2>➕ नयी IMEI Check Entry</h2>
+        <p class="help">Customer और phone की जानकारी भरिए। Aadhaar, address और photo <b>lock होकर</b> save होंगे — सिर्फ़ आप देख पाएँगे। <b>Model/IMEI अभी नहीं है तो खाली छोड़ दीजिए</b> — record <b>Pending</b> save हो जाएगा, बाद में History से खोलकर पूरा कर लीजिएगा।</p>
+        <label for="fName">Customer का नाम *</label>
+        <input id="fName" type="text" placeholder="पूरा नाम">
+        <label for="fMobile">Customer Mobile Number (optional, अगर है तो 10 अंक)</label>
+        <input id="fMobile" type="tel" inputmode="numeric" maxlength="13" placeholder="जैसे: 98XXXXXXXX">
+        <label for="fAddress">पूरा Address (lock होगा)</label>
+        <textarea id="fAddress" placeholder="गाँव/मोहल्ला, थाना, ज़िला, राज्य, PIN"></textarea>
+        <label for="fAadhaar">Aadhaar Number (12 अंक, अगर दिया हो — lock होगा)</label>
+        <input id="fAadhaar" type="tel" inputmode="numeric" maxlength="14" placeholder="XXXX XXXX XXXX">
+        <label>Aadhaar Card — आगे की Photo (camera / gallery)</label>
+        <div class="photoBox"><img id="imgAadhaarFront" class="hidden" alt=""><input id="fAadhaarFront" type="file" accept="image/*"><div class="help" id="stAadhaarFront"></div></div>
+        <label>Aadhaar Card — पीछे की Photo (camera / gallery)</label>
+        <div class="photoBox"><img id="imgAadhaarBack" class="hidden" alt=""><input id="fAadhaarBack" type="file" accept="image/*"><div class="help" id="stAadhaarBack"></div></div>
+        <div class="row">
+          <div><label for="fBrand">Phone Brand (optional)</label><input id="fBrand" type="text" placeholder="जैसे: Samsung"></div>
+          <div><label for="fModel">Phone Model (optional)</label><input id="fModel" type="text" placeholder="जैसे: Galaxy A15"></div>
+        </div>
+        <label for="fImei1">IMEI 1 (optional, अगर है तो 15 अंक)</label>
+        <div class="imeiRow">
+          <input id="fImei1" type="tel" inputmode="numeric" maxlength="19" placeholder="पहला IMEI">
+          <button class="scanBtn" id="scanImei1Btn" type="button">📷 Scan</button>
+        </div>
+        <div class="warnbox hidden" id="fLuhn1Warn">⚠️ IMEI 1 का check digit सही नहीं लग रहा है — फिर से देख लीजिए। फिर भी entry save हो जाएगी।</div>
+        <label for="fImei2">IMEI 2 (अगर है तो, 15 अंक)</label>
+        <div class="imeiRow">
+          <input id="fImei2" type="tel" inputmode="numeric" maxlength="19" placeholder="Dual SIM का दूसरा IMEI">
+          <button class="scanBtn" id="scanImei2Btn" type="button">📷 Scan</button>
+        </div>
+        <div class="warnbox hidden" id="fLuhn2Warn">⚠️ IMEI 2 का check digit सही नहीं लग रहा है — फिर से देख लीजिए। फिर भी entry save हो जाएगी।</div>
+        <label for="fMethod">Check कैसे किया?</label>
+        <select id="fMethod">
+          <option value="website">🌐 Sanchar Saathi Website</option>
+          <option value="sms">📩 SMS (KYM 14422)</option>
+          <option value="manual">✍️ Manual / अन्य</option>
+        </select>
+        <label>Check का Result (IMEI नहीं है तो Pending रहेगा)</label>
+        <div class="resultgrid" id="resultGrid">
+          <label data-result="genuine"><input type="radio" name="fResult" value="genuine">✅ GENUINE<br><small>सही phone</small></label>
+          <label data-result="blacklist"><input type="radio" name="fResult" value="blacklist">🚫 BLACKLIST<br><small>blocked / चोरी</small></label>
+          <label data-result="duplicate"><input type="radio" name="fResult" value="duplicate">⚠️ DUPLICATE<br><small>IMEI दोहराया</small></label>
+          <label data-result="pending"><input type="radio" name="fResult" value="pending">⏳ PENDING<br><small>result बाक़ी</small></label>
+        </div>
+        <label>Result का Screenshot (अगर है तो)</label>
+        <div class="photoBox"><img id="imgResultShot" class="hidden" alt=""><input id="fResultShot" type="file" accept="image/*"><div class="help" id="stResultShot"></div></div>
+        <label for="fNote">Note (lock होगा)</label>
+        <textarea id="fNote" placeholder="कोई ख़ास बात लिखिए (अगर है तो)"></textarea>
+        <label class="checkline"><input type="checkbox" id="fConsent"><span>Customer ने अपनी जानकारी और Aadhaar card की photo दुकान के record के लिए देने की <b>सहमति</b> दी है। *</span></label>
+        <div class="warnbox hidden" id="dupBox"></div>
+        <label class="checkline hidden" id="forceLine"><input type="checkbox" id="fForce"><span>यह IMEI पहले भी check हो चुका है। फिर भी <b>नयी entry save</b> कीजिए।</span></label>
+        <div class="err" id="entryErr"></div>
+        <div class="ok" id="entryOk"></div>
+        <button class="btn btn-gold big" id="saveEntryBtn" type="button">💾 Entry Save कीजिए</button>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="tab-history" class="hidden">
+      <div class="card">
+        <h2>🕘 IMEI Check History</h2>
+        <div class="chips" id="summaryChips"></div>
+        <label for="hSearch">Search कीजिए — नाम, mobile, IMEI, model या Aadhaar आख़िरी 4 अंक</label>
+        <input id="hSearch" type="search" placeholder="यहाँ लिखिए…">
+        <label for="hResult">Result Filter</label>
+        <select id="hResult">
+          <option value="">सभी Result</option>
+          <option value="genuine">✅ Genuine</option>
+          <option value="blacklist">🚫 Blacklist</option>
+          <option value="duplicate">⚠️ Duplicate</option>
+          <option value="pending">⏳ Pending</option>
+        </select>
+        <div class="row">
+          <div><label for="hFrom">तारीख़ से</label><input id="hFrom" type="date"></div>
+          <div><label for="hTo">तारीख़ तक</label><input id="hTo" type="date"></div>
+        </div>
+        <button class="btn btn-navy full" id="hRefreshBtn" type="button">🔄 History Refresh कीजिए</button>
+        <p class="help" id="hCount"></p>
+        <div class="err" id="historyErr"></div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- OWNER -->
+    <section id="tab-owner" class="hidden">
+      <div class="card">
+        <h2>🔐 Owner</h2>
+        <div class="kv"><span>आपकी ID</span><b id="ownerIdView">—</b></div>
+        <div class="kv"><span>Data Lock</span><b id="lockView">🔓 खुला है (सिर्फ़ इस device पर)</b></div>
+        <div class="kv"><span>App Version</span><b>RJ IMEI Check v2.2</b></div>
+        <p class="help">🔒 Customer का Aadhaar, address और photo server पर <b>lock (encrypted)</b> रहते हैं। Login + आपका password डालने पर ही इस device पर खुलते हैं। Password और Recovery Key किसी को मत दीजिए, photo भी मत लीजिए।</p>
+      </div>
+      <div class="card">
+        <h3>📥 Photo Import Code</h3>
+        <p class="help">Chat me customer ki photo (Aadhaar + IMEI + Sanchar Saathi result) bhejkar Muse se entry karwani ho to yahan se code banaiye. Code se <b>sirf nayi entry add</b> hogi — purana data koi dekh, badal ya delete nahi kar sakega. Aapka password bhi nahi lagega.</p>
+        <div class="err" id="icErr"></div>
+        <div id="icCodeBox" class="hidden" style="text-align:center;padding:14px;border:2px dashed #07966b;border-radius:13px;background:#ecfdf5;margin:10px 0">
+          <div style="font-size:13px;color:#475569">Aapka Import Code (sirf ek baar dikh raha hai)</div>
+          <div id="icCode" style="font-size:32px;font-weight:800;letter-spacing:3px;font-family:monospace;margin:6px 0"></div>
+          <div id="icExpiry" style="font-size:13px;color:#475569"></div>
+          <button class="btn btn-light" id="icCopyBtn" type="button" style="margin-top:10px">📋 Code Copy कीजिए</button>
+        </div>
+        <p class="warnbox hidden" id="icWarn">⚠️ Ye code sirf Muse ko chat me bhejna hai. Isse sirf nayi entry add hogi, purana data koi dekh nahi sakega. Code 10 minute me band ho jayega.</p>
+        <button class="btn btn-navy full" id="icBtn" type="button">📥 Naya Import Code Banaiye</button>
+        <p class="help" style="margin-top:14px">Bahut saare purane record ki <b>photo/detail update</b> karwani ho to baar-baar code mat banaiye — <b>Bada Update Code</b> banaiye. Ye code <b>1 ghante</b> chalega aur <b>30 baar</b> use hoga, lekin isse <b>sirf photo/detail update</b> hogi, nayi entry nahi banegi aur purana data koi dekh nahi sakega. <b>Ye code kisi ko mat dijiye</b> — sirf Muse ko chat me bhejna hai.</p>
+        <button class="btn btn-light full" id="icBigBtn" type="button">🔁 Bada Update Code Banaiye (1 ghanta)</button>
+      </div>
+      <div class="card">
+        <h3>🔑 Password बदलिए</h3>
+        <label for="cpCurrent">मौजूदा Password</label>
+        <input id="cpCurrent" type="password" autocomplete="current-password">
+        <label for="cpNew">नया Password (कम से कम 8 अक्षर)</label>
+        <input id="cpNew" type="password" autocomplete="new-password">
+        <label for="cpNew2">नया Password दोबारा</label>
+        <input id="cpNew2" type="password" autocomplete="new-password">
+        <div class="err" id="cpErr"></div><div class="ok" id="cpOk"></div>
+        <button class="btn btn-navy full" id="cpBtn" type="button">Password बदलिए</button>
+      </div>
+      <div class="card">
+        <h3>🔑 नयी Recovery Key बनाइए</h3>
+        <p class="help">नयी Recovery Key बनते ही <b>पुरानी key बंद</b> हो जाएगी। नयी key काग़ज़ पर लिखकर संभालिए, photo मत लीजिए।</p>
+        <div class="err" id="rkErr"></div>
+        <button class="btn btn-light full" id="rkBtn" type="button">नयी Recovery Key बनाइए</button>
+      </div>
+      <div class="card">
+        <button class="btn btn-red big" id="logoutBtn" type="button" style="margin-top:0">🚪 Logout कीजिए</button>
+        <p class="help" style="text-align:center">RJ Mobile Repairing · Darbhanga · Since 2014</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<nav class="tabs hidden" id="tabBar">
+  <button type="button" data-tab="check"><span class="ic">🔍</span>Sanchar Saathi<br>Check</button>
+  <button type="button" data-tab="entry"><span class="ic">➕</span>New<br>Entry</button>
+  <button type="button" data-tab="history"><span class="ic">🕘</span>History</button>
+  <button type="button" data-tab="owner"><span class="ic">🔐</span>Owner</button>
+</nav>
+
+<div id="modalRoot"></div>
+<div id="toast"></div>
+<div id="printArea"></div>
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var WRAP_ITERATIONS = 100000;
+var state = {
+  token: localStorage.getItem("rjImeiToken") || "",
+  owner: null,            // {id, publicKeyJwk, passwordWrapped, recoveryWrapped, wrapIterations}
+  privateKey: null,       // sirf memory me, kabhi save nahi
+  publicKey: null,
+  pendingSetup: null,
+  recovery: null,         // {id, challengeId, tokenPlain, privateKey}
+  photos: { aadhaarFront:"", aadhaarBack:"", resultShot:"" },
+  historyLoaded: false,
+  detail: null,           // {record, secret}
+  checkShot: "",
+  pendingCheck: null      // {recordId,customerName,imei,brand,model}
+};
+var RESULT_LABEL = { genuine:"✅ GENUINE", blacklist:"🚫 BLACKLIST", duplicate:"⚠️ DUPLICATE", pending:"⏳ PENDING" };
+var METHOD_LABEL = { sms:"📩 SMS (KYM 14422)", website:"🌐 Sanchar Saathi Website", manual:"✍️ Manual" };
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function digits(v){ return String(v||"").replace(/[\s-]/g,""); }
+function showErr(id,msg){ var e=$(id); if(!e) return; e.textContent=msg||""; e.style.display=msg?"block":"none"; }
+function showOk(id,msg){ var e=$(id); if(!e) return; e.textContent=msg||""; e.style.display=msg?"block":"none"; }
+var toastTimer=null;
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.style.display="none";},3400); }
+function imeiLuhnValid(imei){
+  if(!/^\d{15}$/.test(imei)) return false;
+  var sum=0;
+  for(var i=0;i<15;i++){ var d=Number(imei[i]); if(i%2===1){ d*=2; if(d>9)d-=9; } sum+=d; }
+  return sum%10===0;
+}
+function fmtDate(iso){
+  try{ return new Date(iso).toLocaleString("hi-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}); }
+  catch(e){ return iso||""; }
+}
+function maskedAadhaar(full,last4){
+  var d=digits(full||"");
+  var last=d.length===12?d.slice(-4):(last4||"");
+  return last ? "XXXX XXXX "+last : "—";
+}
+
+/* ---------- API ---------- */
+function api(path, opts){
+  opts=opts||{};
+  var headers={"content-type":"application/json"};
+  if(state.token) headers["authorization"]="Bearer "+state.token;
+  return fetch(path,{method:opts.method||"GET",headers:headers,
+    body:opts.body?JSON.stringify(opts.body):undefined}).then(function(res){
+    return res.json().catch(function(){return {};}).then(function(data){
+      return {status:res.status,data:data};
+    });
+  });
+}
+var ERR_HI={
+  invalid_credentials:"ID या password सही नहीं है। फिर से देखकर डालिए।",
+  locked:"बहुत बार गलत password डला है। कृपया कुछ देर बाद कोशिश कीजिए।",
+  setup_closed:"Setup पहले ही हो चुका है। कृपया Login कीजिए।",
+  weak_password:"Password कम से कम 8 अक्षर का बनाइए।",
+  invalid_id:"ID सही डालिए (बिना space के, जैसे आपका email)।",
+  unauthorized:"आपका login ख़त्म हो गया है। कृपया फिर से Login कीजिए।",
+  invalid_name:"Customer का नाम डालिए।",
+  invalid_mobile:"Mobile number 10 अंक का डालिए, या खाली छोड़ दीजिए।",
+  invalid_device:"Phone का Brand/Model सही डालिए, या खाली छोड़ दीजिए।",
+  invalid_imei:"IMEI 1 पूरे 15 अंक का डालिए, या खाली छोड़ दीजिए।",
+  invalid_imei2:"IMEI 2 पूरे 15 अंक का डालिए (IMEI 1 के साथ, और उससे अलग), या खाली छोड़ दीजिए।",
+  invalid_result:"Check का Result चुनिए।",
+  invalid_method:"Check का तरीक़ा चुनिए।",
+  invalid_aadhaar_last4:"Aadhaar number सही डालिए।",
+  consent_required:"Customer की सहमति वाला box tick कीजिए।",
+  too_large:"Photo बहुत बड़ी है। छोटी photo चुनकर फिर कोशिश कीजिए।",
+  duplicate_imei:"यह IMEI पहले से किसी और record में है।",
+  too_many_records:"Records की limit पूरी हो गयी है।",
+  binding_missing:"Server setup अधूरा है (KV binding बाक़ी है)। कुछ देर बाद कोशिश कीजिए।",
+  not_found:"Record नहीं मिला। History refresh कीजिए।"
+};
+function errText(data,fallback){
+  if(data&&data.error==="locked"&&data.retryAfterSec){
+    return "बहुत बार गलत password डला है। कृपया "+Math.ceil(data.retryAfterSec/60)+" minute बाद कोशिश कीजिए।";
+  }
+  return (data&&ERR_HI[data.error])||fallback||"कुछ गड़बड़ हो गयी। Internet देखकर फिर कोशिश कीजिए।";
+}
+
+/* ---------- Crypto (Data Lock) ---------- */
+function bufToB64(buf){
+  var u=new Uint8Array(buf),s="";
+  for(var i=0;i<u.length;i+=0x8000) s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));
+  return btoa(s);
+}
+function b64ToBuf(b64){
+  var bin=atob(b64),out=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) out[i]=bin.charCodeAt(i);
+  return out.buffer;
+}
+function b64urlToBuf(s){
+  s=String(s).replace(/-/g,"+").replace(/_/g,"/");
+  while(s.length%4) s+="=";
+  return b64ToBuf(s);
+}
+function generateRecoveryKey(){
+  var bytes=crypto.getRandomValues(new Uint8Array(20));
+  var hex=""; bytes.forEach(function(b){hex+=b.toString(16).padStart(2,"0");});
+  hex=hex.toUpperCase();
+  var groups=[]; for(var i=0;i<hex.length;i+=4) groups.push(hex.slice(i,i+4));
+  return "RJRK-"+groups.join("-");
+}
+function normalizeRecoveryKey(v){ return String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,""); }
+function deriveWrapKey(secret,saltB64,iterations){
+  return crypto.subtle.importKey("raw",new TextEncoder().encode(String(secret)),"PBKDF2",false,["deriveKey"])
+    .then(function(base){
+      return crypto.subtle.deriveKey(
+        {name:"PBKDF2",salt:b64ToBuf(saltB64),iterations:iterations||WRAP_ITERATIONS,hash:"SHA-256"},
+        base,{name:"AES-GCM",length:256},false,["wrapKey","unwrapKey"]);
+    });
+}
+function wrapPrivateKeyWith(privateKey,secret){
+  var salt=bufToB64(crypto.getRandomValues(new Uint8Array(16)));
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  return deriveWrapKey(secret,salt,WRAP_ITERATIONS).then(function(wrapKey){
+    return crypto.subtle.wrapKey("pkcs8",privateKey,wrapKey,{name:"AES-GCM",iv:iv});
+  }).then(function(wrapped){
+    return {data:bufToB64(wrapped),salt:salt,iv:bufToB64(iv)};
+  });
+}
+function unwrapPrivateKeyWith(wrapped,secret,iterations){
+  return deriveWrapKey(secret,wrapped.salt,iterations).then(function(wrapKey){
+    return crypto.subtle.unwrapKey("pkcs8",b64ToBuf(wrapped.data),wrapKey,
+      {name:"AES-GCM",iv:new Uint8Array(b64ToBuf(wrapped.iv))},
+      {name:"RSA-OAEP",hash:"SHA-256"},true,["unwrapKey","decrypt"]);
+  });
+}
+function importPublicKey(jwk){
+  return crypto.subtle.importKey("jwk",jwk,{name:"RSA-OAEP",hash:"SHA-256"},false,["wrapKey","encrypt"]);
+}
+function encryptBundle(secretObj){
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  var plain=new TextEncoder().encode(JSON.stringify(secretObj));
+  return crypto.subtle.generateKey({name:"AES-GCM",length:256},true,["encrypt","decrypt"])
+    .then(function(aesKey){
+      return Promise.all([
+        crypto.subtle.encrypt({name:"AES-GCM",iv:iv},aesKey,plain),
+        crypto.subtle.wrapKey("raw",aesKey,state.publicKey,{name:"RSA-OAEP"})
+      ]);
+    }).then(function(parts){
+      return {wrappedKey:bufToB64(parts[1]),iv:bufToB64(iv),ciphertext:bufToB64(parts[0])};
+    });
+}
+function decryptBundle(encrypted){
+  return crypto.subtle.unwrapKey("raw",b64ToBuf(encrypted.wrappedKey),state.privateKey,
+      {name:"RSA-OAEP"},{name:"AES-GCM",length:256},false,["decrypt"])
+    .then(function(aesKey){
+      return crypto.subtle.decrypt({name:"AES-GCM",iv:new Uint8Array(b64ToBuf(encrypted.iv))},
+        aesKey,b64ToBuf(encrypted.ciphertext));
+    }).then(function(plain){
+      return JSON.parse(new TextDecoder().decode(plain));
+    });
+}
+
+/* ---------- Views / routing ---------- */
+var AUTH_VIEWS=["viewLoading","viewSetup","viewLogin","viewUnlock","viewRecovery"];
+function showAuth(id){
+  AUTH_VIEWS.forEach(function(v){ $(v).classList.toggle("hidden",v!==id); });
+  $("viewApp").classList.add("hidden");
+  $("tabBar").classList.add("hidden");
+  $("ownerChip").classList.add("hidden");
+}
+function showApp(){
+  AUTH_VIEWS.forEach(function(v){ $(v).classList.add("hidden"); });
+  $("viewApp").classList.remove("hidden");
+  $("tabBar").classList.remove("hidden");
+  var chip=$("ownerChip");
+  chip.textContent="🔐 "+(state.owner?state.owner.id:"");
+  chip.classList.remove("hidden");
+  $("ownerIdView").textContent=state.owner?state.owner.id:"—";
+  var tab=(location.hash||"").replace("#","");
+  if(["check","entry","history","owner"].indexOf(tab)<0) tab="check";
+  switchTab(tab,false);
+}
+function switchTab(tab,push){
+  ["check","entry","history","owner"].forEach(function(t){
+    $("tab-"+t).classList.toggle("hidden",t!==tab);
+  });
+  document.querySelectorAll("#tabBar button").forEach(function(b){
+    b.classList.toggle("active",b.getAttribute("data-tab")===tab);
+  });
+  if(push!==false && location.hash!=="#"+tab) history.replaceState(null,"","#"+tab);
+  if(tab==="history" && !state.historyLoaded) loadHistory();
+  if(tab==="check") restorePendingCheck();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("#tabBar button").forEach(function(b){
+  b.addEventListener("click",function(){ switchTab(b.getAttribute("data-tab")); });
+});
+window.addEventListener("hashchange",function(){
+  if($("viewApp").classList.contains("hidden")) return;
+  var tab=(location.hash||"").replace("#","");
+  if(["check","entry","history","owner"].indexOf(tab)>=0) switchTab(tab,false);
+});
+
+function saveSession(token,owner){
+  state.token=token; state.owner=owner;
+  localStorage.setItem("rjImeiToken",token);
+  localStorage.setItem("rjImeiId",owner.id);
+}
+function clearSession(){
+  state.token=""; state.owner=null; state.privateKey=null; state.publicKey=null;
+  state.historyLoaded=false; state.detail=null;
+  localStorage.removeItem("rjImeiToken");
+}
+function enterApp(privateKey){
+  state.privateKey=privateKey;
+  return importPublicKey(state.owner.publicKeyJwk).then(function(pub){
+    state.publicKey=pub;
+    showApp();
+  });
+}
+
+/* ---------- Recovery Key modal ---------- */
+function showRecoveryKeyModal(recoveryKey,isNew,onDone){
+  var root=$("modalRoot");
+  root.innerHTML=
+    '<div class="modal"><div class="sheet">'+
+    "<h2>"+(isNew?"🔑 नयी Recovery Key — पुरानी बंद हो गयी है":"🔐 आपकी Recovery Key संभालिए")+"</h2>"+
+    '<p class="help">नीचे आपकी <b>Recovery Key</b> है। इसे <b>काग़ज़ पर लिखकर</b> सुरक्षित जगह रखिए। '+
+    "<b>Photo मत लीजिए</b>, किसी को मत भेजिए। Password भूलने पर customer का data सिर्फ़ इसी key से खुलेगा। "+
+    "यह key <b>सिर्फ़ एक बार</b> दिखती है।</p>"+
+    '<div class="recoverykey">'+esc(recoveryKey)+"</div>"+
+    '<label class="checkline"><input type="checkbox" id="rkSavedCheck"><span>मैंने Recovery Key काग़ज़ पर लिखकर संभाल ली है, photo नहीं लिया है।</span></label>'+
+    '<button class="btn btn-gold big" id="rkDoneBtn" type="button" disabled>✅ ठीक है, आगे बढ़िए</button>'+
+    "</div></div>";
+  $("rkSavedCheck").addEventListener("change",function(){
+    $("rkDoneBtn").disabled=!$("rkSavedCheck").checked;
+  });
+  $("rkDoneBtn").addEventListener("click",function(){
+    root.innerHTML="";
+    if(onDone) onDone();
+  });
+}
+
+/* ---------- Setup ---------- */
+$("setupBtn").addEventListener("click",function(){
+  var id=$("setupId").value.trim().toLowerCase();
+  var pass=$("setupPass").value, pass2=$("setupPass2").value;
+  showErr("setupErr","");
+  if(!id||/\s/.test(id)||id.length<3) return showErr("setupErr",ERR_HI.invalid_id);
+  if(pass.length<8) return showErr("setupErr",ERR_HI.weak_password);
+  if(pass!==pass2) return showErr("setupErr","दोनों password एक जैसे नहीं हैं। फिर से डालिए।");
+  var btn=$("setupBtn"); btn.disabled=true; btn.textContent="⏳ आपकी Data Lock key बन रही है…";
+  var recoveryKey=generateRecoveryKey();
+  crypto.subtle.generateKey(
+    {name:"RSA-OAEP",modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:"SHA-256"},
+    true,["wrapKey","unwrapKey","encrypt","decrypt"]
+  ).then(function(pair){
+    return Promise.all([
+      crypto.subtle.exportKey("jwk",pair.publicKey),
+      wrapPrivateKeyWith(pair.privateKey,pass),
+      wrapPrivateKeyWith(pair.privateKey,normalizeRecoveryKey(recoveryKey))
+    ]).then(function(parts){
+      state.pendingSetup={
+        id:id,password:pass,privateKey:pair.privateKey,recoveryKey:recoveryKey,
+        publicKeyJwk:{kty:"RSA",n:parts[0].n,e:parts[0].e,alg:"RSA-OAEP-256",ext:true},
+        passwordWrapped:parts[1],recoveryWrapped:parts[2]
+      };
+      btn.disabled=false; btn.textContent="✅ Setup कीजिए और Recovery Key देखिए";
+      showRecoveryKeyModal(recoveryKey,false,function(){ finishSetup(); });
+    });
+  }).catch(function(){
+    btn.disabled=false; btn.textContent="✅ Setup कीजिए और Recovery Key देखिए";
+    showErr("setupErr","Key नहीं बन पायी। कृपया फिर कोशिश कीजिए।");
+  });
+});
+function finishSetup(){
+  var p=state.pendingSetup;
+  if(!p) return;
+  showAuth("viewLoading");
+  api("/api/setup",{method:"POST",body:{
+    id:p.id,password:p.password,publicKeyJwk:p.publicKeyJwk,
+    passwordWrapped:p.passwordWrapped,recoveryWrapped:p.recoveryWrapped,
+    wrapIterations:WRAP_ITERATIONS
+  }}).then(function(r){
+    if(r.status===201){
+      saveSession(r.data.token,r.data.owner);
+      var pk=p.privateKey; state.pendingSetup=null;
+      enterApp(pk).then(function(){ toast("✅ Setup पूरा हो गया। स्वागत है!"); });
+    }else{
+      showAuth("viewSetup");
+      showErr("setupErr",errText(r.data,"Setup नहीं हो पाया। फिर कोशिश कीजिए।"));
+    }
+  }).catch(function(){
+    showAuth("viewSetup");
+    showErr("setupErr","Internet नहीं चल रहा है। फिर कोशिश कीजिए।");
+  });
+}
+
+/* ---------- Login / Unlock ---------- */
+function doLogin(){
+  var id=$("loginId").value.trim().toLowerCase();
+  var pass=$("loginPass").value;
+  showErr("loginErr","");
+  if(!id||!pass) return showErr("loginErr","ID और password दोनों डालिए।");
+  var btn=$("loginBtn"); btn.disabled=true; btn.textContent="⏳ Login हो रहा है…";
+  api("/api/login",{method:"POST",body:{id:id,password:pass}}).then(function(r){
+    if(r.status!==200) throw {api:r};
+    saveSession(r.data.token,r.data.owner);
+    return unwrapPrivateKeyWith(r.data.owner.passwordWrapped,pass,r.data.owner.wrapIterations);
+  }).then(function(privateKey){
+    btn.disabled=false; btn.textContent="🔓 Login कीजिए";
+    $("loginPass").value="";
+    enterApp(privateKey);
+  }).catch(function(e){
+    btn.disabled=false; btn.textContent="🔓 Login कीजिए";
+    if(e&&e.api) showErr("loginErr",errText(e.api.data));
+    else showErr("loginErr","Data Lock नहीं खुला। Password फिर से देखकर डालिए।");
+  });
+}
+$("loginBtn").addEventListener("click",doLogin);
+$("loginPass").addEventListener("keydown",function(e){ if(e.key==="Enter") doLogin(); });
+
+$("unlockBtn").addEventListener("click",function(){
+  var pass=$("unlockPass").value;
+  showErr("unlockErr","");
+  if(!pass||!state.owner) return showErr("unlockErr","अपना password डालिए।");
+  var btn=$("unlockBtn"); btn.disabled=true; btn.textContent="⏳ Data Lock खुल रहा है…";
+  unwrapPrivateKeyWith(state.owner.passwordWrapped,pass,state.owner.wrapIterations)
+    .then(function(privateKey){
+      btn.disabled=false; btn.textContent="🔓 Data Lock खोलिए";
+      $("unlockPass").value="";
+      enterApp(privateKey);
+    }).catch(function(){
+      btn.disabled=false; btn.textContent="🔓 Data Lock खोलिए";
+      showErr("unlockErr","Password सही नहीं है। फिर से देखकर डालिए।");
+    });
+});
+$("unlockPass").addEventListener("keydown",function(e){ if(e.key==="Enter") $("unlockBtn").click(); });
+function doLogout(){
+  api("/api/logout",{method:"POST",body:{}}).catch(function(){});
+  clearSession();
+  $("loginId").value=localStorage.getItem("rjImeiId")||"";
+  showAuth("viewLogin");
+  toast("🚪 Logout हो गया है।");
+}
+$("unlockLogoutBtn").addEventListener("click",doLogout);
+$("logoutBtn").addEventListener("click",function(){
+  if(confirm("क्या आप Logout करना चाहते हैं?")) doLogout();
+});
+
+/* ---------- Recovery (password bhool gaye) ---------- */
+$("forgotBtn").addEventListener("click",function(){
+  $("recId").value=$("loginId").value||localStorage.getItem("rjImeiId")||"";
+  showErr("recErr",""); showOk("recOk","");
+  showAuth("viewRecovery");
+});
+$("recBackBtn").addEventListener("click",function(){ showAuth("viewLogin"); });
+$("recBtn").addEventListener("click",function(){
+  if(!state.recovery) return recoveryStep1();
+  recoveryStep2();
+});
+function recoveryStep1(){
+  var id=$("recId").value.trim().toLowerCase();
+  var key=$("recKey").value.trim();
+  showErr("recErr",""); showOk("recOk","");
+  if(!id||!key) return showErr("recErr","ID और Recovery Key दोनों डालिए।");
+  var btn=$("recBtn"); btn.disabled=true; btn.textContent="⏳ Recovery Key check हो रही है…";
+  var challengeData=null;
+  api("/api/recovery/start",{method:"POST",body:{id:id}}).then(function(r){
+    if(r.status!==200) throw {api:r};
+    challengeData=r.data;
+    return unwrapPrivateKeyWith(r.data.recoveryWrapped,normalizeRecoveryKey(key),r.data.wrapIterations);
+  }).then(function(privateKey){
+    return crypto.subtle.decrypt({name:"RSA-OAEP"},privateKey,b64urlToBuf(challengeData.challenge))
+      .then(function(plain){
+        state.recovery={id:id,challengeId:challengeData.challengeId,
+          tokenPlain:new TextDecoder().decode(plain),privateKey:privateKey};
+        btn.disabled=false; btn.textContent="✅ नया Password Save कीजिए";
+        $("recStep2").classList.remove("hidden");
+        showOk("recOk","✅ Recovery Key सही है। अब अपना नया password बनाइए।");
+      });
+  }).catch(function(e){
+    btn.disabled=false; btn.textContent="🔑 Recovery Key Check कीजिए";
+    if(e&&e.api) showErr("recErr",errText(e.api.data));
+    else showErr("recErr","Recovery Key सही नहीं है। काग़ज़ पर लिखी key फिर से देखकर डालिए।");
+  });
+}
+function recoveryStep2(){
+  var pass=$("recPass").value, pass2=$("recPass2").value;
+  showErr("recErr","");
+  if(pass.length<8) return showErr("recErr",ERR_HI.weak_password);
+  if(pass!==pass2) return showErr("recErr","दोनों password एक जैसे नहीं हैं। फिर से डालिए।");
+  var btn=$("recBtn"); btn.disabled=true; btn.textContent="⏳ नया password save हो रहा है…";
+  var newRecoveryKey=generateRecoveryKey();
+  var rec=state.recovery;
+  Promise.all([
+    wrapPrivateKeyWith(rec.privateKey,pass),
+    wrapPrivateKeyWith(rec.privateKey,normalizeRecoveryKey(newRecoveryKey))
+  ]).then(function(parts){
+    return api("/api/recovery/reset",{method:"POST",body:{
+      id:rec.id,challengeId:rec.challengeId,token:rec.tokenPlain,newPassword:pass,
+      passwordWrapped:parts[0],recoveryWrapped:parts[1],wrapIterations:WRAP_ITERATIONS
+    }});
+  }).then(function(r){
+    btn.disabled=false; btn.textContent="🔑 Recovery Key Check कीजिए";
+    if(r.status!==200){
+      state.recovery=null; $("recStep2").classList.add("hidden");
+      return showErr("recErr",errText(r.data,"Password नहीं बदला। Recovery Key से फिर कोशिश कीजिए।"));
+    }
+    saveSession(r.data.token,r.data.owner);
+    var pk=rec.privateKey; state.recovery=null;
+    $("recKey").value=""; $("recPass").value=""; $("recPass2").value="";
+    $("recStep2").classList.add("hidden");
+    showRecoveryKeyModal(newRecoveryKey,true,function(){
+      enterApp(pk).then(function(){ toast("✅ नया password बन गया है।"); });
+    });
+  }).catch(function(){
+    btn.disabled=false; btn.textContent="✅ नया Password Save कीजिए";
+    showErr("recErr","Internet नहीं चल रहा है। फिर कोशिश कीजिए।");
+  });
+}
+
+/* ---------- Owner: Photo Import Code ---------- */
+var importCodeShown = "";
+var importCodePurpose = "";
+function makeImportCode(purpose){
+  showErr("icErr","");
+  if(importCodeShown && importCodePurpose===purpose &&
+     !confirm("Naya code bante hi purana code band ho jayega. Kya aap naya code banana chahte hain?")) return;
+  var btn=$(purpose==="update"?"icBigBtn":"icBtn");
+  var label=btn.textContent;
+  btn.disabled=true; btn.textContent="⏳ Code ban raha hai…";
+  api("/api/import-code",{method:"POST",body:{purpose:purpose}}).then(function(r){
+    btn.disabled=false; btn.textContent=label;
+    if(r.status!==201||!r.data.code) return showErr("icErr",errText(r.data,"Code nahi bana. Internet dekhkar phir koshish kijiye."));
+    importCodeShown=r.data.code;
+    importCodePurpose=purpose;
+    $("icCode").textContent=r.data.code;
+    if(purpose==="update"){
+      $("icExpiry").textContent="Ye Bada Update Code 1 ghante chalega, 30 baar use hoga — sirf photo/detail update ke liye hai.";
+      $("icWarn").textContent="⚠️ Ye Bada Update Code sirf Muse ko chat me bhejna hai, kisi aur ko mat dijiye. Isse sirf photo/detail update hogi, nayi entry nahi banegi aur purana data koi dekh nahi sakega. Code 1 ghante me band ho jayega.";
+      toast("🔁 Bada Update Code ban gaya — chat me Muse ko bhej dijiye.");
+    } else {
+      var mins=Math.max(1,Math.round((r.data.expiresInSec||600)/60));
+      $("icExpiry").textContent="Ye code "+mins+" minute ke andar ek hi baar chalega.";
+      $("icWarn").textContent="⚠️ Ye code sirf Muse ko chat me bhejna hai. Isse sirf nayi entry add hogi, purana data koi dekh nahi sakega. Code 10 minute me band ho jayega.";
+      toast("📥 Import Code ban gaya — chat me Muse ko bhej dijiye.");
+    }
+    $("icCodeBox").classList.remove("hidden");
+    $("icWarn").classList.remove("hidden");
+  }).catch(function(){
+    btn.disabled=false; btn.textContent=label;
+    showErr("icErr","Internet nahi chal raha hai. Phir koshish kijiye.");
+  });
+}
+$("icBtn").addEventListener("click",function(){ makeImportCode("import"); });
+$("icBigBtn").addEventListener("click",function(){ makeImportCode("update"); });
+$("icCopyBtn").addEventListener("click",function(){
+  if(!importCodeShown) return;
+  function done(){ toast("📋 Code copy ho gaya hai."); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(importCodeShown).then(done).catch(function(){
+      toast("Code upar dikh raha hai, wahi chat me likh dijiye.");
+    });
+  } else {
+    toast("Code upar dikh raha hai, wahi chat me likh dijiye.");
+  }
+});
+
+/* ---------- Owner: password badalna / recovery key badalna ---------- */
+$("cpBtn").addEventListener("click",function(){
+  var cur=$("cpCurrent").value,next=$("cpNew").value,next2=$("cpNew2").value;
+  showErr("cpErr",""); showOk("cpOk","");
+  if(!cur) return showErr("cpErr","मौजूदा password डालिए।");
+  if(next.length<8) return showErr("cpErr",ERR_HI.weak_password);
+  if(next!==next2) return showErr("cpErr","दोनों नये password एक जैसे नहीं हैं।");
+  var btn=$("cpBtn"); btn.disabled=true;
+  wrapPrivateKeyWith(state.privateKey,next).then(function(wrapped){
+    return api("/api/change-password",{method:"POST",body:{
+      currentPassword:cur,newPassword:next,passwordWrapped:wrapped}});
+  }).then(function(r){
+    btn.disabled=false;
+    if(r.status!==200) return showErr("cpErr",errText(r.data,"Password नहीं बदला।"));
+    saveSession(r.data.token,r.data.owner);
+    $("cpCurrent").value=""; $("cpNew").value=""; $("cpNew2").value="";
+    showOk("cpOk","✅ Password बदल गया है। दूसरे device पर फिर से login करना होगा।");
+  }).catch(function(){ btn.disabled=false; showErr("cpErr","Internet नहीं चल रहा है। फिर कोशिश कीजिए।"); });
+});
+$("rkBtn").addEventListener("click",function(){
+  showErr("rkErr","");
+  if(!confirm("नयी Recovery Key बन जाएगी और पुरानी बंद हो जाएगी। क्या आप आगे बढ़ना चाहते हैं?")) return;
+  var btn=$("rkBtn"); btn.disabled=true;
+  var newKey=generateRecoveryKey();
+  wrapPrivateKeyWith(state.privateKey,normalizeRecoveryKey(newKey)).then(function(wrapped){
+    return api("/api/rotate-recovery",{method:"POST",body:{recoveryWrapped:wrapped}});
+  }).then(function(r){
+    btn.disabled=false;
+    if(r.status!==200) return showErr("rkErr",errText(r.data,"Recovery Key नहीं बदली। पुरानी key ही चलेगी।"));
+    showRecoveryKeyModal(newKey,true,function(){ toast("✅ नयी Recovery Key बन गयी है।"); });
+  }).catch(function(){ btn.disabled=false; showErr("rkErr","Internet नहीं चल रहा है। पुरानी key ही चलेगी।"); });
+});
+
+/* ---------- Check tab: poora flow ek hi jagah ---------- */
+function savePendingCheck(){
+  try{
+    if(state.pendingCheck) sessionStorage.setItem("rjPendingCheck",JSON.stringify(state.pendingCheck));
+    else sessionStorage.removeItem("rjPendingCheck");
+  }catch(e){}
+}
+function renderPendingCheck(){
+  var box=$("pendingCheckBox"), pc=state.pendingCheck;
+  $("checkResultCard").classList.toggle("pendingCheck",!!(pc&&pc.recordId));
+  $("checkNewFields").classList.toggle("hidden",!!(pc&&pc.recordId));
+  if(pc&&pc.recordId){
+    box.innerHTML="⏳ यह check <b>"+esc(pc.customerName||"customer")+"</b> के पुराने Pending record (<b>"+esc(pc.recordId)+"</b>) के लिए है। Result भरकर Save दबाइए — <b>उसी record में update</b> हो जाएगा, नया record नहीं बनेगा। "+
+      '<button class="linkbtn" id="pendingClearBtn" type="button">यह छोड़कर नया check कीजिए</button>';
+    box.classList.remove("hidden");
+    $("checkSaveBtn").textContent="💾 इसी Record में Result Save कीजिए";
+    var cb=$("pendingClearBtn");
+    if(cb) cb.addEventListener("click",function(){
+      state.pendingCheck=null; savePendingCheck(); renderPendingCheck();
+      toast("नया check शुरू कीजिए — IMEI डालिए।");
+    });
+  } else {
+    box.innerHTML=""; box.classList.add("hidden");
+    $("checkSaveBtn").textContent="💾 Result Save कीजिए";
+  }
+}
+function startPendingCheck(pc){
+  state.pendingCheck=pc; savePendingCheck();
+  $("checkImei").value=pc.imei||"";
+  if(pc.brand) $("cBrand").value=pc.brand;
+  if(pc.model) $("cModel").value=pc.model;
+  refreshCheckLinks(); renderPendingCheck();
+  switchTab("check");
+  toast("🔍 IMEI भर गया है — अब Sanchar Saathi पर check कीजिए।");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function refreshCheckLinks(){
+  var imei=digits($("checkImei").value);
+  $("smsBtn").href="sms:14422?&body="+encodeURIComponent("KYM "+imei);
+  $("checkLuhnWarn").classList.toggle("hidden",!(imei.length===15&&!imeiLuhnValid(imei)));
+  try{ sessionStorage.setItem("rjImeiCheckImei",imei); }catch(e){}
+  if(state.pendingCheck&&state.pendingCheck.imei!==imei){
+    state.pendingCheck.imei=imei; savePendingCheck();
+  }
+}
+$("checkImei").addEventListener("input",refreshCheckLinks);
+function validCheckImei(){
+  var imei=digits($("checkImei").value);
+  if(!/^\d{15}$/.test(imei)){
+    showErr("checkErr","पहले ऊपर पूरे 15 अंक का IMEI डालिए या barcode scan कीजिए।");
+    $("checkImei").focus();
+    return "";
+  }
+  showErr("checkErr","");
+  return imei;
+}
+$("sancharBtn").addEventListener("click",function(e){
+  var imei=validCheckImei();
+  if(!imei){ e.preventDefault(); return; }
+  if(!state.pendingCheck) state.pendingCheck={imei:imei};
+  state.pendingCheck.imei=imei; savePendingCheck();
+  /* Android app: IMEI copy karke seedha app ke andar Sanchar Saathi tab.
+     Web par official page same tab me — Back se yahin wapas, IMEI yaad rahega. */
+  if(window.RJApp&&window.RJApp.openSanchar){
+    e.preventDefault();
+    try{ window.RJApp.openSanchar(imei); }catch(err){}
+  }
+});
+$("smsBtn").addEventListener("click",function(e){
+  var imei=validCheckImei();
+  if(!imei){ e.preventDefault(); return; }
+  if(!state.pendingCheck) state.pendingCheck={imei:imei};
+  state.pendingCheck.imei=imei; savePendingCheck();
+});
+$("copyImeiBtn").addEventListener("click",function(){
+  var imei=validCheckImei();
+  if(!imei) return;
+  function done(){ toast("📋 IMEI copy हो गया — Sanchar Saathi page पर paste कीजिए।"); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(imei).then(done).catch(function(){ fallbackCopy(imei); done(); });
+  } else { fallbackCopy(imei); done(); }
+});
+function fallbackCopy(text){
+  var ta=document.createElement("textarea");
+  ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+document.querySelectorAll("#checkResultGrid label").forEach(function(label){
+  label.addEventListener("click",function(){
+    document.querySelectorAll("#checkResultGrid label").forEach(function(l){ l.className=""; });
+    label.className="sel-"+label.getAttribute("data-result");
+  });
+});
+$("toEntryBtn").addEventListener("click",function(){
+  var imei=digits($("checkImei").value);
+  if(imei) $("fImei1").value=imei;
+  if($("cBrand").value.trim()) $("fBrand").value=$("cBrand").value.trim();
+  if($("cModel").value.trim()) $("fModel").value=$("cModel").value.trim();
+  if($("cName").value.trim()) $("fName").value=$("cName").value.trim();
+  if(digits($("cAadhaar").value)) $("fAadhaar").value=digits($("cAadhaar").value);
+  var r=document.querySelector('input[name="cResult"]:checked');
+  if(r){
+    document.querySelectorAll('input[name="fResult"]').forEach(function(x){ x.checked=(x.value===r.value); });
+    document.querySelectorAll("#resultGrid label").forEach(function(l){
+      l.className=(l.getAttribute("data-result")===r.value)?"sel-"+r.value:"";
+    });
+  }
+  if(state.checkShot){
+    state.photos.resultShot=state.checkShot;
+    var img=$("imgResultShot"); img.src=state.checkShot; img.classList.remove("hidden");
+    $("stResultShot").textContent="✅ Result screenshot लग गया है (lock होकर save होगा)";
+  }
+  refreshEntryLuhn();
+  switchTab("entry");
+  toast("➕ IMEI और result entry form में आ गये हैं। Aadhaar photo लगाकर save कीजिए।");
+});
+function clearCheckResultForm(){
+  document.querySelectorAll('input[name="cResult"]').forEach(function(r){ r.checked=false; });
+  document.querySelectorAll("#checkResultGrid label").forEach(function(l){ l.className=""; });
+  $("cBrand").value=""; $("cModel").value=""; $("cName").value=""; $("cAadhaar").value="";
+  $("cConsent").checked=false; $("cResultShot").value="";
+  $("imgCheckShot").classList.add("hidden"); $("imgCheckShot").removeAttribute("src");
+  $("stCheckShot").textContent=""; state.checkShot="";
+  state.pendingCheck=null; savePendingCheck(); renderPendingCheck();
+}
+$("checkSaveBtn").addEventListener("click",function(){
+  showErr("checkSaveErr",""); showOk("checkSaveOk","");
+  var imei=validCheckImei();
+  if(!imei) return;
+  var rEl=document.querySelector('input[name="cResult"]:checked');
+  if(!rEl) return showErr("checkSaveErr","पहले Result चुनिए — Genuine, Blacklist या Duplicate।");
+  var result=rEl.value;
+  var brand=$("cBrand").value.trim(), model=$("cModel").value.trim();
+  var pc=state.pendingCheck;
+  var btn=$("checkSaveBtn"); btn.disabled=true;
+  var oldText=btn.textContent; btn.textContent="⏳ Lock करके save हो रहा है…";
+  function fail(msg){ btn.disabled=false; btn.textContent=oldText; showErr("checkSaveErr",msg); }
+  function done(msg){
+    btn.disabled=false; btn.textContent="💾 Result Save कीजिए";
+    clearCheckResultForm();
+    state.historyLoaded=false;
+    showOk("checkSaveOk",msg);
+    toast(msg);
+  }
+  if(pc&&pc.recordId){
+    /* Pending record: usi me result update. Screenshot ho to purana
+       secret decrypt karke sirf resultScreenshot badlo, phir encrypt. */
+    api("/api/records/"+encodeURIComponent(pc.recordId)).then(function(r){
+      if(r.status!==200) throw new Error("not_found");
+      var record=r.data.record;
+      var patch={result:result,checkMethod:"website"};
+      if(brand) patch.brand=brand;
+      if(model) patch.model=model;
+      if(!state.checkShot) return api("/api/records/"+encodeURIComponent(pc.recordId),{method:"PATCH",body:patch});
+      return decryptBundle(record.encrypted).then(function(secret){
+        secret=secret||{};
+        secret.resultScreenshot=state.checkShot;
+        return encryptBundle(secret);
+      }).then(function(encrypted){
+        patch.encrypted=encrypted;
+        patch.photoFlags={
+          aadhaarFront:!!(record.photoFlags&&record.photoFlags.aadhaarFront),
+          aadhaarBack:!!(record.photoFlags&&record.photoFlags.aadhaarBack),
+          resultScreenshot:true
+        };
+        return api("/api/records/"+encodeURIComponent(pc.recordId),{method:"PATCH",body:patch});
+      });
+    }).then(function(r){
+      if(r.status===401){ clearSession(); showAuth("viewLogin"); return; }
+      if(r.status!==200) return fail(errText(r.data,"Result save नहीं हुआ। फिर कोशिश कीजिए।"));
+      done("✅ "+RESULT_LABEL[result]+" — record "+pc.recordId+" update हो गया। History में देखिए।");
+    }).catch(function(){ fail("Internet नहीं चल रहा है। Result save नहीं हुआ, फिर कोशिश कीजिए।"); });
+    return;
+  }
+  var name=$("cName").value.trim();
+  var aadhaar=digits($("cAadhaar").value);
+  if(!name) return fail(ERR_HI.invalid_name);
+  if(aadhaar&&!/^\d{12}$/.test(aadhaar)) return fail("Aadhaar number पूरे 12 अंक का डालिए, या खाली छोड़ दीजिए।");
+  if(!$("cConsent").checked) return fail(ERR_HI.consent_required);
+  encryptBundle({aadhaar:aadhaar,address:"",note:"",aadhaarFront:"",aadhaarBack:"",resultScreenshot:state.checkShot})
+  .then(function(encrypted){
+    return api("/api/records",{method:"POST",body:{
+      customerName:name,mobile:"",brand:brand,model:model,
+      imei1:imei,imei2:"",result:result,checkMethod:"website",
+      aadhaarLast4:aadhaar?aadhaar.slice(-4):"",
+      consent:true,force:false,encrypted:encrypted
+    }});
+  }).then(function(r){
+    if(r.status===201){ done("✅ "+RESULT_LABEL[result]+" — नया record "+r.data.record.id+" save हो गया। History में देखिए।"); return; }
+    if(r.status===409&&r.data.existing){
+      var x=r.data.existing;
+      state.pendingCheck={recordId:x.id,customerName:x.customerName,imei:imei,brand:brand,model:model};
+      savePendingCheck(); renderPendingCheck();
+      return fail("⚠️ यह IMEI पहले से record "+x.id+" ("+x.customerName+") में है। अब Save दबाइए तो result उसी record में update होगा।");
+    }
+    if(r.status===401){ clearSession(); showAuth("viewLogin"); return; }
+    fail(errText(r.data,"Result save नहीं हुआ। फिर कोशिश कीजिए।"));
+  }).catch(function(){ fail("Internet नहीं चल रहा है। Result save नहीं हुआ, फिर कोशिश कीजिए।"); });
+});
+/* Official page se Back aane par IMEI/record yaad rakho, Step 3 dikhao. */
+function restorePendingCheck(){
+  try{
+    var raw=sessionStorage.getItem("rjPendingCheck");
+    if(raw) state.pendingCheck=JSON.parse(raw);
+    var imei=(state.pendingCheck&&state.pendingCheck.imei)||sessionStorage.getItem("rjImeiCheckImei")||"";
+    if(imei&&!$("checkImei").value) $("checkImei").value=imei;
+    if(state.pendingCheck){
+      if(state.pendingCheck.brand) $("cBrand").value=state.pendingCheck.brand;
+      if(state.pendingCheck.model) $("cModel").value=state.pendingCheck.model;
+    }
+  }catch(e){}
+  refreshCheckLinks(); renderPendingCheck();
+}
+window.addEventListener("pageshow",function(){
+  restorePendingCheck();
+  if(state.pendingCheck&&state.pendingCheck.imei&&digits($("checkImei").value)){
+    var card=$("checkResultCard");
+    if(card&&location.hash==="#check") card.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+});
+
+/* ---------- IMEI barcode scan ---------- */
+function extractImeis(text){
+  var out=[], seen={};
+  function push(d){ if(d.length===15 && !seen[d]){ seen[d]=1; out.push(d); } }
+  var cleaned=String(text||"").replace(/([A-Za-z])(\d)/g,"$1 $2").replace(/(\d)([A-Za-z])/g,"$1 $2");
+  var tokens=cleaned.split(/[^0-9]+/).filter(function(t){return t.length>0;});
+  for(var i=0;i<tokens.length;i++){
+    var t=tokens[i];
+    if(t.length===15){ push(t); continue; }
+    if(t.length>15 && t.length%15===0){
+      for(var k=0;k<t.length;k+=15) push(t.slice(k,k+15));
+      continue;
+    }
+    if(t.length<15){
+      /* space/hyphen se toota IMEI jodo, jaise 3567 8901 2345 678 */
+      var joined=t, j=i;
+      while(joined.length<15 && j+1<tokens.length){
+        j++; joined+=tokens[j];
+      }
+      if(joined.length===15){ push(joined); i=j; }
+      /* 15 se zyada ho gaya (jaise label ka 1 + IMEI) to agle token se try karo */
+    }
+    /* galat length (14/16/serial) reject — field nahi bharta */
+  }
+  return out;
+}
+var scanState={target:"check",stream:null,raf:0,html5:null,busy:false,lastHint:0};
+function scanBeep(){
+  try{ if(navigator.vibrate) navigator.vibrate(120); }catch(e){}
+  try{
+    var ctx=new (window.AudioContext||window.webkitAudioContext)();
+    var o=ctx.createOscillator(), g=ctx.createGain();
+    o.frequency.value=1568; g.gain.value=0.08;
+    o.connect(g); g.connect(ctx.destination); o.start();
+    setTimeout(function(){ try{o.stop();ctx.close();}catch(e){} },160);
+  }catch(e){}
+}
+function applyScannedImeis(list){
+  if(scanState.target==="check"){
+    $("checkImei").value=list[0]; refreshCheckLinks();
+  }else if(scanState.target==="imei2" && list.length===1){
+    $("fImei2").value=list[0]; refreshEntryLuhn();
+  }else{
+    $("fImei1").value=list[0];
+    if(list[1]) $("fImei2").value=list[1];
+    refreshEntryLuhn();
+  }
+  scanBeep();
+  closeScanner();
+  toast("✅ IMEI मिल गया: "+list[0]+(list[1]?" और IMEI 2 भी भर गया है":""));
+}
+function handleScanText(text,fromPhoto){
+  var list=extractImeis(text);
+  if(list.length){ applyScannedImeis(list); return true; }
+  var now=Date.now();
+  if(fromPhoto || now-scanState.lastHint>2600){
+    scanState.lastHint=now;
+    var m=$("scanMsg");
+    if(m) m.innerHTML="⚠️ इस barcode में पूरे <b>15 अंक का IMEI</b> नहीं मिला। Box पर <b>IMEI</b> लिखा barcode scan कीजिए।";
+  }
+  return false;
+}
+function stopScannerTracks(){
+  cancelAnimationFrame(scanState.raf); scanState.raf=0;
+  if(scanState.stream){ scanState.stream.getTracks().forEach(function(t){try{t.stop();}catch(e){}}); scanState.stream=null; }
+  if(scanState.html5){
+    var h=scanState.html5; scanState.html5=null;
+    try{ h.stop().then(function(){try{h.clear();}catch(e){}}).catch(function(){}); }catch(e){}
+  }
+}
+function closeScanner(){
+  stopScannerTracks();
+  var m=$("scanModal"); if(m) m.remove();
+  scanState.busy=false;
+}
+function loadScanLibrary(){
+  return new Promise(function(resolve,reject){
+    if(window.Html5Qrcode) return resolve();
+    var sc=document.createElement("script");
+    sc.src="/vendor/html5-qrcode.min.js";
+    sc.onload=function(){ window.Html5Qrcode?resolve():reject(new Error("lib")); };
+    sc.onerror=function(){ reject(new Error("lib")); };
+    document.head.appendChild(sc);
+  });
+}
+function scanFormats(){
+  var F=window.Html5QrcodeSupportedFormats||{};
+  return [F.CODE_128,F.CODE_39,F.CODE_93,F.EAN_13,F.EAN_8,F.ITF,F.CODABAR,F.UPC_A,F.UPC_E,F.QR_CODE,F.DATA_MATRIX]
+    .filter(function(x){return x!==undefined;});
+}
+function cameraErrorHindi(e){
+  var name=(e&&e.name)||"";
+  if(name==="NotAllowedError"||name==="SecurityError")
+    return "📷 Camera की permission नहीं मिली। Browser/app की setting में <b>Camera Allow</b> कीजिए, या नीचे <b>Photo से scan</b> कीजिए।";
+  if(name==="NotFoundError"||name==="OverconstrainedError")
+    return "📷 इस device पर camera नहीं मिला। नीचे <b>Photo से scan</b> कीजिए।";
+  return "📷 Camera नहीं खुला। नीचे <b>Photo से scan</b> कीजिए, या IMEI हाथ से डाल दीजिए।";
+}
+function startFallbackScanner(){
+  return loadScanLibrary().then(function(){
+    var reader=$("scanReader"); if(!reader) return;
+    reader.innerHTML="";
+    var h=new window.Html5Qrcode("scanReader",{formatsToSupport:scanFormats(),verbose:false});
+    scanState.html5=h;
+    return h.start({facingMode:"environment"},
+      {fps:12,qrbox:function(w,hgt){return {width:Math.round(w*0.86),height:Math.round(hgt*0.30)};},
+       aspectRatio:undefined,disableFlip:false},
+      function(decoded){ handleScanText(decoded,false); },
+      function(){});
+  });
+}
+function startNativeScanner(video){
+  var detector=new window.BarcodeDetector({
+    formats:["code_128","code_39","code_93","ean_13","ean_8","itf","codabar","upc_a","upc_e","qr_code","data_matrix"]
+  });
+  return navigator.mediaDevices.getUserMedia({
+    video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}},audio:false
+  }).then(function(stream){
+    scanState.stream=stream; video.srcObject=stream;
+    return video.play();
+  }).then(function(){
+    var track=scanState.stream.getVideoTracks()[0];
+    var caps=track.getCapabilities?track.getCapabilities():{};
+    if(caps.torch){
+      var tb=$("scanTorchBtn"); tb.classList.remove("hidden");
+      var on=false;
+      tb.onclick=function(){ on=!on; track.applyConstraints({advanced:[{torch:on}]}).catch(function(){}); tb.textContent=on?"🔦 Torch बंद":"🔦 Torch चालू"; };
+    }
+    var loop=function(){
+      if(!scanState.stream) return;
+      detector.detect(video).then(function(codes){
+        if(codes&&codes.length){
+          for(var i=0;i<codes.length;i++){ if(handleScanText(codes[i].rawValue,false)) return; }
+        }
+        scanState.raf=requestAnimationFrame(loop);
+      }).catch(function(){ scanState.raf=requestAnimationFrame(loop); });
+    };
+    loop();
+  });
+}
+function openScanner(target){
+  if(scanState.busy) return;
+  scanState.target=target; scanState.busy=true; scanState.lastHint=0;
+  var wrap=document.createElement("div");
+  wrap.className="scanModal"; wrap.id="scanModal";
+  wrap.innerHTML=
+    '<div class="scanHead"><h3>📷 IMEI Barcode Scan कीजिए</h3>'+
+    '<button class="scanClose" id="scanCloseBtn" type="button" aria-label="बंद कीजिए">✕</button></div>'+
+    '<div class="scanStage"><video id="scanVideo" playsinline muted></video><div id="scanReader" class="hidden"></div><div class="scanFrame"></div></div>'+
+    '<div class="scanFoot"><p class="scanMsg" id="scanMsg">Phone के box पर लगा <b>IMEI barcode</b> पीले box के अंदर रखिए।</p>'+
+    '<div class="row"><button class="btn btn-light hidden" id="scanTorchBtn" type="button">🔦 Torch चालू</button>'+
+    '<button class="btn btn-light" id="scanPhotoBtn" type="button">🖼️ Photo से scan कीजिए</button></div>'+
+    '<input id="scanPhotoInput" type="file" accept="image/*" class="hidden">'+
+    '</div>';
+  document.body.appendChild(wrap);
+  $("scanCloseBtn").addEventListener("click",closeScanner);
+  $("scanPhotoBtn").addEventListener("click",function(){ $("scanPhotoInput").click(); });
+  $("scanPhotoInput").addEventListener("change",function(){
+    var file=this.files&&this.files[0]; if(!file) return;
+    scanPhotoFile(file);
+  });
+  var video=$("scanVideo");
+  var started;
+  if(window.BarcodeDetector && navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+    started=startNativeScanner(video).catch(function(e){
+      /* Native fail -> library fallback, phir photo */
+      stopScannerTracks();
+      video.classList.add("hidden"); $("scanReader").classList.remove("hidden");
+      return startFallbackScanner().catch(function(){ throw e; });
+    });
+  }else if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+    video.classList.add("hidden"); $("scanReader").classList.remove("hidden");
+    started=startFallbackScanner();
+  }else{
+    started=Promise.reject(new Error("no_camera_api"));
+  }
+  started.then(function(){
+    var m=$("scanMsg"); if(m) m.innerHTML="Phone के box पर लगा <b>IMEI barcode</b> पीले box के अंदर रखिए।";
+  }).catch(function(e){
+    var m=$("scanMsg"); if(m) m.innerHTML=cameraErrorHindi(e);
+  });
+}
+function scanPhotoFile(file){
+  var msg=$("scanMsg"); if(msg) msg.textContent="⏳ Photo में barcode ढूँढा जा रहा है…";
+  function viaLibrary(){
+    return loadScanLibrary().then(function(){
+      var tmpId="scanFileTmp";
+      var tmp=document.getElementById(tmpId);
+      if(!tmp){ tmp=document.createElement("div"); tmp.id=tmpId; tmp.className="hidden"; document.body.appendChild(tmp); }
+      var h=new window.Html5Qrcode(tmpId,{formatsToSupport:scanFormats(),verbose:false});
+      return h.scanFile(file,false).then(function(text){ try{h.clear();}catch(e){} return text; });
+    });
+  }
+  var attempt;
+  if(window.BarcodeDetector && window.createImageBitmap){
+    attempt=createImageBitmap(file).then(function(bmp){
+      var d=new window.BarcodeDetector({formats:["code_128","code_39","code_93","ean_13","ean_8","itf","codabar","upc_a","upc_e","qr_code","data_matrix"]});
+      return d.detect(bmp).then(function(codes){
+        if(codes&&codes.length) return codes.map(function(c){return c.rawValue;}).join(" ");
+        return viaLibrary();
+      });
+    }).catch(function(){ return viaLibrary(); });
+  }else attempt=viaLibrary();
+  attempt.then(function(text){
+    if(!handleScanText(text,true)){
+      /* handleScanText ne message laga diya hai */
+    }
+  }).catch(function(){
+    if(msg) msg.innerHTML="⚠️ इस photo में barcode नहीं मिला। Box के <b>IMEI barcode</b> की साफ़, पास से photo चुनिए — या IMEI हाथ से डाल दीजिए।";
+  });
+}
+$("scanCheckBtn").addEventListener("click",function(){ openScanner("check"); });
+$("scanImei1Btn").addEventListener("click",function(){ openScanner("imei1"); });
+$("scanImei2Btn").addEventListener("click",function(){ openScanner("imei2"); });
+
+/* ---------- Photo compress: badhiya quality (max 2400px, ~2.5M chars/photo) ---------- */
+function compressPhoto(file){
+  return new Promise(function(resolve,reject){
+    var url=URL.createObjectURL(file);
+    var img=new Image();
+    img.onload=function(){
+      URL.revokeObjectURL(url);
+      var maxDim=2400;
+      function attempt(dim,quality){
+        var scale=Math.min(1,dim/Math.max(img.width,img.height));
+        var canvas=document.createElement("canvas");
+        canvas.width=Math.max(1,Math.round(img.width*scale));
+        canvas.height=Math.max(1,Math.round(img.height*scale));
+        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        return canvas.toDataURL("image/jpeg",quality);
+      }
+      var qualities=[0.92,0.88,0.82,0.75,0.65];
+      var out="";
+      for(var d=maxDim;d>=800&&!out;d=Math.round(d*0.8)){
+        for(var i=0;i<qualities.length;i++){
+          var candidate=attempt(d,qualities[i]);
+          if(candidate.length<=2500000){ out=candidate; break; }
+          out=candidate;
+        }
+        if(out.length<=2500000) break;
+        out="";
+      }
+      if(!out) out=attempt(800,0.6);
+      resolve(out);
+    };
+    img.onerror=function(){ URL.revokeObjectURL(url); reject(new Error("bad_image")); };
+    img.src=url;
+  });
+}
+function bindPhoto(inputId,imgId,statusId,key){
+  $(inputId).addEventListener("change",function(){
+    var file=this.files&&this.files[0];
+    if(!file) return;
+    $(statusId).textContent="⏳ Photo छोटी हो रही है…";
+    compressPhoto(file).then(function(dataUrl){
+      state.photos[key]=dataUrl;
+      var img=$(imgId); img.src=dataUrl; img.classList.remove("hidden");
+      $(statusId).textContent="✅ Photo लग गयी है ("+Math.round(dataUrl.length/1024)+" KB, lock होकर save होगी)";
+    }).catch(function(){
+      state.photos[key]="";
+      $(statusId).textContent="⚠️ यह photo नहीं खुली। दूसरी photo चुनिए।";
+    });
+  });
+}
+bindPhoto("fAadhaarFront","imgAadhaarFront","stAadhaarFront","aadhaarFront");
+bindPhoto("fAadhaarBack","imgAadhaarBack","stAadhaarBack","aadhaarBack");
+bindPhoto("fResultShot","imgResultShot","stResultShot","resultShot");
+$("cResultShot").addEventListener("change",function(){
+  var file=this.files&&this.files[0];
+  if(!file) return;
+  $("stCheckShot").textContent="⏳ Photo छोटी हो रही है…";
+  compressPhoto(file).then(function(dataUrl){
+    state.checkShot=dataUrl;
+    var img=$("imgCheckShot"); img.src=dataUrl; img.classList.remove("hidden");
+    $("stCheckShot").textContent="✅ Screenshot लग गया है ("+Math.round(dataUrl.length/1024)+" KB, lock होकर save होगा)";
+  }).catch(function(){
+    state.checkShot="";
+    $("stCheckShot").textContent="⚠️ यह photo नहीं खुली। दूसरी photo चुनिए।";
+  });
+});
+
+/* ---------- Entry ---------- */
+document.querySelectorAll("#resultGrid label").forEach(function(label){
+  label.addEventListener("click",function(){
+    document.querySelectorAll("#resultGrid label").forEach(function(l){
+      l.className="";
+    });
+    label.className="sel-"+label.getAttribute("data-result");
+  });
+});
+function refreshEntryLuhn(){
+  var i1=digits($("fImei1").value), i2=digits($("fImei2").value);
+  $("fLuhn1Warn").classList.toggle("hidden",!(i1.length===15&&!imeiLuhnValid(i1)));
+  $("fLuhn2Warn").classList.toggle("hidden",!(i2.length===15&&!imeiLuhnValid(i2)));
+}
+$("fImei1").addEventListener("input",refreshEntryLuhn);
+$("fImei2").addEventListener("input",refreshEntryLuhn);
+
+function resetEntryForm(){
+  ["fName","fMobile","fAddress","fAadhaar","fBrand","fModel","fImei1","fImei2","fNote"]
+    .forEach(function(id){ $(id).value=""; });
+  ["fAadhaarFront","fAadhaarBack","fResultShot"].forEach(function(id){ $(id).value=""; });
+  ["imgAadhaarFront","imgAadhaarBack","imgResultShot"].forEach(function(id){
+    $(id).classList.add("hidden"); $(id).removeAttribute("src");
+  });
+  ["stAadhaarFront","stAadhaarBack","stResultShot"].forEach(function(id){ $(id).textContent=""; });
+  state.photos={aadhaarFront:"",aadhaarBack:"",resultShot:""};
+  document.querySelectorAll("#resultGrid label").forEach(function(l){ l.className=""; });
+  document.querySelectorAll('input[name="fResult"]').forEach(function(r){ r.checked=false; });
+  $("fConsent").checked=false; $("fForce").checked=false;
+  $("dupBox").classList.add("hidden"); $("forceLine").classList.add("hidden");
+  refreshEntryLuhn();
+}
+$("saveEntryBtn").addEventListener("click",function(){
+  showErr("entryErr",""); showOk("entryOk","");
+  var name=$("fName").value.trim();
+  var mobile=digits($("fMobile").value);
+  var address=$("fAddress").value.trim();
+  var aadhaar=digits($("fAadhaar").value);
+  var brand=$("fBrand").value.trim(), model=$("fModel").value.trim();
+  var imei1=digits($("fImei1").value), imei2=digits($("fImei2").value);
+  var method=$("fMethod").value;
+  var resultEl=document.querySelector('input[name="fResult"]:checked');
+  var result=resultEl?resultEl.value:"";
+  var note=$("fNote").value.trim();
+  if(!name) return showErr("entryErr",ERR_HI.invalid_name);
+  if(mobile&&!/^\d{10}$/.test(mobile)) return showErr("entryErr",ERR_HI.invalid_mobile);
+  if(aadhaar&&!/^\d{12}$/.test(aadhaar)) return showErr("entryErr","Aadhaar number पूरे 12 अंक का डालिए, या खाली छोड़ दीजिए।");
+  if(imei1&&!/^\d{15}$/.test(imei1)) return showErr("entryErr",ERR_HI.invalid_imei);
+  if(imei2&&!imei1) return showErr("entryErr","पहले IMEI 1 डालिए, फिर IMEI 2 डालिए।");
+  if(imei2&&!/^\d{15}$/.test(imei2)) return showErr("entryErr",ERR_HI.invalid_imei2);
+  if(imei2&&imei2===imei1) return showErr("entryErr","IMEI 2, IMEI 1 से अलग होना चाहिए।");
+  if(!imei1) result="pending";
+  if(!result) return showErr("entryErr",ERR_HI.invalid_result);
+  if(!$("fConsent").checked) return showErr("entryErr",ERR_HI.consent_required);
+  var btn=$("saveEntryBtn"); btn.disabled=true; btn.textContent="⏳ Lock करके save हो रहा है…";
+  var secret={
+    aadhaar:aadhaar,address:address,note:note,
+    aadhaarFront:state.photos.aadhaarFront,
+    aadhaarBack:state.photos.aadhaarBack,
+    resultScreenshot:state.photos.resultShot
+  };
+  encryptBundle(secret).then(function(encrypted){
+    return api("/api/records",{method:"POST",body:{
+      customerName:name,mobile:mobile,brand:brand,model:model,
+      imei1:imei1,imei2:imei2,result:result,checkMethod:method,
+      aadhaarLast4:aadhaar?aadhaar.slice(-4):"",
+      consent:true,force:$("fForce").checked,encrypted:encrypted
+    }});
+  }).then(function(r){
+    btn.disabled=false; btn.textContent="💾 Entry Save कीजिए";
+    if(r.status===201){
+      var luhnNote=(r.data.record.imei1&&r.data.record.imei1LuhnValid===false)?" (IMEI check digit पर ⚠️ लगा है)":(r.data.record.imei1?"":" (अधूरा record — Pending, बाद में पूरा कीजिए)");
+      resetEntryForm();
+      state.historyLoaded=false;
+      toast("✅ Entry save हो गयी — "+r.data.record.id+luhnNote);
+      switchTab("history");
+      return;
+    }
+    if(r.status===409&&r.data.existing){
+      var x=r.data.existing;
+      var box=$("dupBox");
+      box.innerHTML="⚠️ <b>यह IMEI पहले भी check हो चुका है।</b><br>"+
+        "पुराना record: <b>"+esc(x.id)+"</b> · "+esc(x.date)+"<br>"+
+        "Customer: <b>"+esc(x.customerName)+"</b> · "+esc(x.device||((x.brand||"")+" "+(x.model||"")))+"<br>"+
+        "Result: <b>"+esc(RESULT_LABEL[x.result]||x.result)+"</b> · IMEI: "+esc(x.imei1)+
+        "<br>अगर फिर भी नयी entry save करनी है तो नीचे वाला box tick करके फिर Save दबाइए।";
+      box.classList.remove("hidden");
+      $("forceLine").classList.remove("hidden");
+      box.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+    if(r.status===401){ clearSession(); showAuth("viewLogin"); }
+    showErr("entryErr",errText(r.data,"Entry save नहीं हुई। फिर कोशिश कीजिए।"));
+  }).catch(function(){
+    btn.disabled=false; btn.textContent="💾 Entry Save कीजिए";
+    showErr("entryErr","Internet नहीं चल रहा है। Entry save नहीं हुई, फिर कोशिश कीजिए।");
+  });
+});
+
+/* ---------- History ---------- */
+// Records ko brand/model section me baanto. Model A-Z, khali model
+// ("Model nahi diya") sabse neeche; section ke andar order waisa hi.
+function groupRecordsByModel(records){
+  var map={}, order=[];
+  records.forEach(function(rec){
+    var title=(rec.device||"").trim()||"Model nahi diya";
+    var key=title.toLowerCase();
+    if(!map[key]){ map[key]={title:title,records:[]}; order.push(key); }
+    map[key].records.push(rec);
+  });
+  return order.map(function(k){ return map[k]; }).sort(function(a,b){
+    var aKhali=a.title==="Model nahi diya", bKhali=b.title==="Model nahi diya";
+    if(aKhali!==bKhali) return aKhali?1:-1;
+    return a.title.toLowerCase()<b.title.toLowerCase()?-1:1;
+  });
+}
+function loadHistory(){
+  showErr("historyErr","");
+  var params=new URLSearchParams();
+  var q=$("hSearch").value.trim();
+  if(q) params.set("q",q);
+  if($("hResult").value) params.set("result",$("hResult").value);
+  if($("hFrom").value) params.set("from",$("hFrom").value);
+  if($("hTo").value) params.set("to",$("hTo").value);
+  $("hCount").textContent="⏳ History आ रही है…";
+  api("/api/records?"+params.toString()).then(function(r){
+    if(r.status===401){ clearSession(); showAuth("viewLogin"); return; }
+    if(r.status!==200) throw new Error("bad");
+    state.historyLoaded=true;
+    var c=r.data.counts;
+    $("summaryChips").innerHTML=
+      '<span class="chip">कुल <b>'+c.total+"</b></span>"+
+      '<span class="chip" style="color:#166534">✅ Genuine <b>'+c.genuine+"</b></span>"+
+      '<span class="chip" style="color:#991b1b">🚫 Blacklist <b>'+c.blacklist+"</b></span>"+
+      '<span class="chip" style="color:#9a3412">⚠️ Duplicate <b>'+c.duplicate+"</b></span>"+
+      '<span class="chip" style="color:#334155">⏳ Pending <b>'+c.pending+"</b></span>";
+    var records=r.data.records;
+    $("hCount").textContent=records.length?
+      records.length+" record दिख रहे हैं। किसी record पर tap करके पूरी जानकारी देखिए।":
+      "कोई record नहीं मिला। Search बदलकर देखिए, या ➕ New Entry से पहली entry कीजिए।";
+    // Model ke naam se alag section: header me model + count,
+    // "Model nahi diya" wala section sabse neeche.
+    $("historyList").innerHTML=groupRecordsByModel(records).map(function(g){
+      return '<div class="modelHead"><span>📱 '+esc(g.title)+'</span>'+
+        '<span class="cnt">'+g.records.length+" record</span></div>"+
+        g.records.map(function(rec){
+          return '<div class="rec" data-id="'+esc(rec.id)+'">'+
+            '<div class="top"><div class="name">'+esc(rec.customerName)+'</div>'+
+            '<span class="badge b-'+esc(rec.result)+'">'+esc(RESULT_LABEL[rec.result]||rec.result)+"</span></div>"+
+            '<div class="meta">IMEI: <b>'+esc(rec.imei1||"IMEI nahi diya")+"</b>"+((rec.imei1&&rec.imei1LuhnValid===false)?" ⚠️":"")+
+            (rec.imei2?"<br>IMEI 2: <b>"+esc(rec.imei2)+"</b>"+(rec.imei2LuhnValid===false?" ⚠️":""):"")+"<br>"+
+            "Mobile: "+esc(rec.mobile||"—")+"<br>"+
+            esc(rec.id)+" · "+esc(fmtDate(rec.createdAt))+
+            (rec.aadhaarLast4?" · Aadhaar "+esc(maskedAadhaar("",rec.aadhaarLast4)):"")+
+            "</div>"+
+            (rec.result==="pending"&&rec.imei1?'<button class="btn btn-gold checkBtn" type="button" data-check-id="'+esc(rec.id)+'" data-check-imei="'+esc(rec.imei1)+'" data-check-name="'+esc(rec.customerName)+'" data-check-brand="'+esc(rec.brand||"")+'" data-check-model="'+esc(rec.model||"")+'">🔍 Sanchar Saathi Check कीजिए</button>':"")+
+            "</div>";
+        }).join("");
+    }).join("");
+    document.querySelectorAll("#historyList .rec").forEach(function(el){
+      el.addEventListener("click",function(){ openDetail(el.getAttribute("data-id")); });
+    });
+    document.querySelectorAll("#historyList [data-check-id]").forEach(function(btn){
+      btn.addEventListener("click",function(e){
+        e.stopPropagation();
+        startPendingCheck({
+          recordId:btn.getAttribute("data-check-id"),
+          customerName:btn.getAttribute("data-check-name")||"",
+          imei:btn.getAttribute("data-check-imei")||"",
+          brand:btn.getAttribute("data-check-brand")||"",
+          model:btn.getAttribute("data-check-model")||""
+        });
+      });
+    });
+  }).catch(function(){
+    $("hCount").textContent="";
+    showErr("historyErr","History नहीं आयी। Internet देखकर Refresh दबाइए।");
+  });
+}
+$("hRefreshBtn").addEventListener("click",loadHistory);
+var searchTimer=null;
+$("hSearch").addEventListener("input",function(){
+  clearTimeout(searchTimer); searchTimer=setTimeout(loadHistory,450);
+});
+["hResult","hFrom","hTo"].forEach(function(id){
+  $(id).addEventListener("change",loadHistory);
+});
+
+/* ---------- Photo Viewer (full-screen, zoom + rotate) ---------- */
+function clampPhotoZoom(z){
+  return Math.min(8,Math.max(1,z));
+}
+function photoViewerFit(nw,nh,sw,sh,rot){
+  if(!nw||!nh||!sw||!sh) return 1;
+  var sideways=(rot%180!==0);
+  var w=sideways?nh:nw, h=sideways?nw:nh;
+  return Math.min(sw/w,sh/h);
+}
+var pv=null; // {photos:[{title,src}],index,zoom,tx,ty,rots:[]}
+function pvRender(){
+  if(!pv) return;
+  var stage=$("pvStage"), img=$("pvImg");
+  if(!stage||!img) return;
+  var rot=pv.rots[pv.index]||0;
+  var fit=photoViewerFit(img.naturalWidth,img.naturalHeight,stage.clientWidth,stage.clientHeight,rot);
+  var scale=fit*pv.zoom;
+  img.style.transform="translate(-50%,-50%) translate("+pv.tx+"px,"+pv.ty+"px) rotate("+rot+"deg) scale("+scale+")";
+  $("pvTitle").textContent=pv.photos[pv.index].title;
+  $("pvCount").textContent=(pv.index+1)+" / "+pv.photos.length;
+  $("pvPrev").disabled=pv.index<=0;
+  $("pvNext").disabled=pv.index>=pv.photos.length-1;
+}
+function pvShow(index){
+  if(!pv) return;
+  pv.index=Math.min(pv.photos.length-1,Math.max(0,index));
+  pv.zoom=1; pv.tx=0; pv.ty=0;
+  var img=$("pvImg");
+  img.onload=pvRender;
+  img.src=pv.photos[pv.index].src;
+  img.alt=pv.photos[pv.index].title;
+  pvRender();
+}
+function pvZoomBy(factor){
+  if(!pv) return;
+  pv.zoom=clampPhotoZoom(pv.zoom*factor);
+  if(pv.zoom<=1){ pv.tx=0; pv.ty=0; }
+  pvRender();
+}
+function closePhotoViewer(){
+  var v=$("photoViewer"); if(v) v.remove();
+  pv=null;
+  document.body.style.overflow="";
+  document.removeEventListener("keydown",pvKeys);
+}
+function pvKeys(e){
+  if(!pv) return;
+  if(e.key==="Escape") closePhotoViewer();
+  else if(e.key==="ArrowRight") pvShow(pv.index+1);
+  else if(e.key==="ArrowLeft") pvShow(pv.index-1);
+  else if(e.key==="+"||e.key==="=") pvZoomBy(1.3);
+  else if(e.key==="-") pvZoomBy(1/1.3);
+  else if(e.key==="r"||e.key==="R") pvRotate();
+}
+function pvRotate(){
+  if(!pv) return;
+  pv.rots[pv.index]=((pv.rots[pv.index]||0)+90)%360;
+  pv.zoom=1; pv.tx=0; pv.ty=0;
+  pvRender();
+}
+function openPhotoViewer(photos,index){
+  if(!photos||!photos.length) return;
+  closePhotoViewer();
+  pv={photos:photos,index:0,zoom:1,tx:0,ty:0,rots:photos.map(function(){return 0;})};
+  var wrap=document.createElement("div");
+  wrap.className="photoViewer"; wrap.id="photoViewer";
+  wrap.setAttribute("role","dialog");
+  wrap.setAttribute("aria-label","Photo bada karke dekhiye");
+  wrap.innerHTML=
+    '<div class="pvHead"><h3 id="pvTitle"></h3><span class="pvCount" id="pvCount"></span>'+
+    '<button class="pvClose" id="pvClose" type="button">✕ बंद कीजिए</button></div>'+
+    '<div class="pvStage" id="pvStage"><img id="pvImg" alt=""></div>'+
+    '<div class="pvFoot"><div class="pvBtns">'+
+    '<button id="pvPrev" type="button">◀ पिछली</button>'+
+    '<button id="pvRotate" type="button">🔄 घुमाइए</button>'+
+    '<button id="pvZoomOut" type="button">➖ छोटा</button>'+
+    '<button id="pvZoomIn" type="button">➕ बड़ा</button>'+
+    '<button id="pvFit" type="button">⛶ पूरा</button>'+
+    '<button id="pvNext" type="button">अगली ▶</button>'+
+    "</div>"+
+    '<p class="pvHint">दो उंगली से photo बड़ी कीजिए · खींचकर इधर-उधर कीजिए · दो बार tap करने से बड़ा/छोटा होगा</p></div>';
+  document.body.appendChild(wrap);
+  document.body.style.overflow="hidden";
+  $("pvClose").addEventListener("click",closePhotoViewer);
+  $("pvPrev").addEventListener("click",function(){ pvShow(pv.index-1); });
+  $("pvNext").addEventListener("click",function(){ pvShow(pv.index+1); });
+  $("pvRotate").addEventListener("click",pvRotate);
+  $("pvZoomIn").addEventListener("click",function(){ pvZoomBy(1.4); });
+  $("pvZoomOut").addEventListener("click",function(){ pvZoomBy(1/1.4); });
+  $("pvFit").addEventListener("click",function(){ pv.zoom=1; pv.tx=0; pv.ty=0; pvRender(); });
+  document.addEventListener("keydown",pvKeys);
+  window.addEventListener("resize",pvRender);
+
+  var stage=$("pvStage");
+  var pointers={}, pinchDist=0, lastTap=0, swipeX=null;
+  stage.addEventListener("wheel",function(e){
+    e.preventDefault();
+    pvZoomBy(e.deltaY<0?1.15:1/1.15);
+  },{passive:false});
+  stage.addEventListener("pointerdown",function(e){
+    stage.setPointerCapture(e.pointerId);
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(pointers);
+    if(ids.length===2){
+      var a=pointers[ids[0]], b=pointers[ids[1]];
+      pinchDist=Math.hypot(a.x-b.x,a.y-b.y);
+    }
+    if(ids.length===1) swipeX=e.clientX;
+  });
+  stage.addEventListener("pointermove",function(e){
+    var p=pointers[e.pointerId];
+    if(!p) return;
+    var dx=e.clientX-p.x, dy=e.clientY-p.y;
+    p.x=e.clientX; p.y=e.clientY;
+    var ids=Object.keys(pointers);
+    if(ids.length===2){
+      var a=pointers[ids[0]], b=pointers[ids[1]];
+      var d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(pinchDist>0&&d>0) pv.zoom=clampPhotoZoom(pv.zoom*d/pinchDist);
+      pinchDist=d;
+      if(pv.zoom>1){ pv.tx+=dx/2; pv.ty+=dy/2; }
+      pvRender();
+    }else if(ids.length===1&&pv.zoom>1){
+      pv.tx+=dx; pv.ty+=dy;
+      pvRender();
+    }
+  });
+  function pointerEnd(e){
+    var wasSingle=Object.keys(pointers).length===1;
+    delete pointers[e.pointerId];
+    pinchDist=0;
+    if(wasSingle&&pv&&pv.zoom<=1&&swipeX!==null){
+      var moved=e.clientX-swipeX;
+      if(moved<-60) pvShow(pv.index+1);
+      else if(moved>60) pvShow(pv.index-1);
+      else{
+        var now=Date.now();
+        if(now-lastTap<350){
+          pv.zoom=2.5; pv.tx=0; pv.ty=0; pvRender();
+          lastTap=0;
+        }else lastTap=now;
+      }
+    }
+    swipeX=null;
+  }
+  stage.addEventListener("pointerup",pointerEnd);
+  stage.addEventListener("pointercancel",pointerEnd);
+  pvShow(index||0);
+}
+
+/* ---------- Detail ---------- */
+function closeModal(){ closePhotoViewer(); $("modalRoot").innerHTML=""; state.detail=null; }
+function openDetail(id){
+  $("modalRoot").innerHTML='<div class="modal"><div class="sheet"><h2>⏳ Record खुल रहा है…</h2>'+
+    '<p class="help">Data Lock खुल रहा है, कृपया प्रतीक्षा कीजिए।</p></div></div>';
+  api("/api/records/"+encodeURIComponent(id)).then(function(r){
+    if(r.status!==200) throw new Error("bad");
+    var record=r.data.record;
+    return decryptBundle(record.encrypted).then(function(secret){
+      state.detail={record:record,secret:secret};
+      renderDetail();
+    });
+  }).catch(function(){
+    $("modalRoot").innerHTML='<div class="modal"><div class="sheet"><h2>⚠️ Record नहीं खुला</h2>'+
+      '<p class="help">Internet देखकर फिर कोशिश कीजिए।</p>'+
+      '<button class="btn btn-navy big" type="button" onclick="document.getElementById(\'modalRoot\').innerHTML=\'\'">बंद कीजिए</button></div></div>';
+  });
+}
+function renderDetail(){
+  var rec=state.detail.record, s=state.detail.secret;
+  var detailPhotos=[
+    {title:"Aadhaar Card — आगे",src:s.aadhaarFront},
+    {title:"Aadhaar Card — पीछे",src:s.aadhaarBack},
+    {title:"Result Screenshot",src:s.resultScreenshot}
+  ].filter(function(p){ return !!p.src; });
+  function photoHtml(title,dataUrl){
+    if(!dataUrl) return "";
+    var idx=detailPhotos.findIndex(function(p){ return p.title===title; });
+    return '<label>'+esc(title)+'</label>'+
+      '<img class="detailImg" data-photo-index="'+idx+'" src="'+dataUrl+'" alt="'+esc(title)+'" title="Photo par tap karke bada dekhiye">'+
+      '<div class="photoHint">🔍 Photo पर tap करके बड़ा देखिए — नाम साफ़ पढ़ेगा</div>';
+  }
+  $("modalRoot").innerHTML=
+    '<div class="modal"><div class="sheet">'+
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">'+
+    "<h2 style='margin:0'>"+esc(rec.customerName)+"</h2>"+
+    '<span class="badge b-'+esc(rec.result)+'">'+esc(RESULT_LABEL[rec.result]||rec.result)+"</span></div>"+
+    '<p class="help">'+esc(rec.id)+" · "+esc(fmtDate(rec.createdAt))+"</p>"+
+    '<div class="kv"><span>Mobile</span><b>'+esc(rec.mobile||"Mobile nahi diya")+"</b></div>"+
+    '<div class="kv"><span>Phone</span><b>'+esc(rec.device||"Model nahi diya")+"</b></div>"+
+    '<div class="kv"><span>IMEI 1</span><b>'+esc(rec.imei1||"IMEI nahi diya")+((rec.imei1&&rec.imei1LuhnValid===false)?" ⚠️ check digit":"")+"</b></div>"+
+    (rec.imei2?'<div class="kv"><span>IMEI 2</span><b>'+esc(rec.imei2)+(rec.imei2LuhnValid===false?" ⚠️ check digit":"")+"</b></div>":"")+
+    '<div class="kv"><span>Check तरीक़ा</span><b>'+esc(METHOD_LABEL[rec.checkMethod]||rec.checkMethod)+"</b></div>"+
+    '<div class="kv"><span>Aadhaar</span><b id="detailAadhaar">'+esc(maskedAadhaar(s.aadhaar,rec.aadhaarLast4))+"</b></div>"+
+    (s.aadhaar?'<div style="text-align:right"><button class="linkbtn" id="showAadhaarBtn" type="button">पूरा Aadhaar number देखिए</button></div>':"")+
+    '<div class="kv"><span>Address</span><b>'+esc(s.address||"—")+"</b></div>"+
+    (s.note?'<div class="kv"><span>Note</span><b>'+esc(s.note)+"</b></div>":"")+
+    photoHtml("Aadhaar Card — आगे",s.aadhaarFront)+
+    photoHtml("Aadhaar Card — पीछे",s.aadhaarBack)+
+    photoHtml("Result Screenshot",s.resultScreenshot)+
+    '<p class="help" style="margin-top:14px"><b>Record पूरा / ठीक कीजिए</b> — Model, IMEI, mobile और result यहाँ से बदल सकते हैं। खाली छोड़ेंगे तो अधूरा (Pending) रहेगा।</p>'+
+    '<div class="row">'+
+    '<div><label for="detailBrand">Phone Brand (optional)</label><input id="detailBrand" type="text" value="'+esc(rec.brand||"")+'" placeholder="जैसे: Samsung"></div>'+
+    '<div><label for="detailModel">Phone Model (optional)</label><input id="detailModel" type="text" value="'+esc(rec.model||"")+'" placeholder="जैसे: Galaxy A15"></div></div>'+
+    '<label for="detailImei1">IMEI 1 (optional, अगर है तो 15 अंक)</label>'+
+    '<input id="detailImei1" type="tel" inputmode="numeric" maxlength="19" value="'+esc(rec.imei1||"")+'" placeholder="पहला IMEI">'+
+    '<label for="detailImei2">IMEI 2 (अगर है तो, 15 अंक)</label>'+
+    '<input id="detailImei2" type="tel" inputmode="numeric" maxlength="19" value="'+esc(rec.imei2||"")+'" placeholder="Dual SIM का दूसरा IMEI">'+
+    '<label for="detailMobile">Customer Mobile Number (optional, अगर है तो 10 अंक)</label>'+
+    '<input id="detailMobile" type="tel" inputmode="numeric" maxlength="13" value="'+esc(rec.mobile||"")+'" placeholder="Mobile nahi hai to khali chhodiye">'+
+    '<label for="detailResult">Result बदलिए</label>'+
+    '<select id="detailResult">'+
+      ["genuine","blacklist","duplicate","pending"].map(function(v){
+        return '<option value="'+v+'"'+(rec.result===v?" selected":"")+">"+RESULT_LABEL[v]+"</option>";
+      }).join("")+
+    "</select>"+
+    '<div class="err" id="detailErr"></div><div class="ok" id="detailOk"></div>'+
+    '<button class="btn btn-gold big" id="detailSaveBtn" type="button">💾 Record Save कीजिए</button>'+
+    '<div class="row" style="margin-top:10px">'+
+    '<button class="btn btn-navy" id="detailPrintBtn" type="button">🖨️ Report Print कीजिए</button>'+
+    '<button class="btn btn-light" id="detailCloseBtn" type="button">बंद कीजिए</button></div>'+
+    '<button class="btn btn-red full" id="detailDeleteBtn" type="button">🗑️ यह Record Delete कीजिए</button>'+
+    "</div></div>";
+  document.querySelectorAll("#modalRoot .detailImg").forEach(function(img){
+    img.addEventListener("click",function(){
+      openPhotoViewer(detailPhotos,Number(img.getAttribute("data-photo-index"))||0);
+    });
+  });
+  var showBtn=$("showAadhaarBtn");
+  if(showBtn) showBtn.addEventListener("click",function(){
+    var d=digits(s.aadhaar);
+    $("detailAadhaar").textContent=d.replace(/(\d{4})(\d{4})(\d{4})/,"$1 $2 $3");
+    showBtn.remove();
+  });
+  $("detailCloseBtn").addEventListener("click",closeModal);
+  $("detailSaveBtn").addEventListener("click",function(){
+    var result=$("detailResult").value;
+    var mobile=digits($("detailMobile").value);
+    var brand=$("detailBrand").value.trim(), model=$("detailModel").value.trim();
+    var imei1=digits($("detailImei1").value), imei2=digits($("detailImei2").value);
+    if(mobile&&!/^\d{10}$/.test(mobile)) return showErr("detailErr",ERR_HI.invalid_mobile);
+    if(imei1&&!/^\d{15}$/.test(imei1)) return showErr("detailErr",ERR_HI.invalid_imei);
+    if(imei2&&!imei1) return showErr("detailErr","पहले IMEI 1 डालिए, फिर IMEI 2 डालिए।");
+    if(imei2&&!/^\d{15}$/.test(imei2)) return showErr("detailErr",ERR_HI.invalid_imei2);
+    if(imei2&&imei2===imei1) return showErr("detailErr","IMEI 2, IMEI 1 से अलग होना चाहिए।");
+    if(!imei1) result="pending";
+    var btn=$("detailSaveBtn"); btn.disabled=true;
+    api("/api/records/"+encodeURIComponent(rec.id),{method:"PATCH",body:{
+      result:result,mobile:mobile,brand:brand,model:model,imei1:imei1,imei2:imei2}})
+      .then(function(r){
+        btn.disabled=false;
+        if(r.status===409&&r.data.existing){
+          var x=r.data.existing;
+          return showErr("detailErr","⚠️ यह IMEI पहले से record "+x.id+" ("+x.customerName+") में है। वही record खोलकर देखिए, या IMEI फिर से जाँचिए।");
+        }
+        if(r.status!==200) return showErr("detailErr",errText(r.data,"Record save नहीं हुआ।"));
+        Object.assign(state.detail.record,r.data.record);
+        state.historyLoaded=false;
+        renderDetail();
+        showOk("detailOk","✅ Save हो गया है — "+RESULT_LABEL[state.detail.record.result]);
+        loadHistory();
+      }).catch(function(){ btn.disabled=false; showErr("detailErr","Internet नहीं चल रहा है।"); });
+  });
+  $("detailDeleteBtn").addEventListener("click",function(){
+    if(!confirm("क्या आप सच में यह record delete करना चाहते हैं?\n"+rec.customerName+" · "+rec.id+"\nDelete के बाद यह वापस नहीं आएगा।")) return;
+    api("/api/records/"+encodeURIComponent(rec.id),{method:"DELETE"}).then(function(r){
+      if(r.status!==200) return showErr("detailErr",errText(r.data,"Record delete नहीं हुआ।"));
+      closeModal();
+      state.historyLoaded=false;
+      toast("🗑️ Record delete हो गया है।");
+      loadHistory();
+    }).catch(function(){ showErr("detailErr","Internet नहीं चल रहा है।"); });
+  });
+  $("detailPrintBtn").addEventListener("click",printReport);
+}
+function printReport(){
+  if(!state.detail) return;
+  var rec=state.detail.record, s=state.detail.secret;
+  function row(k,v){ return "<tr><td>"+esc(k)+"</td><td>"+esc(v||"—")+"</td></tr>"; }
+  $("printArea").innerHTML=
+    "<h1>RJ Mobile Repairing — IMEI Check Report</h1>"+
+    "<p>Darbhanga, Bihar · Since 2014</p>"+
+    "<table>"+
+    row("Record ID",rec.id)+
+    row("तारीख़",fmtDate(rec.createdAt))+
+    row("Customer का नाम",rec.customerName)+
+    row("Mobile Number",rec.mobile||"Mobile nahi diya")+
+    row("Address",s.address)+
+    row("Aadhaar Number",maskedAadhaar(s.aadhaar,rec.aadhaarLast4))+
+    row("Phone",rec.device||"Model nahi diya")+
+    row("IMEI 1",(rec.imei1||"IMEI nahi diya")+((rec.imei1&&rec.imei1LuhnValid===false)?" (check digit ⚠️)":""))+
+    (rec.imei2?row("IMEI 2",rec.imei2):"")+
+    row("Check तरीक़ा",METHOD_LABEL[rec.checkMethod]||rec.checkMethod)+
+    row("Result",RESULT_LABEL[rec.result]||rec.result)+
+    (s.note?row("Note",s.note):"")+
+    "</table>"+
+    "<p style='margin-top:16px'>यह report Sanchar Saathi / SMS KYM (14422) official check के आधार पर दुकान के record के लिए बनायी गयी है।</p>"+
+    "<p style='margin-top:34px'>हस्ताक्षर: ______________________ &nbsp;&nbsp; RJ Mobile Repairing, Darbhanga</p>";
+  window.print();
+}
+
+/* ---------- Boot ---------- */
+function boot(){
+  try{
+    var savedImei=sessionStorage.getItem("rjImeiCheckImei");
+    if(savedImei) $("checkImei").value=savedImei;
+  }catch(e){}
+  refreshCheckLinks();
+  api("/api/status").then(function(r){
+    if(r.status!==200) throw new Error("bad");
+    if(!r.data.setupDone){ clearSession(); showAuth("viewSetup"); return; }
+    if(state.token){
+      return api("/api/me").then(function(me){
+        if(me.status===200){
+          state.owner=me.data.owner;
+          showAuth("viewUnlock");
+        }else{
+          clearSession();
+          $("loginId").value=localStorage.getItem("rjImeiId")||"";
+          showAuth("viewLogin");
+        }
+      });
+    }
+    $("loginId").value=localStorage.getItem("rjImeiId")||"";
+    showAuth("viewLogin");
+  }).catch(function(){
+    showAuth("viewLogin");
+    showErr("loginErr","Server से संपर्क नहीं हो रहा है। Internet देखकर page फिर खोलिए।");
+  });
+}
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("/sw.js").catch(function(){});
+}
+boot();
+</script>
+</body>
+</html>

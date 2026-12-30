@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>RJ Mobile Diagnose</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,Roboto,Arial,sans-serif;background:#07162e;color:#eef3fb}
+header{background:linear-gradient(135deg,#0a2148,#07162e);padding:18px 16px 14px;border-bottom:2px solid #f5c542;text-align:center}
+header img{width:74px;height:74px;border-radius:18px}
+h1{margin:8px 0 2px;font-size:24px;color:#f5c542}
+.sub{color:#b9c8e2;font-size:13px}
+.wrap{padding:14px 14px 90px;max-width:640px;margin:auto}
+.card{background:#0d2147;border:1px solid #1e3a6e;border-radius:16px;padding:16px;margin:0 0 14px}
+.card h2{margin:0 0 10px;font-size:18px;color:#f5c542}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #17315e;font-size:15px}
+.row:last-child{border-bottom:0}
+.row b{text-align:right;color:#fff}
+.k{color:#a9bcdf}
+.good{color:#2ee6a0!important}.bad{color:#ff6b6b!important}.warn{color:#ffb84d!important}
+button{background:#f5c542;color:#07162e;border:0;border-radius:12px;padding:13px 16px;font-size:16px;font-weight:700;width:100%;margin:6px 0;cursor:pointer}
+button.alt{background:#173a75;color:#fff}
+button.green{background:#16a34a;color:#fff}
+button.red{background:#b91c1c;color:#fff}
+.btnrow{display:flex;gap:8px}.btnrow button{flex:1}
+.scorewrap{text-align:center}
+.score{font-size:64px;font-weight:800;color:#2ee6a0;line-height:1}
+.bar{height:14px;background:#17315e;border-radius:8px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f5c542,#2ee6a0);width:0;transition:width .6s}
+.test{border:1px solid #1e3a6e;border-radius:14px;padding:13px;margin:10px 0;background:#0a1c3d}
+.test h3{margin:0 0 4px;font-size:16px}
+.test p{margin:4px 0 8px;color:#b9c8e2;font-size:13.5px;line-height:1.45}
+.st{float:right;font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px;background:#17315e;color:#b9c8e2}
+.st.pass{background:#14532d;color:#2ee6a0}.st.fail{background:#5b1616;color:#ff8a8a}
+.meter{height:18px;background:#17315e;border-radius:9px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;width:0;background:#2ee6a0;transition:width .15s}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #2a4a86;background:#07162e;color:#fff;font-size:16px;margin:5px 0 10px}
+label{font-size:13.5px;color:#b9c8e2}
+.price{font-size:30px;font-weight:800;color:#2ee6a0;text-align:center}
+.small{font-size:12.5px;color:#93a9cf;line-height:1.5}
+#overlay{position:fixed;inset:0;display:none;z-index:50}
+#touchgrid{position:fixed;inset:0;display:none;z-index:50;background:#07162e;padding:10px}
+#touchgrid .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;height:calc(100% - 70px)}
+#touchgrid .cell{background:#173a75;border-radius:8px}
+#touchgrid .cell.hit{background:#2ee6a0}
+#overlay .hint{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:#fff;text-shadow:0 1px 6px #000;font-size:15px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#0a2148;border-top:1px solid #1e3a6e;padding:9px;text-align:center;font-size:13px;color:#b9c8e2}
+footer b{color:#f5c542}
+a{color:#f5c542}
+</style></head><body>
+<header>
+<img src="offline/logo.png" alt="RJ">
+<h1>🔍 RJ Mobile Diagnose</h1>
+<div class="sub">Phone kitna purana hai · kya problem hai · kitne ka hai<br>RJ Mobile Repairing, Darbhanga · Since 2014</div>
+</header>
+<div class="wrap">
+
+<div class="card scorewrap">
+<h2>📱 Phone Health Score</h2>
+<div class="score" id="scoreNum">--</div>
+<div class="bar"><i id="scoreBar"></i></div>
+<div id="scoreText" class="small">Neeche wale test karte jaiye, score banta jayega</div>
+<button onclick="runAuto()">▶️ Auto Check Chalaiye</button>
+</div>
+
+<div class="card"><h2>📋 Phone ki Jaankari</h2><div id="deviceInfo">Auto Check dabaiye…</div></div>
+
+<div class="card"><h2>🕰️ Phone Kitna Purana Hai?</h2><div id="ageInfo">Auto Check ke baad andaaz milega</div>
+<label>Agar kharidne ki taarikh yaad hai to yahan daliye (sahi umar ke liye):</label>
+<input type="month" id="buyMonth" onchange="calcAgeValue()">
+<p class="small">Note: Phone ke andar kharidne ki asal taarikh save nahi hoti. Andaaz model ke launch saal, software build date aur battery cycle se lagta hai. Pakka bill/box se confirm hota hai.</p>
+</div>
+
+<div class="card"><h2>🔋 Battery</h2><div id="batteryInfo">Auto Check dabaiye…</div></div>
+
+<div class="card"><h2>🧪 Test Kijiye (ek-ek karke)</h2>
+<div id="tests"></div>
+</div>
+
+<div class="card"><h2>💰 Phone ki Actual Value (Andaaz)</h2>
+<label>Phone kitne me kharida tha? (₹) — khaali chhoda to model ke hisaab se andaaz lagega</label>
+<input type="number" id="origPrice" placeholder="Jaise 15999" oninput="calcAgeValue()">
+<label>Screen / Display ki haalat</label>
+<select id="condScreen" onchange="calcAgeValue()">
+<option value="0">Bilkul sahi, koi crack nahi</option>
+<option value="18">Halke scratch hain</option>
+<option value="45">Crack hai / display problem hai</option>
+</select>
+<label>Body ki haalat</label>
+<select id="condBody" onchange="calcAgeValue()">
+<option value="0">Saaf-suthri, dent nahi</option>
+<option value="8">Halke scratch / dent</option>
+<option value="20">Zyada tooti-phooti</option>
+</select>
+<label>Box + Bill hai?</label>
+<select id="condBox" onchange="calcAgeValue()">
+<option value="6">Box + Bill dono hai</option>
+<option value="3">Sirf Box hai</option>
+<option value="0" selected>Kuch nahi hai</option>
+</select>
+<label>Warranty bachi hai?</label>
+<select id="condWarranty" onchange="calcAgeValue()">
+<option value="0" selected>Nahi</option>
+<option value="10">Haan, warranty me hai</option>
+</select>
+<div id="valueInfo"><p class="small">Auto Check ke baad value ka andaaz yahan dikhega.</p></div>
+<p class="small">Ye andaaz hai, pakki keemat nahi. Asli keemat model, haalat aur bazaar dekhkar dukaan par tay hoti hai.</p>
+</div>
+
+<div class="card"><h2>📤 Report</h2>
+<button class="green" onclick="shareReport()">📲 Report Share Kijiye (WhatsApp)</button>
+<button class="alt" onclick="RJDiag.openWebsite()">🛒 RJ Mobile Store Website</button>
+</div>
+
+<div class="card"><h2>📚 Bina Net ke (Offline)</h2>
+<button class="alt" onclick="location.href='offline/guides/index.html'">🔧 Repairing Guides (10)</button>
+<button class="alt" onclick="location.href='offline/shop-reel.mp4'">🎬 Shop Reel Dekhiye</button>
+<div id="catalog" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px"></div>
+</div>
+
+</div>
+<footer><b>RJ MOBILE REPAIRING</b> · Darbhanga · Since 2014</footer>
+
+<div id="overlay" onclick="nextColor()"><div class="hint" id="overlayHint"></div></div>
+<div id="touchgrid">
+<div style="color:#fff;font-size:16px;padding:6px 2px">👆 Saare khano par ungli ghumaiye — jo khana hara ho gaya wo sahi hai. <span id="touchCount"></span></div>
+<div class="grid" id="grid"></div>
+</div>
+
+<script>
+var D=null,B=null,results={},micMax=0,sensorSeen={},storageSpeed=null,battTimer=null;
+function $(id){return document.getElementById(id)}
+function fmtGB(b){return (b/1073741824).toFixed(1)+' GB'}
+function inr(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function row(k,v,cls){return '<div class="row"><span class="k">'+k+'</span><b class="'+(cls||'')+'">'+v+'</b></div>'}
+
+/* Model launch year + approx launch price (andaaz database) */
+var MODELS=[
+[/sm-a155|sm-a156/i,2024,14999],[/sm-a145|sm-a146/i,2023,13999],[/sm-a055|sm-a057/i,2023,9999],
+[/sm-a356/i,2024,30999],[/sm-a346/i,2023,30999],[/sm-a556/i,2024,39999],[/sm-a546/i,2023,38999],
+[/sm-m156|sm-f156/i,2024,13499],[/sm-m146|sm-f146/i,2023,13499],[/sm-m346|sm-f346/i,2023,18999],
+[/sm-s928/i,2024,129999],[/sm-s918/i,2023,124999],[/sm-s921/i,2024,74999],[/sm-s911/i,2023,74999],
+[/sm-a225|sm-a226/i,2021,14999],[/sm-a125|sm-a127/i,2020,12499],[/sm-m127|sm-m022/i,2021,11999],
+[/s25 ultra/i,2025,129999],[/s25/i,2025,80999],[/s24 ultra/i,2024,129999],[/s24/i,2024,74999],
+[/s23 ultra/i,2023,124999],[/s23/i,2023,74999],[/s22/i,2022,72999],[/s21/i,2021,69999],
+[/z fold ?[56]/i,2024,164999],[/z flip ?[56]/i,2024,109999],
+[/galaxy a55/i,2024,39999],[/galaxy a54/i,2023,38999],[/galaxy a35/i,2024,30999],[/galaxy a34/i,2023,30999],
+[/galaxy a25/i,2024,26999],[/galaxy a24/i,2023,24999],[/galaxy a15/i,2024,14999],[/galaxy a14/i,2023,13999],
+[/galaxy a05/i,2023,9999],[/galaxy a04/i,2022,9499],[/galaxy a12/i,2020,12499],[/galaxy a13/i,2022,14999],
+[/galaxy m55/i,2024,26999],[/galaxy m35/i,2024,19999],[/galaxy m34/i,2023,18999],[/galaxy m15/i,2024,13499],
+[/galaxy m14/i,2023,13499],[/galaxy m12/i,2021,11999],[/galaxy f55/i,2024,26999],[/galaxy f54/i,2023,27999],
+[/galaxy f15/i,2024,12999],[/galaxy f14/i,2023,12999],[/galaxy f34/i,2023,18999],
+[/note 14/i,2024,18999],[/note 13 pro/i,2024,26999],[/note 13/i,2024,17999],[/note 12/i,2023,16999],
+[/note 11/i,2022,13999],[/note 10/i,2021,12999],[/redmi 13c/i,2023,10999],[/redmi 13/i,2024,13999],
+[/redmi 12/i,2023,10999],[/redmi 11/i,2022,10999],[/redmi 10/i,2021,10999],[/redmi a3/i,2024,7999],
+[/poco x6/i,2024,21999],[/poco x5/i,2023,18999],[/poco m6/i,2024,10999],[/poco m5/i,2022,12499],
+[/poco c65|c61|c55/i,2024,8499],[/poco f6/i,2024,29999],[/poco f5/i,2023,29999],
+[/realme 13/i,2024,17999],[/realme 12/i,2024,16999],[/realme 11/i,2023,18999],[/realme 10/i,2022,13999],
+[/narzo/i,2023,11999],[/realme c65|c63|c61|c55|c53|c51/i,2024,9999],[/realme c35|c33|c31|c30/i,2022,9499],
+[/vivo v40/i,2024,34999],[/vivo v30/i,2024,33999],[/vivo v29/i,2023,32999],[/vivo v27/i,2023,32999],
+[/vivo t3/i,2024,19999],[/vivo t2/i,2023,18999],[/vivo y200/i,2024,21999],[/vivo y100/i,2023,24999],
+[/vivo y28|y27|y22|y21|y20|y17s|y16|y15|y12|y02|y01/i,2022,11999],
+[/oppo reno ?12/i,2024,32999],[/oppo reno ?11/i,2024,27999],[/oppo reno ?10/i,2023,32999],
+[/oppo a79|a78|a77|a58|a57|a38|a18|a17/i,2023,14999],[/oppo f27|f25|f23|f21/i,2024,23999],
+[/oneplus 12/i,2024,64999],[/oneplus 11/i,2023,56999],[/nord ce ?4/i,2024,24999],[/nord ce ?3/i,2023,26999],
+[/nord ce ?2/i,2022,23999],[/nord 4/i,2024,29999],[/oneplus/i,2023,29999],
+[/iqoo z9/i,2024,19999],[/iqoo z7/i,2023,18999],[/iqoo neo/i,2024,29999],[/iqoo 12/i,2023,52999],
+[/moto g85|g84|g64|g54|g34|g24|g14/i,2024,14999],[/moto g73|g72|g62|g52|g42|g32/i,2023,15999],
+[/edge 50/i,2024,27999],[/edge 40/i,2023,29999],
+[/infinix note 40/i,2024,19999],[/infinix hot 40|hot 30|hot 20/i,2023,10999],[/infinix smart/i,2023,7999],
+[/tecno camon/i,2024,17999],[/tecno spark/i,2023,9999],[/tecno pop/i,2023,6999],
+[/lava/i,2023,9999],[/itel/i,2023,6999],[/nothing phone \(2/i,2023,44999],[/nothing phone \(1/i,2022,32999],
+[/pixel 9/i,2024,79999],[/pixel 8/i,2023,75999],[/pixel 7/i,2022,59999],[/pixel 6/i,2021,43999]
+];
+function modelGuess(){
+  if(!D) return null;
+  var name=(D.manufacturer+' '+D.model);
+  for(var i=0;i<MODELS.length;i++){ if(MODELS[i][0].test(name)) return {year:MODELS[i][1],price:MODELS[i][2]}; }
+  return null;
+}
+
+
+var TESTS=[
+{id:'touch',t:'👆 Screen Touch Test',p:'Saare khano par ungli ghumaiye. Jo khana hara nahi hua, wahan touch problem hai.'},
+{id:'display',t:'🎨 Display / Dead Pixel Test',p:'Laal, hara, neela, safed, kaala rang ek-ek karke dikhega. Dhabba, line ya dead pixel dikhe to Fail dabaiye.'},
+{id:'speaker',t:'🔊 Speaker Test',p:'Awaaz bajegi. Saaf awaaz aaye to Pass, awaaz phati hui ya na aaye to Fail.'},
+{id:'earpiece',t:'👂 Earpiece (Kaan wali awaaz)',p:'Phone kaan par lagakar suniye, call wali awaaz aani chahiye.'},
+{id:'mic',t:'🎤 Mic Test',p:'Test shuru karke boliye — neeche wali patti hilni chahiye.'},
+{id:'camera',t:'📷 Camera Test',p:'Peeche aur aage (selfie) camera kholkar photo dekhiye — dhundla to nahi hai.'},
+{id:'flash',t:'🔦 Flashlight Test',p:'Flash on/off karke dekhiye.'},
+{id:'vibrate',t:'📳 Vibration Test',p:'Phone hilna (vibrate) chahiye.'},
+{id:'sensors',t:'🧭 Sensor Test',p:'Phone hilane par number badalne chahiye. Upar haath le jaane se Light/Proximity badlega.'},
+{id:'buttons',t:'🔘 Volume Button Test',p:'Volume Up aur Down dono dabaiye — yahan naam aana chahiye.'},
+{id:'charging',t:'⚡ Charging Test',p:'Charger lagakar dekhiye — Charging dikhna chahiye. Bina charger ke bhi haalat dikhti hai.'},
+{id:'storage',t:'💾 Storage Speed Test',p:'Phone ki memory kitni tez hai, ye check hoga (kuch second lagega).'}
+];
+function buildTests(){
+  var h='';
+  TESTS.forEach(function(x){
+    h+='<div class="test"><span class="st" id="st-'+x.id+'">Test baki</span><h3>'+x.t+'</h3><p>'+x.p+'</p>'
+      +'<div id="extra-'+x.id+'"></div>'
+      +'<div class="btnrow"><button class="alt" onclick="runTest(\''+x.id+'\')">▶️ Test Chalaiye</button></div>'
+      +'<div class="btnrow"><button class="green" onclick="setResult(\''+x.id+'\',true)">✅ Pass</button>'
+      +'<button class="red" onclick="setResult(\''+x.id+'\',false)">❌ Fail</button></div></div>';
+  });
+  $('tests').innerHTML=h;
+}
+function setResult(id,pass){
+  results[id]=pass;
+  var el=$('st-'+id); el.textContent=pass?'✅ Pass':'❌ Fail'; el.className='st '+(pass?'pass':'fail');
+  updateScore(); calcAgeValue();
+}
+function runTest(id){
+  if(id==='touch') startTouch();
+  else if(id==='display') startColors();
+  else if(id==='speaker'){ RJDiag.playTone('speaker'); $('extra-speaker').innerHTML='<p class="good">🔊 Awaaz baj rahi hai — sunaai di?</p>'; }
+  else if(id==='earpiece'){ RJDiag.playTone('earpiece'); $('extra-earpiece').innerHTML='<p class="good">👂 Phone kaan par lagakar suniye</p>'; }
+  else if(id==='mic') startMic();
+  else if(id==='camera'){
+    $('extra-camera').innerHTML='<div class="btnrow"><button class="alt" onclick="RJDiag.openCamera(\'back\')">📷 Peeche Camera</button>'
+      +'<button class="alt" onclick="RJDiag.openCamera(\'front\')">🤳 Selfie Camera</button></div>';
+    RJDiag.openCamera('back');
+  }
+  else if(id==='flash'){
+    var r=RJDiag.flashlight(true);
+    $('extra-flash').innerHTML='<div class="btnrow"><button class="alt" onclick="RJDiag.flashlight(true)">🔦 ON</button>'
+      +'<button class="alt" onclick="RJDiag.flashlight(false)">OFF</button></div>'
+      +(r==='ok'?'<p class="good">Flash jal gaya hoga — dekhiye</p>':'<p class="bad">Flash nahi jala ('+r+')</p>');
+  }
+  else if(id==='vibrate'){ RJDiag.vibrate(700); $('extra-vibrate').innerHTML='<p class="good">📳 Phone hila?</p>'; }
+  else if(id==='sensors'){
+    sensorSeen={}; RJDiag.startSensors();
+    $('extra-sensors').innerHTML='<div id="sensorLive"><p>Phone hilao, ghumao, upar haath le jao…</p></div>'
+      +'<button class="alt" onclick="RJDiag.stopSensors()">⏹ Sensor Band Kijiye</button>';
+  }
+  else if(id==='buttons'){ $('extra-buttons').innerHTML='<p>Ab Volume Up phir Volume Down dabaiye…</p><div id="btnSeen"></div>'; }
+  else if(id==='charging'){ showBattery(); $('extra-charging').innerHTML='<p>Upar Battery wale hisse me Charging haalat dekhiye. Charger lagane par "Charging" aana chahiye.</p>'; window.scrollTo(0,0); }
+  else if(id==='storage'){ $('extra-storage').innerHTML='<p>⏳ Check ho raha hai…</p>'; RJDiag.storageSpeedTest(); }
+}
+window.onButton=function(name){
+  var el=$('btnSeen'); if(el) el.innerHTML+='<p class="good">✅ '+name+' dabaa — button kaam kar raha hai</p>';
+  RJDiag.vibrate(80);
+};
+window.onStorageSpeed=function(w,r){
+  storageSpeed={w:w,r:r};
+  var el=$('extra-storage'); if(!el) return;
+  if(w<0){ el.innerHTML='<p class="bad">Speed test nahi ho paya</p>'; return; }
+  var verdict = w>=150?'Bahut tez (UFS) ✅':w>=60?'Theek hai ✅':w>=25?'Dheema hai ⚠️':'Bahut dheema — phone hang kar sakta hai ❌';
+  el.innerHTML=row('Likhne ki speed (Write)',w+' MB/s')+row('Padhne ki speed (Read)',r+' MB/s')+row('Natija',verdict);
+  setResult('storage', w>=25);
+};
+window.onSensor=function(o){
+  var names={1:'Accelerometer (hilna)',2:'Compass',4:'Gyroscope (ghumna)',5:'Light (roshni)',8:'Proximity (kaan sensor)',6:'Barometer'};
+  sensorSeen[o.type]=o.values;
+  var el=$('sensorLive'); if(!el) return;
+  var h='';
+  Object.keys(sensorSeen).forEach(function(k){
+    h+=row(names[k]||('Sensor '+k), sensorSeen[k].join(', '));
+  });
+  el.innerHTML=h+'<p class="small">Phone hilane/ghumaane par number badal rahe hain to sensor sahi hai.</p>';
+};
+function startMic(){
+  micMax=0;
+  $('extra-mic').innerHTML='<div class="meter"><i id="micBar"></i></div><p id="micText">Boliye… awaaz ki patti hilni chahiye</p>'
+    +'<button class="alt" onclick="RJDiag.stopMic()">⏹ Mic Band Kijiye</button>';
+  var r=RJDiag.startMic();
+  if(r==='noperm') $('micText').innerHTML='⚠️ Mic ki permission Allow kijiye, phir dobara Test dabaiye';
+}
+window.onMic=function(level,peak){
+  if(level<0){ var t=$('micText'); if(t)t.innerHTML='❌ Mic shuru nahi ho paya'; return; }
+  micMax=Math.max(micMax,level);
+  var bar=$('micBar'); if(bar) bar.style.width=level+'%';
+  var t=$('micText'); if(t) t.innerHTML='Awaaz level: '+level+'% (sabse zyada: '+micMax+'%)'+(micMax>25?' — Mic kaam kar raha hai ✅':' — zor se bolkar dekhiye');
+};
+window.onCameraError=function(){ var e=$('extra-camera'); if(e)e.innerHTML='<p class="bad">Camera app nahi khula</p>'; };
+
+/* Touch grid */
+var touchHit=0,touchTotal=40;
+function startTouch(){
+  var g=$('grid'); g.innerHTML=''; touchHit=0;
+  for(var i=0;i<touchTotal;i++){
+    var c=document.createElement('div'); c.className='cell';
+    (function(cell){
+      var hit=function(){ if(!cell.classList.contains('hit')){cell.classList.add('hit');touchHit++;
+        $('touchCount').textContent=touchHit+'/'+touchTotal+' ho gaya';
+        if(touchHit>=touchTotal){ setTimeout(function(){ $('touchgrid').style.display='none'; setResult('touch',true); },500); } } };
+      cell.addEventListener('touchstart',hit); cell.addEventListener('touchmove',hit);
+      cell.addEventListener('mouseenter',hit); cell.addEventListener('click',hit);
+    })(c);
+    g.appendChild(c);
+  }
+  $('touchCount').textContent='0/'+touchTotal;
+  $('touchgrid').style.display='block';
+}
+$('touchgrid').addEventListener('touchmove',function(e){
+  var t=e.touches[0], el=document.elementFromPoint(t.clientX,t.clientY);
+  if(el&&el.classList.contains('cell')) el.dispatchEvent(new Event('touchstart'));
+},{passive:true});
+/* Display colors */
+var colors=[['#ff0000','Laal rang — dhabba/line dikh rahi hai? Screen tap kijiye'],['#00cc00','Hara rang — tap kijiye'],
+['#0000ff','Neela rang — tap kijiye'],['#ffffff','Safed rang — peela dhabba dikh raha hai? Tap kijiye'],
+['#000000','Kaala rang — roshni leak ho rahi hai? Tap kijiye to band hoga']];
+var colorIdx=0;
+function startColors(){ colorIdx=0; showColor(); $('overlay').style.display='block'; }
+function showColor(){ $('overlay').style.background=colors[colorIdx][0]; $('overlayHint').textContent=colors[colorIdx][1]; }
+function nextColor(){ colorIdx++; if(colorIdx>=colors.length){ $('overlay').style.display='none'; } else showColor(); }
+window.onBack=function(){
+  if($('overlay').style.display==='block'){ $('overlay').style.display='none'; return; }
+  if($('touchgrid').style.display==='block'){
+    $('touchgrid').style.display='none';
+    setResult('touch', touchHit>=touchTotal*0.9);
+    $('extra-touch').innerHTML='<p>'+touchHit+'/'+touchTotal+' khane touch hue'+(touchHit<touchTotal?' — jo khane hare nahi hue wahan touch problem ho sakti hai':'')+'</p>';
+  }
+};
+</script>
+</body></html>
+<script>
+function runAuto(){
+  try{ D=JSON.parse(RJDiag.deviceInfo()); }catch(e){ D=null; }
+  showDevice(); showBattery(); calcAgeValue(); updateScore();
+  if(battTimer) clearInterval(battTimer);
+  battTimer=setInterval(showBattery,4000);
+  window.scrollTo(0,0);
+}
+function showDevice(){
+  if(!D){ $('deviceInfo').innerHTML='<p class="bad">Jaankari nahi mil payi</p>'; return; }
+  var used=D.storageTotal-D.storageFree, usedPct=Math.round(used*100/D.storageTotal);
+  var camTxt=(D.cameras||[]).map(function(c){return c.facing+' '+(c.megapixels?c.megapixels+'MP':'')}).join(' · ')||'Nahi mila';
+  var h='';
+  h+=row('Company / Model','<span style="text-transform:capitalize">'+D.manufacturer+'</span> '+D.model);
+  h+=row('Android Version',D.android+' (SDK '+D.sdk+')');
+  h+=row('Security Patch',D.securityPatch||'-');
+  h+=row('RAM',fmtGB(D.ramTotal)+' (khaali '+fmtGB(D.ramAvail)+')');
+  h+=row('Storage',fmtGB(D.storageTotal)+' me se '+fmtGB(D.storageFree)+' khaali',
+        usedPct>92?'bad':usedPct>82?'warn':'good');
+  if(usedPct>92) h+='<p class="bad">⚠️ Storage lagbhag full hai — phone hang/slow hoga. Kuch delete kijiye.</p>';
+  h+=row('Screen',D.screenW+' × '+D.screenH+' · '+D.densityDpi+' dpi · '+D.refreshRate+'Hz');
+  h+=row('Processor Cores',D.cpuCores+' cores');
+  h+=row('Camera',camTxt);
+  h+=row('Fingerprint',D.hasFingerprint?'Hai ✅':'Nahi hai',D.hasFingerprint?'good':'warn');
+  h+=row('Face Unlock',D.hasFace?'Hai ✅':'Nahi / pata nahi');
+  h+=row('NFC',D.hasNfc?(D.nfcOn?'Hai, ON hai ✅':'Hai, OFF hai'):'Nahi hai');
+  h+=row('Wi-Fi',D.wifiOn?'ON ✅':'OFF',D.wifiOn?'good':'warn');
+  h+=row('Bluetooth',D.bluetoothOn?'ON ✅':'OFF',D.bluetoothOn?'good':'warn');
+  h+=row('GPS Location',D.gpsOn?'ON ✅':'OFF',D.gpsOn?'good':'warn');
+  h+=row('Network',D.network);
+  h+=row('Sensors',(D.sensors?D.sensors.length:0)+' sensors mile');
+  h+=row('Gyroscope',D.hasGyro?'Hai ✅':'Nahi hai (game me dikkat)',D.hasGyro?'good':'warn');
+  h+=row('Compass',D.hasCompass?'Hai ✅':'Nahi hai');
+  h+=row('Phone chalu hue',Math.floor(D.uptimeMs/3600000)+' ghante '+(Math.floor(D.uptimeMs/60000)%60)+' minute');
+  $('deviceInfo').innerHTML=h;
+}
+function showBattery(){
+  try{ B=JSON.parse(RJDiag.batteryInfo()); }catch(e){ return; }
+  if(!B) return;
+  var h='';
+  h+=row('Battery Level',B.level+'%',B.level<15?'bad':B.level<30?'warn':'good');
+  h+=row('Charging Haalat',B.status+(B.plugged&&B.plugged!=='Not plugged'?' ('+B.plugged+')':''),
+        B.charging?'good':'');
+  h+=row('Battery Health',B.health,B.health==='Good'?'good':'bad');
+  h+=row('Temperature',B.tempC+'°C',B.tempC>45?'bad':B.tempC>40?'warn':'good');
+  if(B.tempC>45) h+='<p class="bad">⚠️ Battery zyada garam hai — charging band karke thanda hone dijiye.</p>';
+  h+=row('Voltage',(B.voltageMv/1000).toFixed(2)+' V');
+  if(B.capacityMah) h+=row('Battery Capacity (design)',B.capacityMah+' mAh');
+  if(B.cycleCount>=0){
+    h+=row('Battery Cycle Count',B.cycleCount+' baar charge hui',
+      B.cycleCount>800?'bad':B.cycleCount>500?'warn':'good');
+    if(B.cycleCount>800) h+='<p class="warn">⚠️ Battery purani ho gayi hai, backup kam milega. Badalne ka soch sakte hain.</p>';
+  }
+  if(B.technology) h+=row('Battery Type',B.technology);
+  $('batteryInfo').innerHTML=h;
+  calcAgeValue();
+}
+function ageYears(){
+  var bm=$('buyMonth').value;
+  if(bm){ var p=bm.split('-'); var d=new Date(+p[0],+p[1]-1,15);
+    return {years:(Date.now()-d.getTime())/(365.25*864e5),src:'Aapke bataye kharidne ke mahine se'}; }
+  var g=modelGuess();
+  if(g){ var launch=new Date(g.year,5,15);
+    return {years:Math.max(0.2,(Date.now()-launch.getTime())/(365.25*864e5)-0.4),
+      src:'Model '+g.year+' me launch hua tha, us hisaab se andaaz'}; }
+  if(D&&D.buildTime){ return {years:Math.max(0.2,(Date.now()-D.buildTime)/(365.25*864e5)),
+    src:'Software build date se andaaz'}; }
+  return null;
+}
+function calcAgeValue(){
+  if(!D) return;
+  var a=ageYears(), g=modelGuess();
+  if(a){
+    var y=Math.floor(a.years), m=Math.round((a.years-y)*12);
+    if(m===12){y++;m=0;}
+    var h=row('Phone ki Umar (andaaz)','Lagbhag '+(y>0?y+' saal ':'')+(m>0?m+' mahine':'')+(y===0&&m===0?'kuch mahine':''));
+    h+=row('Andaaz kis hisaab se',a.src);
+    if(g) h+=row('Model Launch Saal',g.year);
+    if(D.buildTime) h+=row('Software Build Date',new Date(D.buildTime).toLocaleDateString('en-IN'));
+    if(B&&B.cycleCount>=0) h+=row('Battery Charge Cycle',B.cycleCount+' baar');
+    $('ageInfo').innerHTML=h;
+  }
+  /* Value */
+  var orig=parseFloat($('origPrice').value)||0;
+  var base=orig|| (g?g.price:0);
+  if(!base){
+    var ramGB=D.ramTotal/1073741824;
+    base = ramGB>=11?45000:ramGB>=7?26000:ramGB>=5.5?17000:ramGB>=3.5?11000:7000;
+  }
+  var yrs=a?a.years:2;
+  var factor = yrs<0.5?0.78 : yrs<1?0.68 : yrs<1.5?0.58 : yrs<2?0.50 : yrs<3?0.40 :
+               yrs<4?0.31 : yrs<5?0.24 : yrs<6?0.18 : 0.13;
+  var v=base*factor;
+  var deductions=[];
+  var sc=+$('condScreen').value, bd=+$('condBody').value;
+  if(sc){ v*= (1-sc/100); deductions.push('Screen haalat -'+sc+'%'); }
+  if(bd){ v*= (1-bd/100); deductions.push('Body haalat -'+bd+'%'); }
+  var fails=Object.keys(results).filter(function(k){return results[k]===false});
+  if(fails.length){ var fp=Math.min(40,fails.length*7); v*=(1-fp/100);
+    deductions.push(fails.length+' test fail -'+fp+'%'); }
+  if(B&&B.cycleCount>800){ v*=0.92; deductions.push('Battery purani -8%'); }
+  else if(B&&B.cycleCount>500){ v*=0.96; deductions.push('Battery cycle zyada -4%'); }
+  if(B&&B.health&&B.health!=='Good'){ v*=0.85; deductions.push('Battery health kharab -15%'); }
+  var bonus=(+$('condBox').value)+( +$('condWarranty').value);
+  if(bonus){ v*=(1+bonus/100); deductions.push('Box/Bill/Warranty +'+bonus+'%'); }
+  v=Math.max(800,v);
+  var low=v*0.88, high=v*1.12;
+  var buyLow=v*0.68, buyHigh=v*0.80;
+  var h='<div class="price">'+inr(low)+' – '+inr(high)+'</div>';
+  h+='<p style="text-align:center" class="small">Second-hand bazaar me bechne ki andaaz keemat</p>';
+  h+=row('Naya daam (andaaz)',inr(base)+(orig?' (aapka bataya)':''));
+  h+=row('Umar ke hisaab se',Math.round(factor*100)+'% keemat bachi');
+  deductions.forEach(function(d){ h+=row('Katauti / Badhaav',d,'warn'); });
+  h+=row('Dukaan kharide to (andaaz)',inr(buyLow)+' – '+inr(buyHigh));
+  h+=row('Customer ko beche to (andaaz)',inr(low)+' – '+inr(high),'good');
+  $('valueInfo').innerHTML=h;
+  window._value={low:low,high:high,buyLow:buyLow,buyHigh:buyHigh,base:base};
+}
+function updateScore(){
+  var pts=0,max=0;
+  if(D){
+    max+=30; pts+=18;
+    var usedPct=(D.storageTotal-D.storageFree)*100/D.storageTotal;
+    pts+= usedPct<82?6:usedPct<92?3:0;
+    pts+= D.hasGyro?3:0; pts+= D.hasFingerprint?3:0;
+  }
+  if(B){
+    max+=20;
+    pts+= B.health==='Good'?10:2;
+    pts+= B.tempC<=40?5:B.tempC<=45?2:0;
+    pts+= (B.cycleCount<0||B.cycleCount<=500)?5:B.cycleCount<=800?3:1;
+  }
+  var ids=Object.keys(results);
+  if(ids.length){
+    max+=50;
+    var pass=ids.filter(function(k){return results[k]}).length;
+    pts+= Math.round(50*pass/TESTS.length) + Math.round(0); /* sirf hue test par */
+    /* bache hue test ka hissa abhi nahi judta */
+    max = max - Math.round(50*(TESTS.length-ids.length)/TESTS.length);
+  }
+  if(!max){ return; }
+  var score=Math.round(pts*100/max);
+  $('scoreNum').textContent=score+'/100';
+  $('scoreNum').style.color=score>=80?'#2ee6a0':score>=55?'#ffb84d':'#ff6b6b';
+  $('scoreBar').style.width=score+'%';
+  var done=ids.length;
+  $('scoreText').textContent=(score>=80?'Phone badhiya haalat me hai ✅':score>=55?'Phone theek hai, kuch cheezein check kijiye ⚠️':'Phone me problem hai, repairing ki zaroorat hai ❌')
+    +' · '+done+'/'+TESTS.length+' test hue';
+  window._score=score;
+}
+function shareReport(){
+  if(!D){ alert('Pehle Auto Check chalaiye'); return; }
+  var a=ageYears(), v=window._value;
+  var lines=['🔍 RJ Mobile Diagnose Report','',
+    'Phone: '+D.manufacturer+' '+D.model,
+    'Android: '+D.android+' | RAM: '+fmtGB(D.ramTotal)+' | Storage: '+fmtGB(D.storageTotal)+' ('+fmtGB(D.storageFree)+' khaali)'];
+  if(a) lines.push('Umar (andaaz): lagbhag '+a.years.toFixed(1)+' saal');
+  if(B) lines.push('Battery: '+B.level+'% | Health: '+B.health+' | Temp: '+B.tempC+'°C'+(B.cycleCount>=0?' | Cycle: '+B.cycleCount:''));
+  if(window._score!=null) lines.push('Health Score: '+window._score+'/100');
+  var ids=Object.keys(results);
+  if(ids.length){
+    lines.push('','Test Natije:');
+    TESTS.forEach(function(t){ if(t.id in results) lines.push((results[t.id]?'✅ ':'❌ ')+t.t); });
+  }
+  if(v) lines.push('','💰 Value Andaaz: '+inr(v.low)+' – '+inr(v.high));
+  lines.push('','— RJ Mobile Repairing, Darbhanga (Since 2014)','https://rjmobilestore.pages.dev');
+  RJDiag.shareText(lines.join('\n'));
+}
+var PHOTOS=['e88-pro-drone.jpg','k9-dual-mic.jpg','boat-airdopes-prime-512.jpg','samsung-ultra-cover-brown.jpg','meibo-arc-tempered-glass.jpg','smart-watch-ws-x9.jpg'];
+$('catalog').innerHTML=PHOTOS.map(function(p){
+  return '<img src="offline/photos/'+p+'" style="width:100%;border-radius:10px" onclick="RJDiag.openWebsite()">';
+}).join('');
+buildTests();
+runAuto();
+</script>
+</body></html>

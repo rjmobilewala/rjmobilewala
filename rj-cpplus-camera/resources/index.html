@@ -1,0 +1,1067 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><title>RJ CP Plus Camera</title>
+<style>
+*{box-sizing:border-box;font-family:Segoe UI,Arial,sans-serif}
+body{margin:0;background:#050d1a;color:#fff;overflow:hidden;height:100vh;display:flex;flex-direction:column}
+#top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0a192f;border-bottom:1px solid #d4af37;flex-wrap:wrap;z-index:20}
+#top h1{font-size:20px;margin:0;letter-spacing:1px;color:#ffd54a;white-space:nowrap}
+#top .sub{font-size:12px;color:#bcd;white-space:nowrap}
+.spacer{flex:1}
+button{background:#12294d;color:#fff;border:1px solid #d4af37;border-radius:10px;padding:9px 14px;font-size:15px;font-weight:700;cursor:pointer}
+button:hover{background:#1b3a6b}button:disabled{opacity:.45;cursor:default}
+button.gold{background:#d4af37;color:#0a192f}button.red{background:#c62828;border-color:#ff8a80}
+button.on{background:#d4af37;color:#0a192f}
+#wrap{flex:1;display:flex;min-height:0}
+#side{width:252px;background:#081426;border-right:1px solid #d4af37;overflow-y:auto;padding:10px;flex-shrink:0}
+#side.hidden{display:none}
+#side h3{margin:2px 0 10px;color:#ffd54a;font-size:15px;letter-spacing:.5px}
+.grp{margin-bottom:12px}
+.grphead{display:flex;align-items:center;gap:6px;font-weight:800;color:#ffe9a8;font-size:14px;margin-bottom:6px}
+.grphead .gname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grphead button{padding:3px 8px;font-size:12px;border-radius:7px}
+.chan{display:block;width:100%;text-align:left;margin:4px 0;padding:8px 10px;font-size:14px;background:#0d2142}
+.chan.sel{background:#d4af37;color:#0a192f}
+.tabbtn.on{background:#d4af37;color:#0a192f}
+#main{flex:1;position:relative;overflow:auto;padding:10px;min-width:0}
+#grid{display:grid;gap:10px;height:100%}
+#grid.l1{grid-template-columns:1fr}#grid.l4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}#grid.l9{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr 1fr}#grid.l16{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr)}
+.tile{position:relative;background:#000;border:2px solid #29456e;border-radius:14px;overflow:hidden;min-height:0;cursor:pointer}
+.tile.sel{border-color:#d4af37}
+.tile img{width:100%;height:100%;object-fit:contain;display:block;background:#000;transform-origin:center center}
+.tile .ov{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;padding:8px 12px;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.tile .nm{font-weight:800;font-size:17px;text-shadow:0 1px 4px #000}
+.tile .dt{font-size:13px;color:#ffe9a8;text-shadow:0 1px 4px #000;text-align:right}
+.tile .wm{position:absolute;top:8px;right:12px;color:rgba(255,213,74,.55);font-weight:800;letter-spacing:2px;font-size:13px;pointer-events:none;text-shadow:0 1px 3px #000}
+.pill{position:absolute;top:8px;left:8px;background:rgba(10,25,47,.88);border:1px solid #d4af37;border-radius:16px;padding:4px 11px;font-size:13px;font-weight:700}
+.pill.live{color:#69f0ae}.pill.wait{color:#ffd54a}.pill.err{color:#ff8a80}
+.errbox{position:absolute;left:10px;right:10px;top:52px;background:rgba(60,10,20,.92);border:1px solid #ff8a80;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;display:none;white-space:pre-wrap;word-break:break-word;z-index:5}
+#bar{display:flex;gap:10px;align-items:center;justify-content:center;padding:10px;background:#0a192f;border-top:1px solid #d4af37;flex-wrap:wrap;z-index:20}
+#selname{font-weight:800;color:#ffd54a}
+#rectimer{color:#ff5252;font-weight:800;font-size:18px;display:none}
+#note{font-size:12px;color:#9db4d4;width:100%;text-align:center}
+#empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:20px}
+#empty .card{background:#0a192f;border:2px solid #d4af37;border-radius:20px;padding:28px 34px;max-width:640px;line-height:1.65;font-size:16px}
+#empty h2{color:#ffd54a;margin:0 0 8px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .card{background:#0a192f;border:2px solid #d4af37;border-radius:18px;padding:22px 26px;width:520px;max-width:96vw;max-height:92vh;overflow:auto}
+.modal h2{margin:0 0 6px;color:#ffd54a}
+.modal label{display:block;margin:12px 0 4px;font-weight:700;font-size:14px}
+.modal input,.modal select{width:100%;padding:10px;border-radius:9px;border:1px solid #47679c;background:#061224;color:#fff;font-size:16px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.hint{font-size:13px;color:#9db4d4;line-height:1.5}
+#testmsg,#scanmsg,#devtestmsg{margin-top:12px;padding:10px 12px;border-radius:10px;display:none;line-height:1.5;font-weight:600}
+.okmsg{background:#123d24;border:1px solid #69f0ae}.errmsg{background:#4d1420;border:1px solid #ff8a80}.waitmsg{background:#3d3412;border:1px solid #ffd54a}
+.scanip{display:block;width:100%;text-align:left;margin:8px 0;font-size:17px}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#0a192f;border:1px solid #d4af37;border-radius:12px;padding:12px 20px;font-weight:700;display:none;z-index:80;max-width:90vw;text-align:center}
+body.fs #top,body.fs #bar{position:fixed;left:0;right:0;opacity:0;pointer-events:none;transition:opacity .25s}
+body.fs #top{top:0}body.fs #bar{bottom:0}
+body.fs.showui #top,body.fs.showui #bar{opacity:1;pointer-events:auto}
+body.fs #main{padding:0}body.fs .tile{border:none;border-radius:0}
+body.fs #side,body.fs #pbbar{display:none}
+#pbbar{display:none;gap:8px;align-items:center;justify-content:center;padding:9px 10px;background:#0a192f;border-top:1px solid #29456e;flex-wrap:wrap;z-index:20}
+#pbbar.show{display:flex}
+#pbbar label{font-size:13px;font-weight:700;color:#bcd}
+#pbbar input,#pbbar select{background:#061224;color:#fff;border:1px solid #47679c;border-radius:8px;padding:7px;font-size:14px;color-scheme:dark}
+#pbpos{font-weight:800;color:#ffd54a;min-width:150px;text-align:center}
+#ptzpanel{position:fixed;right:14px;bottom:110px;background:rgba(8,20,38,.96);border:2px solid #d4af37;border-radius:16px;padding:14px;z-index:60;display:none;width:230px;text-align:center}
+#ptzpanel.show{display:block}
+#ptzpanel h3{margin:0 0 10px;color:#ffd54a;font-size:15px}
+.ptzpad{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin-bottom:10px}
+.ptzpad button{height:48px;font-size:19px;padding:0;user-select:none;-webkit-user-select:none;touch-action:none}
+.ptzrow{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.ptzrow button{flex:1;padding:8px 4px;font-size:13px;user-select:none;-webkit-user-select:none;touch-action:none}
+#ptzpanel select{background:#061224;color:#fff;border:1px solid #47679c;border-radius:8px;padding:6px}
+</style></head><body>
+<div id="top">
+  <button onclick="toggleSide()" title="Camera list dikhao/chhupao">&#9776;</button>
+  <div><h1>RJ CP PLUS CAMERA</h1><div class="sub">RJ Mobile Repairing &middot; laptop par live camera &middot; v2.0</div></div>
+  <button id="tabLive" class="tabbtn on" onclick="setMode('live')">Live</button>
+  <button id="tabPb" class="tabbtn" onclick="setMode('playback')">Playback</button>
+  <div class="spacer"></div>
+  <button id="lay1" onclick="setLayout(1)">1</button>
+  <button id="lay4" onclick="setLayout(4)">4</button>
+  <button id="lay9" onclick="setLayout(9)">9</button>
+  <button id="lay16" onclick="setLayout(16)">16</button>
+  <button onclick="openScan()">Network me dhundho</button>
+  <button onclick="openFolder()">Folder kholo</button>
+  <button onclick="openForm()">+ Camera jodo</button>
+  <button class="gold" onclick="openDeviceForm()">+ Device jodo</button>
+</div>
+
+<div id="wrap">
+<aside id="side"><h3>Device / Camera list</h3><div id="sidelist"></div>
+<div class="hint" style="margin-top:10px">Camera ke naam par click karne se wo bada dikhega. Ye app dukaan ke WiFi/LAN par chalta hai.</div></aside>
+<div id="main">
+  <div id="grid" class="l1"></div>
+  <div id="empty"><div class="card">
+    <h2>Pehli baar setup &mdash; 2 minute lagega</h2>
+    <p><b>1.</b> DVR/camera aur laptop ko <b>ek hi WiFi ya LAN cable</b> par rakho.</p>
+    <p><b>2.</b> DVR me <b>Menu &gt; Network</b> me jaakar <b>IP address</b> dekho (jaise 192.168.1.108).</p>
+    <p><b>3.</b> Upar <b>&ldquo;+ Device jodo&rdquo;</b> dabakar DVR ka naam, IP, username/password aur kul channel (jaise 4) dalo &mdash; saare camera ek saath jud jayenge. Phir <b>&ldquo;Test karke dekho&rdquo;</b> dabao.</p>
+    <p>Live ke saath <b>Playback</b> (purani recording date/time se) aur ghumne wale camera ke liye <b>PTZ</b> bhi hai. Ye app dukaan ke WiFi/LAN par chalta hai, bahar ke internet se nahi.</p>
+    <p><b>4.</b> IP nahi pata? Upar <b>&ldquo;Network me camera dhundho&rdquo;</b> dabao &mdash; app khud dhundh dega.</p>
+    <p class="hint">Password sirf aapke laptop me rehta hai, kahin bahar nahi jata. Password chat me kisi ko mat bhejo &mdash; seedha is app me dalo.</p>
+    <button class="gold" onclick="openDeviceForm()" style="font-size:17px;padding:12px 22px">+ Device jodo</button>
+    <button onclick="openScan()" style="font-size:17px;padding:12px 22px">Network me dhundho</button>
+  </div></div>
+</div>
+</div>
+
+<div id="pbbar">
+  <label>Camera</label><select id="pb_cam" onchange="pbCamChanged()"></select>
+  <label>Date</label><input type="date" id="pb_date">
+  <label>Shuru</label><input type="time" id="pb_start" value="10:00">
+  <label>Khatm</label><input type="time" id="pb_end" value="11:00">
+  <button class="gold" onclick="pbPlay()">&#9654; Playback chalao</button>
+  <button id="btnpbpause" onclick="pbPauseResume()">&#10073;&#10073; Roko</button>
+  <button onclick="pbJump(-10)">-10 min</button>
+  <button onclick="pbJump(-1)">-1 min</button>
+  <span id="pbpos">--</span>
+  <button onclick="pbJump(1)">+1 min</button>
+  <button onclick="pbJump(10)">+10 min</button>
+  <button onclick="pbPhoto()">Photo lo</button>
+  <button id="btnpbrec" class="red" onclick="pbRecordClip()">&#9679; Clip record</button>
+  <button onclick="setMode('live')">Live par wapas</button>
+  <div class="hint" style="width:100%;text-align:center">Playback DVR ki recording se chalta hai &mdash; jis time ki recording DVR me nahi hogi, waha video nahi ayega. Time DVR ki ghadi ke hisaab se dalo.</div>
+</div>
+
+<div id="bar">
+  <span id="selname">Koi camera nahi chuna</span>
+  <button id="btnbig" onclick="bigView()">Bada dekho</button>
+  <button id="btnquality" onclick="toggleQuality()">Quality: Main</button>
+  <button id="btnptz" onclick="togglePtz()">PTZ ghumao</button>
+  <button id="btnzoomreset" onclick="resetZoom()">Zoom reset</button>
+  <button id="btnphoto" onclick="takePhoto()">Photo lo</button>
+  <button id="btnrec" class="red" onclick="toggleRecord()">&#9679; Record</button>
+  <span id="rectimer">&#9679; REC 00:00</span>
+  <button id="btnedit" onclick="editSelected()">Badlo (Edit)</button>
+  <button id="btndel" onclick="deleteSelected()">Hatao</button>
+  <button onclick="toggleFs()">Full Screen</button>
+  <div id="note">Photo/Record Pictures &gt; RJ CP Plus Camera folder me save hote hain. Bade view me mouse wheel se zoom, pakad kar ghumao (drag) sakte ho. Note: awaaz nahi ayegi, sirf video ayega (recording me bhi awaaz nahi hogi).</div>
+</div>
+
+<div class="modal" id="formmodal"><div class="card">
+  <h2 id="formtitle">Camera jodo</h2>
+  <div class="hint">Password sirf is laptop me save hota hai, internet par kahin nahi jata.</div>
+  <label>Camera ka naam (jaise: Dukaan, Counter, Bahar)</label>
+  <input id="f_name" placeholder="Dukaan">
+  <label>Brand</label>
+  <select id="f_brand" onchange="brandChanged()">
+    <option value="cpplus">CP Plus / Dahua</option>
+    <option value="hikvision">Hikvision</option>
+    <option value="custom">Mera apna RTSP URL hai</option>
+  </select>
+  <div id="f_normal">
+    <div class="row">
+      <div style="flex:2"><label>IP address (DVR/camera ka)</label><input id="f_ip" placeholder="192.168.1.108"></div>
+      <div><label>Port</label><input id="f_port" type="number" value="554"></div>
+    </div>
+    <div class="row">
+      <div><label>Username</label><input id="f_user" value="admin"></div>
+      <div><label>Password</label><input id="f_pass" type="password" placeholder="DVR ka password"></div>
+    </div>
+    <div class="row">
+      <div><label>Channel number (DVR me konsa camera)</label><input id="f_channel" type="number" min="1" max="32" value="1"></div>
+      <div><label>Quality</label>
+        <select id="f_stream">
+          <option value="main">Main &mdash; saaf quality</option>
+          <option value="sub">Sub &mdash; halki, smooth</option>
+        </select></div>
+    </div>
+    <div class="hint">Ek hi DVR ke kai camera jodne hain to har camera ke liye ye form phir se bharo, sirf naam aur channel number badal do. 4/9 camera wali screen me app khud halki (Sub) quality chala dega taaki video smooth rahe.</div>
+  </div>
+  <div id="f_custom" style="display:none">
+    <label>Apna RTSP URL paste karo</label>
+    <input id="f_customurl" placeholder="rtsp://admin:password@192.168.1.108:554/...">
+  </div>
+  <div id="testmsg"></div>
+  <div class="row" style="margin-top:18px">
+    <button onclick="testCamera()" id="btntest">Test karke dekho</button>
+    <button class="gold" onclick="saveCamera()">Save karo</button>
+    <button onclick="closeForm()">Band karo</button>
+  </div>
+</div></div>
+
+<div class="modal" id="scanmodal"><div class="card">
+  <h2>Network me camera dhundho</h2>
+  <div class="hint">App aapke WiFi/LAN par camera/DVR dhundh raha hai. Kuch second lagega&hellip;</div>
+  <div id="scanmsg"></div>
+  <div id="scanlist"></div>
+  <div class="row" style="margin-top:16px">
+    <button onclick="runScan()">Phir se dhundho</button>
+    <button onclick="document.getElementById('scanmodal').style.display='none'">Band karo</button>
+  </div>
+</div></div>
+
+<div id="ptzpanel">
+  <h3>PTZ &mdash; camera ghumao</h3>
+  <div class="ptzpad">
+    <span></span><button data-ptz="Up">&#9650;</button><span></span>
+    <button data-ptz="Left">&#9664;</button><button onclick="resetZoom()" title="Zoom reset">&#9679;</button><button data-ptz="Right">&#9654;</button>
+    <span></span><button data-ptz="Down">&#9660;</button><span></span>
+  </div>
+  <div class="ptzrow"><button data-ptz="ZoomTele">Zoom +</button><button data-ptz="ZoomWide">Zoom -</button></div>
+  <div class="ptzrow"><button data-ptz="FocusFar">Focus +</button><button data-ptz="FocusNear">Focus -</button></div>
+  <label style="font-size:13px;font-weight:700">Speed
+    <select id="ptzspeed"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>8</option></select>
+  </label>
+  <div class="hint" style="margin-top:8px">Button dabaye rakho, camera ghumega; chhodte hi rukega. PTZ sirf ghumne wale (PTZ) camera par chalega &mdash; fixed camera par kuch nahi hoga.</div>
+  <button style="margin-top:10px" onclick="togglePtz()">Band karo</button>
+</div>
+
+<div class="modal" id="devmodal"><div class="card">
+  <h2 id="devtitle">Device jodo</h2>
+  <div class="hint">Ek DVR/device ke saare camera ek saath jud jayenge. Password sirf is laptop me save hota hai, internet par kahin nahi jata.</div>
+  <label>Device ka naam (jaise: Dukaan DVR)</label>
+  <input id="d_name" placeholder="Dukaan DVR">
+  <label>Brand</label>
+  <select id="d_brand">
+    <option value="cpplus">CP Plus / Dahua</option>
+    <option value="hikvision">Hikvision</option>
+  </select>
+  <div class="row">
+    <div style="flex:2"><label>IP address (DVR ka)</label><input id="d_ip" placeholder="192.168.1.108"></div>
+    <div><label>Port</label><input id="d_port" type="number" value="554"></div>
+  </div>
+  <div class="row">
+    <div><label>Username</label><input id="d_user" value="admin"></div>
+    <div><label>Password</label><input id="d_pass" type="password" placeholder="DVR ka password"></div>
+  </div>
+  <div class="row">
+    <div><label>Kul channel (DVR me kitne camera)</label><input id="d_channels" type="number" min="1" max="32" value="4"></div>
+    <div><label>Quality</label>
+      <select id="d_stream">
+        <option value="main">Main &mdash; saaf quality</option>
+        <option value="sub">Sub &mdash; halki, smooth</option>
+      </select></div>
+  </div>
+  <div class="hint">Save dabate hi CH1, CH2... saare channel list me aa jayenge. Grid (4/9/16) me app khud halki (Sub) quality chala dega taaki video smooth rahe.</div>
+  <div id="devtestmsg"></div>
+  <div class="row" style="margin-top:18px">
+    <button onclick="testDevice()" id="btndevtest">Test karke dekho</button>
+    <button class="gold" onclick="saveDevice()">Save karo</button>
+    <button onclick="closeDeviceForm()">Band karo</button>
+  </div>
+</div></div>
+
+<div id="toast"></div>
+
+<script src="js/neutralino.js"></script>
+<script src="js/camlib.js"></script>
+<script>
+'use strict';
+var cameras = [], layout = 1, selectedId = null, editId = null;
+var mode = 'live', qualityOverride = null, editDeviceId = null, armDeleteDevice = null;
+var zoom = { scale: 1, x: 0, y: 0 };
+var pb = { camId: null, start: null, end: null, pos: null, playingSince: 0, paused: false, pausedPos: null, active: false };
+var streams = {}; // camId -> {spawnId, pid, port, backoff, timer, alive, startedAt}
+var portCounter = 0, rec = null, isFs = false;
+var hasNeu = typeof Neutralino !== 'undefined';
+
+function $(id){return document.getElementById(id);}
+function toast(msg, ms){ var t=$('toast'); t.textContent=msg; t.style.display='block';
+  clearTimeout(t._h); t._h=setTimeout(function(){t.style.display='none';}, ms||3500); }
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function ffmpegPath(){ var base = (typeof NL_PATH!=='undefined' && NL_PATH) ? NL_PATH : '.'; return base + '\\rj-ffmpeg.exe'; }
+function q(s){ return '"' + String(s).replace(/"/g,'') + '"'; }
+function selCam(){ for(var i=0;i<cameras.length;i++) if(cameras[i].id===selectedId) return cameras[i]; return cameras[0]||null; }
+
+async function loadCameras(){
+  try{
+    if(hasNeu){ var raw = await Neutralino.storage.getData('cameras'); cameras = JSON.parse(raw||'[]'); }
+    else cameras = JSON.parse(localStorage.getItem('rjcp_cameras')||'[]');
+  }catch(e){ cameras=[]; }
+  if(!Array.isArray(cameras)) cameras=[];
+  cameras = CamLib.migrateCameras(cameras);
+  if(cameras.length) selectedId = cameras[0].id;
+  saveCameras();
+}
+async function saveCameras(){
+  var raw = JSON.stringify(cameras);
+  try{ if(hasNeu) await Neutralino.storage.setData('cameras', raw); else localStorage.setItem('rjcp_cameras', raw); }
+  catch(e){ try{ localStorage.setItem('rjcp_cameras', raw); }catch(_){} }
+}
+
+/* ---------- stream engine (ffmpeg RTSP -> MJPEG on localhost) ---------- */
+function nextPort(){ portCounter++; return 18910 + (portCounter % 400); }
+
+async function killSpawn(sp){
+  if(!sp) return;
+  try{ if(sp.spawnId!=null) await Neutralino.os.updateSpawnedProcess(sp.spawnId,'exit'); }catch(e){}
+  try{ if(sp.pid) await Neutralino.os.execCommand('taskkill /PID '+sp.pid+' /T /F'); }catch(e){}
+}
+async function stopStream(camId){
+  var sp = streams[camId]; if(!sp) return;
+  sp.stopped = true; clearTimeout(sp.timer); delete streams[camId];
+  await killSpawn(sp);
+}
+async function stopAllStreams(){ for(var id in streams) await stopStream(id); }
+
+function setPill(camId, cls, text){
+  var el = document.querySelector('[data-pill="'+camId+'"]');
+  if(el){ el.className='pill '+cls; el.textContent=text; }
+}
+function visibleCams(){ return layout===1 ? (selCam()?[selCam()]:[]) : cameras.slice(0, layout); }
+function showStreamError(cam, sp, key){
+  var el=document.querySelector('[data-err="'+(key||cam.id)+'"]'); if(!el) return;
+  var txt=CamLib.maskSecrets(sp.stderr||'', cam);
+  var lines=txt.trim().split(/\r?\n/).filter(function(l){return l.trim();}).slice(-4);
+  el.textContent=(sp.isPlayback?'Playback nahi aa raha. Us time ki recording DVR me hai ya nahi check karo. ':'Video nahi aa raha.')+'Is screen ki photo RJ ko bhej do.\n'+
+    (lines.length?lines.join('\n'):'(koi error message nahi aaya - video engine chup hai)');
+  el.style.display='block';
+}
+
+async function startStream(cam, forceKind){
+  if(!hasNeu){ setPill(cam.id,'err','App laptop par chalaiye'); return; }
+  await stopStream(cam.id);
+  var streamKind = forceKind || (layout===1 ? (qualityOverride||cam.stream||'main') : 'sub');
+  var url = CamLib.buildRtspUrl(cam, streamKind);
+  var port = nextPort();
+  var sp = { spawnId:null, pid:null, port:port, backoff:(streams[cam.id]&&streams[cam.id].backoff)||2000,
+             stopped:false, startedAt:Date.now(), gotFrame:false, kind:streamKind, stderr:'' };
+  streams[cam.id] = sp;
+  setPill(cam.id,'wait','Connect ho raha hai...');
+  var maxW = streamKind==='main' ? 1280 : 960;
+  var cmd = q(ffmpegPath()) + ' -nostdin -hide_banner -loglevel error' +
+    ' -analyzeduration 3000000 -probesize 2000000 -rtsp_transport tcp -timeout 10000000' +
+    ' -i ' + q(url) + ' -an -vf ' + q('scale=min('+maxW+'\\,iw):-2') + ' -r 15' +
+    ' -q:v 6 -f mpjpeg -listen 1 ' + q('http://127.0.0.1:'+port+'/stream.mjpeg');
+  try{
+    var res = await Neutralino.os.spawnProcess(cmd);
+    sp.spawnId = res.id; sp.pid = res.pid;
+  }catch(e){ scheduleRestart(cam, sp); return; }
+  // ffmpeg first connects to the DVR and probes the stream (can take several
+  // seconds on a real DVR) and only THEN opens its listen socket. So a refused
+  // img connection just means "not ready yet" - keep retrying the img WITHOUT
+  // killing ffmpeg. Only restart ffmpeg if it exits, or no frame in 45s.
+  var tries = 0;
+  var connectImg = function(){
+    if(sp.stopped || streams[cam.id]!==sp) return;
+    var img = document.querySelector('img[data-cam="'+cam.id+'"]');
+    if(!img) return;
+    img.onerror = function(){
+      if(sp.stopped || streams[cam.id]!==sp || sp.gotFrame) return;
+      tries++;
+      if(tries < 50) setTimeout(connectImg, 900);
+    };
+    img.onload = function(){ sp.gotFrame=true; sp.backoff=2000; setPill(cam.id,'live','● LIVE'); };
+    img.src = 'http://127.0.0.1:'+port+'/stream.mjpeg?t='+Date.now();
+  };
+  setTimeout(connectImg, 700);
+  // poll for first frame (MJPEG onload is not reliable in every WebView)
+  var poll = setInterval(function(){
+    if(sp.stopped || streams[cam.id]!==sp){ clearInterval(poll); return; }
+    var im = document.querySelector('img[data-cam="'+cam.id+'"]');
+    if(im && im.naturalWidth){ sp.gotFrame=true; sp.backoff=2000; setPill(cam.id,'live','● LIVE'); clearInterval(poll); }
+  }, 1000);
+  sp.timer = setTimeout(function(){
+    clearInterval(poll);
+    if(sp.stopped || streams[cam.id]!==sp || sp.gotFrame) return;
+    if(sp.kind==='main' && cam.brand!=='custom'){
+      qualityOverride = 'sub'; updateQualityBtn();
+      setPill(cam.id,'wait','Halki quality me try kar raha hai...');
+      startStream(cam,'sub');
+    } else {
+      showStreamError(cam, sp);
+      scheduleRestart(cam, sp);
+    }
+  }, 25000);
+}
+function scheduleRestart(cam, sp){
+  if(sp.stopped || streams[cam.id]!==sp) return;
+  sp.stopped = true; clearTimeout(sp.timer);
+  setPill(cam.id,'wait','Dobara connect ho raha hai...');
+  var wait = sp.backoff; sp.backoff = Math.min(sp.backoff*2, 20000);
+  killSpawn(sp);
+  setTimeout(function(){
+    if(mode!=='live') return;
+    if(!cameras.some(function(c){return c.id===cam.id;})) return;
+    if(visibleCams().indexOf(cam)<0) return;
+    streams[cam.id] = { backoff: sp.backoff };
+    startStream(cam, sp.kind==='sub' ? 'sub' : undefined);
+  }, wait);
+}
+async function restartVisible(){
+  if(mode!=='live') return;
+  await stopAllStreams();
+  visibleCams().forEach(function(cam){ startStream(cam); });
+}
+
+/* ---------- rendering ---------- */
+function toggleSide(){ $('side').classList.toggle('hidden'); }
+function groupsOf(){
+  var order = [], map = {};
+  cameras.forEach(function(cam){
+    var key = cam.deviceId || ('solo:' + (cam.group || 'Pehle wale camera'));
+    if(!map[key]){ map[key] = { key:key, deviceId:cam.deviceId||null, name:cam.group||'Camera', cams:[] }; order.push(map[key]); }
+    map[key].cams.push(cam);
+  });
+  return order;
+}
+function renderSide(){
+  var el = $('sidelist');
+  if(!cameras.length){ el.innerHTML = '<div class="hint">Abhi koi device/camera nahi hai. Upar "+ Device jodo" dabao.</div>'; return; }
+  el.innerHTML = groupsOf().map(function(g){
+    var head = '<div class="grphead"><span class="gname">' + esc(g.name) + '</span>' +
+      (g.deviceId ? '<button onclick="editDevice(\'' + g.deviceId + '\')" title="Device badlo">Badlo</button>' +
+                    '<button onclick="deleteDevice(\'' + g.deviceId + '\')" title="Device hatao">Hatao</button>' : '') +
+      '</div>';
+    var rows = g.cams.map(function(cam){
+      var sel = (mode==='playback' ? pb.camId : selectedId) === cam.id;
+      return '<button class="chan' + (sel ? ' sel' : '') + '" onclick="pickFromList(\'' + cam.id + '\')">&#128247; ' + esc(cam.name) + '</button>';
+    }).join('');
+    return '<div class="grp">' + head + rows + '</div>';
+  }).join('');
+}
+function updateQualityBtn(){
+  var sel = selCam();
+  var kind = qualityOverride || (sel && sel.stream) || 'main';
+  $('btnquality').textContent = 'Quality: ' + (kind === 'main' ? 'Main' : 'Sub');
+  $('btnquality').disabled = !sel || layout !== 1 || mode !== 'live';
+}
+function tileHtml(cam, key, nameOverride){
+  return '<div class="tile' + (cam && cam.id===selectedId && key!=='playback' ? ' sel' : '') + '" data-tile="' + key + '"' +
+    (key==='playback' ? '' : ' onclick="selectCam(\'' + key + '\')" ondblclick="bigView(\'' + key + '\')"') + '>' +
+    '<img data-cam="' + key + '" alt="" draggable="false">' +
+    '<div class="pill wait" data-pill="' + key + '">Connect ho raha hai...</div>' +
+    '<div class="errbox" data-err="' + key + '"></div>' +
+    '<div class="wm">RJ MOBILE REPAIRING</div>' +
+    '<div class="ov"><div class="nm">' + esc(nameOverride || (cam ? cam.name : '')) + '</div><div class="dt"></div></div></div>';
+}
+function render(){
+  var grid = $('grid');
+  ['lay1','lay4','lay9','lay16'].forEach(function(id){ $(id).className = (id==='lay'+layout && mode==='live') ? 'on' : ''; });
+  $('tabLive').className = 'tabbtn' + (mode==='live' ? ' on' : '');
+  $('tabPb').className = 'tabbtn' + (mode==='playback' ? ' on' : '');
+  $('pbbar').className = mode==='playback' ? 'show' : '';
+  $('empty').style.display = cameras.length ? 'none' : 'flex';
+  grid.style.display = cameras.length ? 'grid' : 'none';
+  if(mode === 'playback'){
+    grid.className = 'l1';
+    var pc = pbCam();
+    grid.innerHTML = pc ? tileHtml(pc, 'playback', pc.name + ' (Playback)') : '';
+    var pill = document.querySelector('[data-pill="playback"]');
+    if(pill && !pb.active){ pill.className = 'pill wait'; pill.textContent = 'Date/time chun kar Playback chalao dabao'; }
+  } else {
+    grid.className = 'l' + layout;
+    grid.innerHTML = visibleCams().map(function(cam){ return tileHtml(cam, cam.id); }).join('');
+    if(layout === 1) attachZoom();
+  }
+  var sel = selCam();
+  $('selname').textContent = sel ? ('Chuna hua camera: ' + sel.name) : 'Koi camera nahi chuna';
+  ['btnbig','btnphoto','btnrec','btnedit','btndel','btnptz','btnzoomreset'].forEach(function(id){ $(id).disabled = !sel; });
+  updateQualityBtn();
+  renderSide();
+  renderPbCamOptions();
+  tickClock();
+}
+function renderPbCamOptions(){
+  var selEl = $('pb_cam'); if(!selEl) return;
+  var cur = pb.camId || selectedId;
+  selEl.innerHTML = cameras.map(function(cam){
+    return '<option value="' + cam.id + '"' + (cam.id===cur ? ' selected' : '') + '>' + esc(cam.name) + '</option>';
+  }).join('');
+  if(!pb.camId && cameras.length) pb.camId = cur;
+}
+async function setMode(m){
+  if(mode === m) { render(); return; }
+  mode = m;
+  await stopAllStreams();
+  pb.active = false; pb.paused = false;
+  if(m === 'playback'){
+    if(!pb.camId) pb.camId = selectedId;
+    var d = new Date();
+    if(!$('pb_date').value) $('pb_date').value = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    render();
+  } else {
+    render(); restartVisible();
+  }
+}
+function selectCam(id){
+  if(mode === 'playback'){ pb.camId = id; render(); return; }
+  selectedId = id;
+  if(layout === 1){ qualityOverride = null; resetZoom(true); render(); restartVisible(); }
+  else {
+    document.querySelectorAll('.tile').forEach(function(t){ t.classList.toggle('sel', t.getAttribute('data-tile') === id); });
+    var sel = selCam();
+    $('selname').textContent = sel ? ('Chuna hua camera: ' + sel.name) : 'Koi camera nahi chuna';
+    renderSide();
+  }
+}
+function pickFromList(id){
+  if(mode === 'playback'){ pb.camId = id; selectedId = id; render(); return; }
+  selectedId = id; layout = 1; qualityOverride = null; resetZoom(true);
+  render(); restartVisible();
+}
+function bigView(id){ if(id) selectedId = id; layout = 1; qualityOverride = null; resetZoom(true); render(); restartVisible(); }
+function setLayout(n){ if(mode !== 'live') return; layout = n; resetZoom(true); render(); restartVisible(); }
+function toggleQuality(){
+  var sel = selCam(); if(!sel || layout !== 1) return;
+  var cur = qualityOverride || sel.stream || 'main';
+  qualityOverride = cur === 'main' ? 'sub' : 'main';
+  updateQualityBtn();
+  toast('Quality: ' + (qualityOverride === 'main' ? 'Main (saaf)' : 'Sub (halki, smooth)'));
+  startStream(sel, qualityOverride);
+}
+function tickClock(){
+  var d = new Date(), s = d.toLocaleDateString('en-IN') + '  ' + d.toLocaleTimeString('en-IN', {hour12:true});
+  document.querySelectorAll('.dt').forEach(function(el){ el.textContent = s; });
+  if(mode === 'playback'){
+    var pos = currentPbPos();
+    $('pbpos').textContent = pos ? pos.toLocaleString('en-IN', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true}) : '--';
+  }
+}
+setInterval(tickClock, 1000);
+
+/* ---------- digital zoom (single live view) ---------- */
+function applyZoom(){
+  var img = document.querySelector('img[data-cam="' + selectedId + '"]');
+  if(img) img.style.transform = 'scale(' + zoom.scale + ') translate(' + zoom.x + 'px,' + zoom.y + 'px)';
+}
+function resetZoom(silent){
+  zoom = { scale: 1, x: 0, y: 0 };
+  if(!silent) applyZoom();
+}
+function attachZoom(){
+  var tile = document.querySelector('.tile'); if(!tile) return;
+  tile.addEventListener('wheel', function(e){
+    e.preventDefault();
+    zoom.scale = Math.min(6, Math.max(1, zoom.scale + (e.deltaY < 0 ? 0.25 : -0.25)));
+    if(zoom.scale === 1){ zoom.x = 0; zoom.y = 0; }
+    applyZoom();
+  }, { passive: false });
+  var drag = null;
+  tile.addEventListener('mousedown', function(e){
+    if(zoom.scale > 1) drag = { x: e.clientX, y: e.clientY, zx: zoom.x, zy: zoom.y };
+  });
+  tile.addEventListener('mousemove', function(e){
+    if(!drag) return;
+    zoom.x = drag.zx + (e.clientX - drag.x) / zoom.scale;
+    zoom.y = drag.zy + (e.clientY - drag.y) / zoom.scale;
+    applyZoom();
+  });
+  ['mouseup','mouseleave'].forEach(function(ev){ tile.addEventListener(ev, function(){ drag = null; }); });
+}
+
+/* ---------- form ---------- */
+function brandChanged(){
+  var custom = $('f_brand').value==='custom';
+  $('f_normal').style.display = custom?'none':'block';
+  $('f_custom').style.display = custom?'block':'none';
+}
+function openForm(prefillIp){
+  editId=null; $('formtitle').textContent='Camera jodo';
+  $('f_name').value=''; $('f_brand').value='cpplus'; $('f_ip').value=prefillIp||'';
+  $('f_port').value=554; $('f_user').value='admin'; $('f_pass').value='';
+  $('f_channel').value=cameras.length+1; $('f_stream').value='main'; $('f_customurl').value='';
+  $('testmsg').style.display='none'; brandChanged();
+  $('formmodal').style.display='flex';
+}
+function editSelected(){
+  var cam=selCam(); if(!cam) return;
+  editId=cam.id; $('formtitle').textContent='Camera badlo: '+cam.name;
+  $('f_name').value=cam.name; $('f_brand').value=cam.brand; $('f_ip').value=cam.ip||'';
+  $('f_port').value=cam.port||554; $('f_user').value=cam.user||'admin'; $('f_pass').value=cam.pass||'';
+  $('f_channel').value=cam.channel||1; $('f_stream').value=cam.stream||'main'; $('f_customurl').value=cam.customUrl||'';
+  $('testmsg').style.display='none'; brandChanged();
+  $('formmodal').style.display='flex';
+}
+function closeForm(){ $('formmodal').style.display='none'; }
+function readForm(){
+  var old = editId ? cameras.filter(function(c){return c.id===editId;})[0] : null;
+  return {
+    id: editId || ('cam'+Date.now()),
+    deviceId: old ? (old.deviceId || null) : null,
+    group: old ? (old.group || 'Pehle wale camera') : 'Pehle wale camera',
+    name: $('f_name').value.trim() || 'Camera',
+    brand: $('f_brand').value,
+    ip: $('f_ip').value.trim(),
+    port: parseInt($('f_port').value,10)||554,
+    user: $('f_user').value.trim(),
+    pass: $('f_pass').value,
+    channel: Math.min(32,Math.max(1,parseInt($('f_channel').value,10)||1)),
+    stream: $('f_stream').value,
+    customUrl: $('f_customurl').value.trim()
+  };
+}
+function formValid(cam){
+  if(cam.brand==='custom') return cam.customUrl.indexOf('rtsp://')===0 ? '' : 'Sahi RTSP URL daliye, rtsp:// se shuru hona chahiye.';
+  if(!cam.ip) return 'IP address daliye. Nahi pata to "Network me camera dhundho" wala button use kijiye.';
+  return '';
+}
+async function saveCamera(){
+  var cam=readForm(), err=formValid(cam);
+  if(err){ showTest(err,false); return; }
+  if(editId){ cameras=cameras.map(function(c){return c.id===editId?cam:c;}); }
+  else cameras.push(cam);
+  selectedId=cam.id;
+  await saveCameras(); closeForm(); render(); restartVisible();
+  toast('Camera save ho gaya: '+cam.name);
+}
+async function deleteSelected(){
+  var cam=selCam(); if(!cam) return;
+  if(rec && rec.camId===cam.id) await toggleRecord();
+  await stopStream(cam.id);
+  cameras=cameras.filter(function(c){return c.id!==cam.id;});
+  selectedId=cameras.length?cameras[0].id:null;
+  await saveCameras(); render(); restartVisible();
+  toast('Camera hata diya: '+cam.name);
+}
+function showTest(msg, ok, wait){
+  var el=$('testmsg'); el.style.display='block';
+  el.className = wait?'waitmsg':(ok?'okmsg':'errmsg'); el.textContent=msg;
+}
+async function testCamera(){
+  var cam=readForm(), err=formValid(cam);
+  if(err){ showTest(err,false); return; }
+  runProbe(cam, showTest, 'btntest');
+}
+async function runProbe(cam, showFn, btnId){
+  if(!hasNeu){ showFn('Test laptop wale app me hoga.',false); return; }
+  $(btnId).disabled=true;
+  showFn('Camera se connect karke dekh raha hoon... kuch second lagega.',false,true);
+  var url=CamLib.buildRtspUrl(cam,'main');
+  var cmd=q(ffmpegPath())+' -nostdin -hide_banner -rtsp_transport tcp -timeout 6000000 -i '+q(url)+' -frames:v 1 -f null -';
+  var stderr='', done=false;
+  try{
+    var res=await Neutralino.os.spawnProcess(cmd);
+    var finish=async function(code){
+      if(done) return; done=true;
+      try{ await Neutralino.os.updateSpawnedProcess(res.id,'exit'); }catch(e){}
+      try{ if(res.pid) await Neutralino.os.execCommand('taskkill /PID '+res.pid+' /T /F'); }catch(e){}
+      var r=CamLib.classifyFfmpegError(stderr, code);
+      showFn(r.msg, r.ok); $(btnId).disabled=false;
+      testHandlers[res.id]=null;
+    };
+    testHandlers[res.id]={ stderr:function(d){stderr+=d;}, exit:finish };
+    setTimeout(function(){ if(!done){ stderr+=' timeout'; finish(1); } }, 14000);
+  }catch(e){ showFn('Test shuru nahi ho paya. App band karke phir kholiye.',false); $(btnId).disabled=false; }
+}
+var testHandlers={};
+
+/* ---------- photo / record / folder ---------- */
+async function saveFolder(){
+  var pics = await Neutralino.os.getPath('pictures');
+  var dir = pics + '\\RJ CP Plus Camera';
+  try{ await Neutralino.filesystem.createDirectory(dir); }catch(e){}
+  return dir;
+}
+async function openFolder(){
+  if(!hasNeu) return;
+  try{ var dir=await saveFolder(); await Neutralino.os.open(dir); }
+  catch(e){ toast('Folder nahi khula. Pictures folder me "RJ CP Plus Camera" dekho.'); }
+}
+async function takePhoto(urlOverride, nameOverride){
+  var cam=selCam(); if(!cam||!hasNeu) return;
+  toast('Photo le raha hoon...');
+  try{
+    var dir=await saveFolder();
+    var file=dir+'\\'+CamLib.makeFilename(nameOverride||cam.name,'jpg');
+    var url=urlOverride||CamLib.buildRtspUrl(cam,'main');
+    var cmd=q(ffmpegPath())+' -nostdin -hide_banner -loglevel error -rtsp_transport tcp -timeout 8000000 -i '+q(url)+' -frames:v 1 -q:v 2 -y '+q(file);
+    var r=await Neutralino.os.execCommand(cmd);
+    if(r.exitCode===0) toast('Photo save ho gaya: '+file.split('\\').pop());
+    else toast('Photo nahi ho paya. Camera connect hai ya nahi, LIVE dekh kar phir try kijiye.');
+  }catch(e){ toast('Photo nahi ho paya. Phir try kijiye.'); }
+}
+function setRecBtnLabels(){
+  var label = rec ? '&#9632; Band karo' : '&#9679; Record';
+  $('btnrec').innerHTML = label;
+  var pbBtn = $('btnpbrec'); if(pbBtn) pbBtn.innerHTML = rec ? '&#9632; Clip band karo' : '&#9679; Clip record';
+}
+async function toggleRecord(urlOverride, nameOverride){
+  if(rec){ // stop
+    var r=rec; rec=null; clearInterval(r.timerInt);
+    $('rectimer').style.display='none'; setRecBtnLabels();
+    toast('Recording band kar raha hoon, file save ho rahi hai...');
+    try{ await Neutralino.os.updateSpawnedProcess(r.spawnId,'stdIn','q'); }catch(e){}
+    setTimeout(async function(){
+      try{ if(r.pid) await Neutralino.os.execCommand('taskkill /PID '+r.pid+' /T /F'); }catch(e){}
+      toast('Video save ho gaya: '+r.file.split('\\').pop()+' (Pictures > RJ CP Plus Camera)');
+    }, 2500);
+    return;
+  }
+  var cam=selCam(); if(!cam||!hasNeu) return;
+  try{
+    var dir=await saveFolder();
+    var file=dir+'\\'+CamLib.makeFilename(nameOverride||cam.name,'mp4');
+    var url=urlOverride||CamLib.buildRtspUrl(cam,'main');
+    var cmd=q(ffmpegPath())+' -hide_banner -loglevel error -rtsp_transport tcp -timeout 10000000 -i '+q(url)+
+      ' -an -c:v copy -t 3600 -movflags +faststart -y '+q(file);
+    var res=await Neutralino.os.spawnProcess(cmd);
+    rec={ camId:cam.id, spawnId:res.id, pid:res.pid, file:file, startedAt:Date.now() };
+    setRecBtnLabels();
+    $('rectimer').style.display='inline';
+    rec.timerInt=setInterval(function(){
+      var s=Math.floor((Date.now()-rec.startedAt)/1000);
+      $('rectimer').textContent='● REC '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+    },500);
+    toast('Recording shuru: '+cam.name+' (awaaz nahi ayegi, sirf video)');
+  }catch(e){ toast('Recording shuru nahi ho payi. Camera LIVE hai ya nahi dekho.'); }
+}
+
+/* ---------- network scan ---------- */
+function openScan(){
+  $('scanmodal').style.display='flex'; runScan();
+}
+async function runScan(){
+  var msg=$('scanmsg'), list=$('scanlist');
+  list.innerHTML=''; msg.style.display='block'; msg.className='waitmsg';
+  msg.textContent='Dhundh raha hoon... kuch second lagega.';
+  if(!hasNeu){ msg.className='errmsg'; msg.textContent='Ye laptop wale app me chalega.'; return; }
+  try{
+    var cmd='powershell -NoProfile -ExecutionPolicy Bypass -EncodedCommand '+CamLib.psEncodedCommand(CamLib.SCAN_PS);
+    var r=await Neutralino.os.execCommand(cmd);
+    var ips=String(r.stdOut||'').split(/\r?\n/).map(function(s){return s.trim();})
+      .filter(function(s){return /^\d+\.\d+\.\d+\.\d+$/.test(s);});
+    if(!ips.length){
+      msg.className='errmsg';
+      msg.textContent='Koi camera/DVR nahi mila. Dekho laptop aur DVR ek hi WiFi/LAN par hain ya nahi, phir phir se dhundho. Ya IP haath se dal kar camera jodo.';
+      return;
+    }
+    msg.className='okmsg';
+    msg.textContent='Ye mile! Apne DVR/camera wale IP par tap karo, form me khud bhar jayega:';
+    list.innerHTML=ips.map(function(ip){
+      return '<button class="scanip" onclick="pickIp(\''+ip+'\')">&#128247; '+ip+'</button>';
+    }).join('');
+  }catch(e){
+    msg.className='errmsg';
+    msg.textContent='Dhundhna nahi ho paya. Koi baat nahi — IP haath se dal kar "+ Camera jodo" se jod dijiye.';
+  }
+}
+function pickIp(ip){
+  $('scanmodal').style.display='none';
+  openDeviceForm(ip);
+  toast('IP bhar diya hai: '+ip+' — ab naam, username/password aur kul channel dal kar Test dabaiye.');
+}
+
+
+/* ---------- device (gCMOB-style: ek device = saare channel) ---------- */
+function showDevTest(msg, ok, wait){
+  var el=$('devtestmsg'); el.style.display='block';
+  el.className = wait?'waitmsg':(ok?'okmsg':'errmsg'); el.textContent=msg;
+}
+function openDeviceForm(prefillIp){
+  editDeviceId=null; $('devtitle').textContent='Device jodo';
+  $('d_name').value=''; $('d_brand').value='cpplus'; $('d_ip').value=prefillIp||'';
+  $('d_port').value=554; $('d_user').value='admin'; $('d_pass').value='';
+  $('d_channels').value=4; $('d_stream').value='main';
+  $('devtestmsg').style.display='none';
+  $('devmodal').style.display='flex';
+}
+function editDevice(deviceId){
+  var cams=cameras.filter(function(c){return c.deviceId===deviceId;});
+  if(!cams.length) return;
+  var c=cams[0];
+  editDeviceId=deviceId; $('devtitle').textContent='Device badlo: '+(c.group||c.name);
+  $('d_name').value=c.group||''; $('d_brand').value=c.brand||'cpplus'; $('d_ip').value=c.ip||'';
+  $('d_port').value=c.port||554; $('d_user').value=c.user||'admin'; $('d_pass').value=c.pass||'';
+  $('d_channels').value=cams.length; $('d_stream').value=c.stream||'main';
+  $('devtestmsg').style.display='none';
+  $('devmodal').style.display='flex';
+}
+function closeDeviceForm(){ $('devmodal').style.display='none'; }
+function readDeviceForm(){
+  return {
+    id: editDeviceId || ('dev'+Date.now()),
+    name: $('d_name').value.trim() || 'DVR',
+    brand: $('d_brand').value,
+    ip: $('d_ip').value.trim(),
+    port: parseInt($('d_port').value,10)||554,
+    user: $('d_user').value.trim(),
+    pass: $('d_pass').value,
+    channels: CamLib.clampChannel($('d_channels').value),
+    stream: $('d_stream').value
+  };
+}
+function deviceValid(dev){
+  if(!dev.ip) return 'IP address daliye. Nahi pata to "Network me dhundho" wala button use kijiye.';
+  return '';
+}
+function testDevice(){
+  var dev=readDeviceForm(), err=deviceValid(dev);
+  if(err){ showDevTest(err,false); return; }
+  var cam=CamLib.deviceToCameras(dev,function(){return 'testcam';})[0];
+  runProbe(cam, showDevTest, 'btndevtest');
+}
+async function saveDevice(){
+  var dev=readDeviceForm(), err=deviceValid(dev);
+  if(err){ showDevTest(err,false); return; }
+  var fresh=CamLib.deviceToCameras(dev,function(ch){return 'cam'+Date.now()+'_'+ch;});
+  if(editDeviceId){
+    var old=cameras.filter(function(c){return c.deviceId===editDeviceId;});
+    // keep old ids per channel so selection/streams stay stable
+    fresh.forEach(function(cam){
+      var prev=old.filter(function(c){return c.channel===cam.channel;})[0];
+      if(prev) cam.id=prev.id;
+    });
+    cameras=cameras.filter(function(c){return c.deviceId!==editDeviceId;}).concat(fresh);
+  } else {
+    cameras=cameras.concat(fresh);
+  }
+  selectedId=fresh[0].id; qualityOverride=null;
+  await saveCameras(); closeDeviceForm();
+  mode='live';
+  layout = fresh.length>=16 ? 16 : fresh.length>=9 ? 9 : fresh.length>=4 ? 4 : 1;
+  render(); restartVisible();
+  toast('Device save ho gaya: '+dev.name+' ('+fresh.length+' camera)');
+}
+async function deleteDevice(deviceId){
+  if(armDeleteDevice!==deviceId){
+    armDeleteDevice=deviceId;
+    toast('Pakka hatana hai to "Hatao" phir se dabao. Saare channel hat jayenge.', 4000);
+    setTimeout(function(){ if(armDeleteDevice===deviceId) armDeleteDevice=null; }, 4000);
+    return;
+  }
+  armDeleteDevice=null;
+  var gone=cameras.filter(function(c){return c.deviceId===deviceId;});
+  for(var i=0;i<gone.length;i++) await stopStream(gone[i].id);
+  cameras=cameras.filter(function(c){return c.deviceId!==deviceId;});
+  if(!cameras.some(function(c){return c.id===selectedId;})) selectedId=cameras.length?cameras[0].id:null;
+  if(pb.camId && !cameras.some(function(c){return c.id===pb.camId;})) pb.camId=selectedId;
+  await saveCameras(); render(); restartVisible();
+  toast('Device hata diya.');
+}
+
+/* ---------- playback (DVR recording) ---------- */
+function pbCam(){
+  for(var i=0;i<cameras.length;i++) if(cameras[i].id===pb.camId) return cameras[i];
+  return selCam();
+}
+function pbCamChanged(){ pb.camId=$('pb_cam').value; selectedId=pb.camId; pb.active=false; renderSide(); }
+function currentPbPos(){
+  if(!pb.pos) return null;
+  if(pb.paused) return pb.pausedPos;
+  if(pb.active && pb.playingSince) return new Date(pb.pos.getTime() + (Date.now()-pb.playingSince));
+  return pb.pos;
+}
+function pbUrlAt(pos){
+  var cam=pbCam(); if(!cam) return '';
+  var end=pb.end && pb.end>pos ? pb.end : CamLib.addMinutes(pos,60);
+  return CamLib.buildPlaybackUrl(cam, pos, end, 0);
+}
+function parsePbInputs(){
+  var date=$('pb_date').value, st=$('pb_start').value, en=$('pb_end').value;
+  if(!date||!st) return null;
+  var start=new Date(date+'T'+st+':00');
+  var end=en ? new Date(date+'T'+en+':00') : CamLib.addMinutes(start,60);
+  if(isNaN(start)||isNaN(end)) return null;
+  if(end<=start) end=CamLib.addMinutes(start,60);
+  return { start:start, end:end };
+}
+async function pbPlay(){
+  var cam=pbCam();
+  if(!cam){ toast('Pehle device/camera jodo.'); return; }
+  if(cam.brand==='hikvision'||cam.brand==='custom'){
+    toast('Playback abhi CP Plus/Dahua device par hai. Ye camera us type ka nahi hai.', 4500); return;
+  }
+  var range=parsePbInputs();
+  if(!range){ toast('Date aur shuru ka time dalo.'); return; }
+  pb.start=range.start; pb.end=range.end; pb.pos=range.start;
+  pb.paused=false; pb.pausedPos=null;
+  render();
+  startPlayback();
+}
+async function startPlayback(){
+  var cam=pbCam(); if(!cam||!pb.pos) return;
+  var url=pbUrlAt(pb.pos);
+  if(!url){ toast('Playback nahi chal paya. Camera check karo.'); return; }
+  pb.active=true; pb.playingSince=Date.now();
+  $('btnpbpause').innerHTML='&#10073;&#10073; Roko';
+  await startEngine('playback', cam, url, { kind:'main', label:'Playback chal raha hai', isPlayback:true });
+}
+async function pbPauseResume(){
+  if(!pb.active && !pb.paused){ toast('Pehle Playback chalao dabao.'); return; }
+  if(pb.paused){
+    pb.pos=pb.pausedPos; pb.paused=false; pb.pausedPos=null;
+    startPlayback();
+  } else {
+    pb.pausedPos=currentPbPos(); pb.paused=true; pb.active=false;
+    await stopStream('playback');
+    setPill('playback','wait','Ruka hua hai');
+    $('btnpbpause').innerHTML='&#9654; Phir chalao';
+  }
+  tickClock();
+}
+async function pbJump(mins){
+  var pos=currentPbPos();
+  if(!pos){ toast('Pehle Playback chalao dabao.'); return; }
+  pb.pos=CamLib.addMinutes(pos, mins);
+  if(pb.end && pb.pos>=pb.end) pb.end=CamLib.addMinutes(pb.pos,60);
+  pb.paused=false; pb.pausedPos=null;
+  render();
+  startPlayback();
+}
+function pbPhoto(){
+  var pos=currentPbPos(), cam=pbCam();
+  if(!pos||!cam){ toast('Pehle Playback chalao dabao.'); return; }
+  takePhoto(pbUrlAt(pos), cam.name+' Playback');
+}
+function pbRecordClip(){
+  if(rec){ toggleRecord(); return; }
+  var pos=currentPbPos(), cam=pbCam();
+  if(!pos||!cam){ toast('Pehle Playback chalao dabao.'); return; }
+  toggleRecord(pbUrlAt(pos), cam.name+' Playback Clip');
+}
+
+/* ---------- shared stream engine (live + playback, v1.2 behaviour) ---------- */
+async function startEngine(key, cam, url, opts){
+  opts=opts||{};
+  if(!hasNeu){ setPill(key,'err','App laptop par chalaiye'); return; }
+  await stopStream(key);
+  var streamKind=opts.kind||'main';
+  var port=nextPort();
+  var sp={ spawnId:null, pid:null, port:port,
+           backoff:(streams[key]&&streams[key].backoff)||2000,
+           stopped:false, startedAt:Date.now(), gotFrame:false,
+           kind:streamKind, stderr:'', isPlayback:!!opts.isPlayback, cam:cam };
+  streams[key]=sp;
+  setPill(key,'wait','Connect ho raha hai...');
+  var errEl=document.querySelector('[data-err="'+key+'"]'); if(errEl) errEl.style.display='none';
+  var maxW=streamKind==='main'?1280:960;
+  var cmd=q(ffmpegPath())+' -nostdin -hide_banner -loglevel error'+
+    ' -analyzeduration 3000000 -probesize 2000000 -rtsp_transport tcp -timeout 10000000'+
+    ' -i '+q(url)+' -an -vf '+q('scale=min('+maxW+'\\,iw):-2')+' -r 15'+
+    ' -q:v 6 -f mpjpeg -listen 1 '+q('http://127.0.0.1:'+port+'/stream.mjpeg');
+  try{
+    var res=await Neutralino.os.spawnProcess(cmd);
+    sp.spawnId=res.id; sp.pid=res.pid;
+  }catch(e){
+    if(opts.isPlayback){ showStreamError(cam,sp,key); setPill(key,'err','Playback nahi chala'); }
+    else scheduleRestart(cam,sp);
+    return;
+  }
+  var tries=0;
+  var connectImg=function(){
+    if(sp.stopped||streams[key]!==sp) return;
+    var img=document.querySelector('img[data-cam="'+key+'"]');
+    if(!img) return;
+    img.onerror=function(){
+      if(sp.stopped||streams[key]!==sp||sp.gotFrame) return;
+      tries++;
+      if(tries<50) setTimeout(connectImg,900);
+    };
+    img.onload=function(){ sp.gotFrame=true; sp.backoff=2000; setPill(key,'live',opts.label||'● LIVE'); };
+    img.src='http://127.0.0.1:'+port+'/stream.mjpeg?t='+Date.now();
+  };
+  setTimeout(connectImg,700);
+  var poll=setInterval(function(){
+    if(sp.stopped||streams[key]!==sp){ clearInterval(poll); return; }
+    var im=document.querySelector('img[data-cam="'+key+'"]');
+    if(im&&im.naturalWidth){ sp.gotFrame=true; sp.backoff=2000; setPill(key,'live',opts.label||'● LIVE'); clearInterval(poll); }
+  },1000);
+  sp.timer=setTimeout(function(){
+    clearInterval(poll);
+    if(sp.stopped||streams[key]!==sp||sp.gotFrame) return;
+    if(opts.isPlayback){
+      showStreamError(cam,sp,key);
+      setPill(key,'err','Playback nahi aaya - us time ki recording hai ya nahi check karo');
+      pb.active=false;
+    } else if(sp.kind==='main'&&cam.brand!=='custom'){
+      qualityOverride='sub'; updateQualityBtn();
+      setPill(key,'wait','Halki quality me try kar raha hai...');
+      startStream(cam,'sub');
+    } else {
+      showStreamError(cam,sp,key);
+      scheduleRestart(cam,sp);
+    }
+  },25000);
+}
+
+/* ---------- PTZ ---------- */
+function togglePtz(){ $('ptzpanel').classList.toggle('show'); }
+async function ptzSend(action, code){
+  var cam=selCam();
+  if(!cam||!hasNeu) return;
+  if(cam.brand==='custom'||!cam.ip){
+    toast('PTZ ke liye IP wala CP Plus/Dahua camera chuno.'); return;
+  }
+  var cmd=CamLib.buildPtzCommand(cam, action, code, $('ptzspeed').value, false);
+  if(!cmd) return;
+  try{ await Neutralino.os.execCommand(cmd); }catch(e){}
+}
+function bindPtz(){
+  document.querySelectorAll('[data-ptz]').forEach(function(btn){
+    var code=btn.getAttribute('data-ptz');
+    var start=function(e){ e.preventDefault(); ptzSend('start',code); };
+    var stop=function(e){ e.preventDefault(); ptzSend('stop',code); };
+    btn.addEventListener('mousedown',start);
+    btn.addEventListener('mouseup',stop);
+    btn.addEventListener('mouseleave',stop);
+    btn.addEventListener('touchstart',start,{passive:false});
+    btn.addEventListener('touchend',stop,{passive:false});
+  });
+}
+
+/* ---------- fullscreen ---------- */
+async function toggleFs(){
+  try{
+    if(!isFs){ await Neutralino.window.setFullScreen(); isFs=true; document.body.classList.add('fs'); }
+    else{ await Neutralino.window.exitFullScreen(); isFs=false; document.body.classList.remove('fs','showui'); }
+  }catch(e){}
+}
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape' && isFs) toggleFs();
+});
+var uiTimer=null;
+document.addEventListener('mousemove', function(){
+  if(!isFs) return;
+  document.body.classList.add('showui');
+  clearTimeout(uiTimer);
+  uiTimer=setTimeout(function(){ document.body.classList.remove('showui'); }, 2600);
+});
+
+/* ---------- boot / cleanup ---------- */
+async function boot(){
+  if(hasNeu){
+    Neutralino.init();
+    // kill any leftover stream engine from a previous run (unique name, only ours)
+    try{ await Neutralino.os.execCommand('taskkill /IM rj-ffmpeg.exe /F'); }catch(e){}
+    Neutralino.events.on('spawnedProcess', function(evt){
+      var d=evt.detail||{};
+      var th=testHandlers[d.id];
+      if(th){
+        if(d.action==='stdErr') th.stderr(d.data||'');
+        if(d.action==='exit') th.exit(d.data);
+        return;
+      }
+      for(var cid2 in streams){
+        var sp2=streams[cid2];
+        if(sp2 && sp2.spawnId===d.id && d.action==='stdErr'){
+          sp2.stderr=(sp2.stderr+(d.data||'')).slice(-4000);
+        }
+      }
+      var pbsp=streams['playback'];
+      if(pbsp && pbsp.spawnId===d.id && d.action==='exit' && !pbsp.stopped){
+        pb.active=false;
+        if(pbsp.gotFrame) setPill('playback','wait','Playback khatm ho gaya');
+        else { showStreamError(pbsp.cam,pbsp,'playback'); setPill('playback','err','Playback nahi aaya - us time ki recording hai ya nahi check karo'); }
+      }
+      // a live stream ffmpeg died -> watchdog restart
+      for(var camId in streams){
+        var sp=streams[camId];
+        if(sp && sp.spawnId===d.id && d.action==='exit' && !sp.stopped){
+          var cam=cameras.filter(function(c){return c.id===camId;})[0];
+          if(cam) scheduleRestart(cam, sp);
+        }
+      }
+      if(rec && rec.spawnId===d.id && d.action==='exit'){
+        clearInterval(rec.timerInt); rec=null;
+        $('rectimer').style.display='none'; setRecBtnLabels();
+        toast('Recording band ho gayi. Video Pictures > RJ CP Plus Camera me dekho.');
+      }
+    });
+    Neutralino.events.on('windowClose', async function(){
+      try{
+        if(rec){ try{ await Neutralino.os.updateSpawnedProcess(rec.spawnId,'stdIn','q'); }catch(e){} }
+        await Neutralino.os.execCommand('taskkill /IM rj-ffmpeg.exe /F');
+      }catch(e){}
+      try{ await Neutralino.app.exit(); }catch(e){}
+    });
+  }
+  bindPtz();
+  await loadCameras();
+  render();
+  restartVisible();
+}
+boot();
+</script></body></html>

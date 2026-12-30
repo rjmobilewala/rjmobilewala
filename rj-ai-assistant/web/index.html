@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="hi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RJ AI Assistant — Laptop + Phone</title>
+<meta name="theme-color" content="#07162e">
+<meta name="description" content="RJ Mobile Repairing ka AI Assistant — boliye Hey RJ, kaam shuru. Repairing ke exact jawab, shop jaankari aur har sawal.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+:root{--navy:#07162e;--navy2:#0d2447;--gold:#f5b921;--gold2:#ffd65c;--bg:#eef2f8;--ink:#12213a;--muted:#66758c;--line:#dfe7f2;--ok:#0b7a55}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:900px;margin:auto;padding:0 14px 26px}
+header{background:radial-gradient(700px 320px at 85% -80px,#27579a 0,transparent 60%),linear-gradient(145deg,var(--navy),var(--navy2));color:#fff;padding:20px 0 52px;border-radius:0 0 30px 30px}
+.top{display:flex;align-items:center;gap:13px}.logo{width:58px;height:58px;border-radius:17px;object-fit:cover;box-shadow:0 10px 24px #0005}
+h1{font-size:clamp(25px,6vw,38px);margin:0;line-height:1.05}h1 span{color:var(--gold2)}
+.tag{opacity:.88;margin-top:5px;font-size:14px}
+.badge{display:inline-flex;margin-top:14px;padding:7px 11px;border:1px solid #ffffff33;border-radius:999px;background:#ffffff14;font-size:13px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:-34px;position:relative;z-index:2;box-shadow:0 16px 38px #12213a24}
+.voicebar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+#micBtn{width:76px;height:76px;border-radius:50%;border:0;font-size:34px;cursor:pointer;color:var(--navy);
+ background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold));box-shadow:0 10px 26px #f5b92166}
+#micBtn:active{transform:scale(.96)}
+.vbtn{border:2px solid var(--line);background:#fff;border-radius:999px;padding:11px 16px;font-weight:850;cursor:pointer;font-size:14px}
+.vbtn.on{background:#e2f5ec;border-color:var(--ok);color:var(--ok)}
+#statusLine{flex:1;min-width:180px;color:var(--muted);font-size:14px;line-height:1.5}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.quick button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-weight:750;font-size:13px;cursor:pointer}
+.chat{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+.msg{max-width:94%;padding:13px 15px;border-radius:18px;line-height:1.65;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.msg.user{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{align-self:flex-start;background:#fbfcfe;border:1px solid var(--line);border-bottom-left-radius:6px;width:100%}
+.models{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.model{background:#eaf1ff;border:1px solid #c9dcf5;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:750}
+.partimg{width:170px;max-width:60%;border-radius:14px;border:1px solid var(--line);margin:8px 0}
+.src{color:var(--muted);font-size:13px}
+.copybtn{margin-top:10px;border:0;border-radius:12px;padding:11px 16px;font-weight:900;background:var(--navy);color:#fff;cursor:pointer}
+.typing{color:var(--muted);font-style:italic}
+.askrow{display:flex;gap:8px;margin-top:14px;position:sticky;bottom:12px}
+.askrow input{flex:1;border:2px solid var(--line);border-radius:15px;padding:14px;background:#fff;font-size:16px;box-shadow:0 8px 24px #12213a1a}
+.askrow button{border:0;border-radius:15px;padding:0 20px;font-weight:950;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);cursor:pointer}
+details{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:13px 15px;background:#fbfcfe}
+summary{font-weight:900;cursor:pointer}
+details input,details textarea,details select{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px;margin-top:9px;font:inherit}
+details .addbtn{margin-top:10px;border:0;border-radius:12px;padding:12px 18px;font-weight:950;background:var(--navy);color:#fff;cursor:pointer}
+.customrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.customrow button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:4px 10px;cursor:pointer;font-weight:800}
+.notice{margin-top:14px;background:#fff7df;border:1px solid #f3d98b;color:#6d4a00;border-radius:16px;padding:13px 15px;line-height:1.55;font-size:14px}
+#installBtn{display:none;width:100%;margin-top:14px;border:0;border-radius:15px;padding:14px;font-weight:950;background:var(--navy);color:#fff;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;padding:22px 10px 6px}
+</style></head><body>
+<header><div class="wrap" style="padding-bottom:0">
+<div class="top"><img class="logo" src="icons/icon-192.png" alt="RJ">
+<div><h1>RJ <span>AI Assistant</span></h1><div class="tag">Boliye “Hey RJ” — kaam shuru · Laptop + Phone dono par</div></div></div>
+<div class="badge">⭐ RJ Mobile Repairing · Since 2014 · दरभंगा का भरोसा</div>
+</div></header>
+<main class="wrap"><section class="panel">
+<div class="voicebar">
+<button id="micBtn" type="button" title="Bolkar poochiye">🎤</button>
+<button id="wakeBtn" class="vbtn" type="button">🎧 "Hey RJ" mode chalu karo</button>
+<button id="muteBtn" class="vbtn" type="button">🔊 Awaaz chalu hai</button>
+<button id="stopBtn" class="vbtn" type="button">⏹ Awaaz roko</button>
+<div id="statusLine">Mic band hai. Bada mic button dabakar boliye, ya likhiye.</div>
+</div>
+<div class="quick">
+<button type="button">Vivo Y16 ka folder kis kis me lagega?</button>
+<button type="button">Samsung A12 display compatibility</button>
+<button type="button">Website kholo</button>
+<button type="button">Time kya hai</button>
+<button type="button">RJ Mobile Store par offer kya hai?</button>
+<button type="button">Caption banao 30% offer ke liye</button>
+</div>
+<div class="chat" id="chatBox"></div>
+<div class="askrow"><input id="askInput" type="text" placeholder="Boliye ya likhiye — kuch bhi poochiye..." autocomplete="off">
+<button id="askBtn" type="button">Poochiye</button></div>
+<button id="installBtn" type="button">📲 Is device par RJ AI Assistant install karo</button>
+<details><summary>📋 Meri apni compatibility list jodiye / badliye</summary>
+<p style="color:var(--muted);font-size:14px;line-height:1.55">Jo group aapko pakka pata hai, yahan jod dijiye — phir us sawal ka exact jawab app ke apne data se milega, bina internet ke bhi.</p>
+<input id="grpName" placeholder="Group ka naam — jaise Vivo Y16 Universal Folder">
+<select id="grpType"><option>Universal Folder</option><option>Folder</option><option>AMOLED Display</option><option>IPS LCD</option><option>Temper Glass</option><option>Frame</option><option>Charging Pin / Board</option></select>
+<textarea id="grpModels" rows="4" placeholder="Models, comma se alag — Vivo Y16, Vivo Y20, Vivo Y21..."></textarea>
+<button id="addDataBtn" class="addbtn" type="button">List save karo</button>
+<div id="customList" style="margin-top:12px"></div>
+</details>
+<details><summary>📖 Offline Repairing Guides (bina net)</summary>
+<div style="margin-top:10px;line-height:2">
+<a href="offline/guides/phone-me-paani-gir-jaye-to-kya-karein/index.html">💧 Phone me paani gir jaye to kya karein?</a><br>
+<a href="offline/guides/mobile-screen-badalne-ka-kharch/index.html">📱 Mobile screen badalne ka kharch</a><br>
+<a href="offline/guides/original-vs-duplicate-screen-fark/index.html">🔍 Original vs Duplicate screen fark</a><br>
+<a href="offline/guides/charging-slow-ya-charge-nahi-ho-raha/index.html">🔌 Charging slow / charge nahi ho raha</a><br>
+<a href="offline/guides/battery-jaldi-khatm-hone-ke-karan/index.html">🔋 Battery jaldi khatm kyun hoti hai?</a><br>
+<a href="offline/guides/phone-hang-slow-chal-raha-hai/index.html">🐌 Phone hang / slow chal raha hai</a><br>
+<a href="offline/guides/phone-garam-hota-hai/index.html">🌡️ Phone bahut garam hota hai</a><br>
+<a href="offline/guides/camera-blur-photo-aa-rahi-hai/index.html">📷 Camera blur photo aa rahi hai</a><br>
+<a href="offline/guides/speaker-mic-awaaz-problem/index.html">🔊 Speaker / Mic awaaz problem</a><br>
+<a href="offline/guides/frp-google-lock-kya-hai/index.html">🔐 FRP / Google Lock kya hai?</a>
+</div></details>
+<div class="notice"><b>🎧 “Hey RJ” kaise kaam karta hai:</b> App khula rakhkar “Hey RJ” mode chalu kijiye, phir boliye “Hey RJ, website kholo” — haath-free kaam shuru ho jayega.
+Phone lock / app band hone par koi bhi free app background me sun nahi sakta (ye phone ki suraksha hai), isliye pehle app kholna hoga. Laptop par app window khula/minimize rakhiye, tab bhi sunega.</div>
+</section>
+<footer><b>RJ AI Assistant</b> · RJ Mobile Repairing, Darbhanga<br>Local repairing data + free live AI · Koi paid service nahi</footer>
+</main>
+<script src="app.js"></script>
+</body></html>

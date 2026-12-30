@@ -1,0 +1,101 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=390,initial-scale=1">
+<title>RJ AI Assistant v4 — Siri-style demo</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Noto Sans","Segoe UI",system-ui,sans-serif}
+body{width:390px;height:844px;overflow:hidden;color:#fff;position:relative;
+background:radial-gradient(120% 70% at 50% 108%,#3a2a05 0%,transparent 55%),
+radial-gradient(90% 55% at 85% -5%,#14305e 0%,transparent 60%),
+linear-gradient(180deg,#04070f 0%,#071228 55%,#0a1730 100%)}
+.frame{display:none;height:100%;flex-direction:column;padding:54px 30px 44px}
+.frame.on{display:flex}
+.top{display:flex;align-items:center;gap:10px;opacity:.95}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(145deg,#ffd65c,#f5b921);
+color:#071228;font-weight:900;font-size:15px;display:grid;place-items:center;letter-spacing:-.5px}
+.top b{font-size:17px;letter-spacing:.2px}.top span{color:#ffd65c}
+.top small{display:block;color:#9db4d8;font-size:11.5px;font-weight:500;margin-top:1px}
+.spacer{flex:1}
+.orbwrap{display:grid;place-items:center;margin:8px 0 34px}
+.orb{width:196px;height:196px;border-radius:50%;position:relative;
+background:radial-gradient(circle at 35% 30%,#fff6d8 0%,#ffd65c 26%,#f5a921 52%,#b96a00 78%,#6e3d00 100%);
+box-shadow:0 0 70px 18px rgba(245,185,33,.45),0 0 160px 60px rgba(70,120,255,.28),inset 0 -18px 44px rgba(0,0,0,.35),inset 0 14px 30px rgba(255,255,255,.45)}
+.orb::after{content:"RJ";position:absolute;inset:0;display:grid;place-items:center;
+font-size:52px;font-weight:900;letter-spacing:-2px;color:rgba(7,18,40,.82)}
+.ring{position:absolute;border-radius:50%;border:1.5px solid rgba(255,214,92,.35)}
+h1{font-size:31px;line-height:1.22;font-weight:750;text-align:center;letter-spacing:-.3px}
+.heard{margin-top:20px;text-align:center;font-size:19px;line-height:1.5;color:#cfe0ff;min-height:58px}
+.heard .caret{display:inline-block;width:2px;height:20px;background:#ffd65c;vertical-align:-3px;margin-left:3px}
+.wave{display:flex;gap:5px;justify-content:center;align-items:center;height:44px;margin-top:26px}
+.wave i{width:5px;border-radius:3px;background:linear-gradient(180deg,#ffd65c,#f5a921)}
+.hint{text-align:center;color:#8fa8cf;font-size:14.5px;margin-top:20px;line-height:1.55}
+.hint b{color:#ffd65c;font-weight:700}
+/* answer */
+.q{align-self:flex-end;background:rgba(80,130,230,.22);border:1px solid rgba(130,170,255,.35);
+padding:13px 17px;border-radius:22px 22px 6px 22px;font-size:16.5px;line-height:1.45;max-width:88%;margin-top:34px}
+.card{margin-top:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+border-radius:26px;padding:24px 22px;backdrop-filter:blur(8px)}
+.card .big{font-size:23px;font-weight:750;line-height:1.35}
+.card .big span{color:#ffd65c}
+.models{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.models i{font-style:normal;background:rgba(255,214,92,.13);border:1px solid rgba(255,214,92,.35);
+color:#ffe9ad;padding:7px 12px;border-radius:999px;font-size:14px;font-weight:600}
+.speaking{display:flex;align-items:center;gap:12px;margin-top:26px;color:#cfe0ff;font-size:15.5px}
+.miniorb{width:38px;height:38px;border-radius:50%;flex:none;
+background:radial-gradient(circle at 35% 30%,#fff6d8,#ffd65c 45%,#b96a00);
+box-shadow:0 0 26px 6px rgba(245,185,33,.5)}
+.speaking .wave{margin:0;height:26px}.speaking .wave i{width:4px}
+/* lock */
+.lock{text-align:center;margin-top:16px}
+.lock .time{font-size:82px;font-weight:800;letter-spacing:-2px;line-height:1}
+.lock .date{color:#cfe0ff;font-size:17px;margin-top:8px}
+.wake{margin-top:auto;background:rgba(10,20,42,.72);border:1px solid rgba(255,214,92,.4);
+border-radius:28px;padding:22px;display:flex;gap:16px;align-items:center;backdrop-filter:blur(10px)}
+.wake .miniorb{width:54px;height:54px}
+.wake b{font-size:18.5px;display:block;line-height:1.35}
+.wake p{color:#b9cdec;font-size:14.5px;line-height:1.5;margin-top:4px}
+.lockhint{text-align:center;color:#8fa8cf;font-size:14px;margin-top:22px;line-height:1.55}
+.lockhint b{color:#ffd65c}
+</style></head><body>
+
+<section class="frame" id="f1">
+  <div class="top"><div class="logo">RJ</div><div><b>RJ <span>AI</span></b><small>Sun raha hoon</small></div></div>
+  <div class="spacer"></div>
+  <div class="orbwrap"><div class="orb"></div></div>
+  <h1>Boliye bhai,<br>sun raha hoon</h1>
+  <div class="heard">“Hey RJ, Vivo Y16 ka folder<br>kis kis mein lagega?”<span class="caret"></span></div>
+  <div class="wave" data-wave="28"></div>
+  <div class="hint">Kuch dabana nahi hai — <b>bas boliye</b>,<br>kaam shuru ho jayega</div>
+  <div class="spacer"></div>
+</section>
+
+<section class="frame" id="f2">
+  <div class="top"><div class="logo">RJ</div><div><b>RJ <span>AI</span></b><small>Jawab de raha hoon</small></div></div>
+  <div class="q">Hey RJ, Vivo Y16 ka folder kis kis mein lagega?</div>
+  <div class="card">
+    <div class="big">Bhai, Y16 ka folder <span>26 models</span> mein lagta hai.</div>
+    <div class="models"><i>Vivo Y16</i><i>Y20g</i><i>Y01</i><i>Y02s</i><i>Y12g</i><i>Y15a</i><i>Y17s</i><i>Y20</i><i>+18 aur</i></div>
+  </div>
+  <div class="speaking"><div class="miniorb"></div><div class="wave" data-wave="9"></div><div>Bolkar bhi bata raha hoon…</div></div>
+  <div class="spacer"></div>
+  <div class="hint">Phir kuch aur poochhna ho to<br><b>bas bol dijiye</b> — app kholna nahi padega</div>
+</section>
+
+<section class="frame" id="f3">
+  <div class="lock"><div class="time">12:53</div><div class="date">Mangalvaar, 29 December</div></div>
+  <div class="wake"><div class="miniorb"></div>
+    <div><b>“Hey RJ” — sun liya bhai</b>
+    <p>Phone lock hai, app bhi nahi khula —<br>phir bhi RJ AI jaag gaya. Boliye, kya kaam hai?</p></div>
+  </div>
+  <div class="lockhint">Ek baar setting karne ke baad<br><b>phone uthana bhi nahi padega</b></div>
+</section>
+
+<script>
+const f=new URLSearchParams(location.search).get('f')||'1';
+document.getElementById('f'+f).classList.add('on');
+document.querySelectorAll('[data-wave]').forEach(w=>{
+  const n=+w.dataset.wave;
+  for(let i=0;i<n;i++){const b=document.createElement('i');
+    const h=8+Math.round(30*Math.abs(Math.sin(i*1.35))* (0.45+0.55*Math.sin(i/n*Math.PI)));
+    b.style.height=h+'px';w.appendChild(b);}
+});
+</script></body></html>
